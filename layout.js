@@ -63,14 +63,14 @@ const isPast = row => new Date((row[4] || row[0]) + "T23:59:59") < TODAY;
 
 /* 일정 한 줄 그리기 (홈과 일정 페이지에서 같이 씀) */
 function eventRow(r) {
-  const [d, dow, place, region, end, link] = r, dt = new Date(d + "T12:00:00");
+  const [d, dow, place, region, end, link, ko] = r, dt = new Date(d + "T12:00:00");
   const m = dt.getMonth(), day = dt.getDate();
   const endTxt = end ? `–${new Date(end + "T12:00:00").getDate()}` : "";
   const us = region === "us";
   return `<li data-city="${region}"${isPast(r) ? ' class="past"' : ""}>
     <span class="d">${m + 1}.${String(day).padStart(2, "0")}${endTxt}<small>${bi(`${dt.getFullYear()} · ${DOW_KO[dow]}요일`, `${dow}, ${MON_EN[m]} ${day}`)}</small></span>
     <span class="chip${us ? " ny" : ""}">${us ? bi("미국", "USA") : bi("한국", "KOREA")}</span>
-    <div><h3>${esc(place)}</h3>${isPast(r) ? `<p>${bi("지난 사역", "Completed")}</p>` : ""}</div>
+    <div><h3>${ko ? `${esc(ko)}<small class="sub">${esc(place)}</small>` : esc(place)}</h3>${isPast(r) ? `<p>${bi("지난 사역", "Completed")}</p>` : ""}</div>
     ${link ? `<a class="go" href="${esc(link)}">${bi("자세히", "Details")} →</a>` : "<span></span>"}
   </li>`;
 }

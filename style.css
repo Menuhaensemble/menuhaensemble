@@ -426,3 +426,4 @@ html[lang=ko] .hero .hero-s[data-ko] em{font-family:var(--serif-ko);font-style:n
 .wordmark small svg{width:19px;height:28px;color:var(--dawn)}
 .cityCard .mark{width:30px;height:44px;color:var(--dawn);opacity:.8}
 .route .comma{position:absolute;left:50%;top:44%;width:clamp(20px,2.2vw,30px);height:auto;transform:translate(-50%,-50%);color:var(--dawn)}
+.events h3 small.sub{display:block;margin-top:4px;font:400 14px/1.4 var(--sans);letter-spacing:0;color:var(--mute)}
