@@ -149,7 +149,7 @@ document.getElementById("upcoming").innerHTML = SCHEDULE.filter(r => !isPast(r))
   || `<li><div><h3>${bi("새 일정을 준비하고 있습니다", "New dates coming soon")}</h3></div></li>`;
 document.getElementById("artistPreview").innerHTML = ARTIST_ORDER.slice(0, 4).map(id => {
   const a = ARTISTS[id];
-  return `<a class="artist" href="artist.html?id=${id}"><div class="ph"><img src="${a.photo}" alt="${esc(a.ko)}" loading="lazy"></div>
+  return `<a class="artist" href="artist.html?id=${id}"><div class="ph"><img src="${a.photo}" style="object-position:${a.pos || "50% 50%"}" alt="${esc(a.ko)}" loading="lazy"></div>
     <p class="part">${bi(a.part.ko, a.part.en)}</p><h3>${bi(a.ko + `<small>${a.en}</small>`, a.en + `<small>${a.ko}</small>`)}</h3></a>`;
 }).join("");
 </script>

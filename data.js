@@ -66,7 +66,8 @@ const STAFF = [
 ];
 
 /* 연주자 프로필 (기존 사이트 원문 그대로. 원문이 영어인 분은 영어, 한국어인 분은 한국어)
-   blocks: 문단은 문자열, 목록은 {h:"제목", list:[...]} */
+   blocks: 문단은 문자열, 목록은 {h:"제목", list:[...]}
+   pos: 사진이 잘릴 때 보여 줄 위치 (가로% 세로%, 기본 "50% 50%") */
 const ARTISTS = {
   "jonghyun-park": { ko: "박종현", en: "Jonghyun Park", part: { ko: "테너", en: "Tenor" }, photo: "img/artists/jonghyun-park.jpg",
     quote: { text: "In what might have been the single most spine-tingly moment of the evening, tenor Jonghyun Park delivered a ravishingly beautiful, note-perfect performance of “Una furtiva lagrima” from Donizetti’s “Elixir of Love.” This is a standard aria, very often done, yet it’s rare to hear it sung with this degree of tonal purity, technical command and aching pathos.", by: "San Francisco Chronicle" },
@@ -188,7 +189,7 @@ const ARTISTS = {
       "폴란드 신포니아 바르소비아, 프라하 국립 오케스트라, 아르메니아 국립 오케스트라, 수원시립교향악단, 경기필하모닉오케스트라, 강남심포니오케스트라, 프라임필하모닉오케스트라, 뉴코리아필하모닉오케스트라 등 국내외 저명 오케스트라와 꾸준히 협연 무대를 가졌다.",
       "또한 프라하 루돌피눔, 빈 무지크페라인 브람스홀, 불가리아 소피아 홀, 루마니아 아테네움, 독일 도르트문트 오케스터첸트룸(Orchesterzentrum)을 비롯해 예술의전당 콘서트홀, 롯데콘서트홀, 세종문화회관 대극장, 금호아트홀, 수원SK아트리움, 경기아트센터, 여수 예울마루 대극장 등 국내외 주요 무대에서 연주, 협연하였다.",
     ] },
-  "yohan-won": { ko: "원요한", en: "Yohan Won", part: { ko: "피아노 · 작곡", en: "Piano · Composer" }, photo: "img/artists/yohan-won.jpg",
+  "yohan-won": { ko: "원요한", en: "Yohan Won", part: { ko: "피아노 · 작곡", en: "Piano · Composer" }, photo: "img/artists/yohan-won.jpg", pos: "24% 40%",
     blocks: [
       "작곡가/피아니스트 원요한은 넓은 음악 스펙트럼으로 독보적인 커리어를 쌓고 있는 음악가이다. 서울예고 피아노과와 서울대 기악과를 우등으로 졸업하고, 한국예술종합학교 오케스트라지휘과 대학원을 졸업한 그는 서울 청소년 실내악 콩쿠르(서울예고 실내악 콩쿠르)에서 대상, 큐슈바흐국제콩쿠르에서 1위를 수상했다. 서울대 재학시절 수차례 성적전액장학생으로 선발 되었고, 서울예고 교류음악회와 서울대 화요음악회의 연주자로 선정되었다.",
       "2015년 제주국제컨벤션센터에서 개최된 UN모의회의에서의 초청연주를 비롯하여 별다방도서관콘서트, YAMAHA CONCERT SALON 등 다양한 무대에서 연주하는 한편 뮤지컬 <알라딘>, <위키드(내한 투어, 라이센스)>, <물랑루즈!>, <라이언킹 : 인터네셔널 투어>, <디어에반핸슨>, <라스트파이브이어스>, <매디슨카운티의 다리>, <쓰릴미>, <구텐버그>, <젠틀맨스 가이드 : 사랑과 살인편>, <Let’s play! 앤서니 브라운>, <오시에 오시게>, <샤이닝> 등 다양한 작품에서 활약했다.",

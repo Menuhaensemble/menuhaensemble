@@ -34,7 +34,7 @@ else {
   const blocks = a.blocks.map(b => typeof b === "string" ? `<p>${esc(b)}</p>` : `<h4>${esc(b.h)}</h4><ul>${b.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("");
   const isKo = /[가-힣]/.test(JSON.stringify(a.blocks));
   el.innerHTML = `
-    <div class="ph"><img src="${a.photo}" alt="${esc(a.ko)} ${esc(a.en)}"></div>
+    <div class="ph"><img src="${a.photo}" style="object-position:${a.pos || "50% 50%"}" alt="${esc(a.ko)} ${esc(a.en)}"></div>
     <div>
       <a class="crumb" href="artists.html">← ${bi("연주자 목록", "All artists")}</a>
       <p class="part">${bi(a.part.ko, a.part.en)}</p>
