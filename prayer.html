@@ -8,7 +8,8 @@
 <meta property="og:title" content="앙상블 메누하 · Ensemble Menuha">
 <meta property="og:description" content="Classical Music Missionary · Seoul · New York">
 <meta property="og:image" content="img/site-1.jpg">
-<meta name="theme-color" content="#f7f3ec">
+<meta name="theme-color" content="#f8f7f4">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -53,9 +54,10 @@ document.getElementById("giveGrid").innerHTML = `
     ${btn(GIVE.kr.kakaopay, bi("카카오페이로 후원", "KakaoPay"), bi("카카오톡에서 바로 송금", "Send in KakaoTalk"), bi("바로 가기", "Open"))}
     ${GIVE.kr.bank ? btn("", bi("계좌이체", "Bank transfer"), "", "", GIVE.kr.bank) : btn("", bi("계좌이체", "Bank transfer"), bi("계좌번호 복사 후 이체", "Copy the account number"))}
   </div>
-  <div class="giveCol us"><h3><i></i>${bi("미국에서 후원", "Give in the USA")}</h3><p>Apple Pay · Google Pay · Card · Zelle</p>
+  <div class="giveCol us"><h3><i></i>${bi("미국에서 후원", "Give in the USA")}</h3><p>Apple Pay · Google Pay · Venmo · Zelle · PayPal</p>
     ${btn(GIVE.us.card, "Apple Pay · Google Pay · Card", bi("한 번 또는 매월 후원", "One-time or monthly"), bi("후원하기", "Give"))}
-    ${GIVE.us.zelle ? btn("", "Zelle", "", "", GIVE.us.zelle) : btn("", "Zelle", bi("은행 앱에서 Zelle로 송금", "Send from your bank app"))}
+    ${btn(GIVE.us.venmo && `https://venmo.com/u/${GIVE.us.venmo.replace(/^@/, "")}`, "Venmo", GIVE.us.venmo ? "@" + esc(GIVE.us.venmo.replace(/^@/, "")) : bi("Venmo 앱으로 바로 송금", "Opens the Venmo app"), bi("바로 가기", "Open"))}
+    ${GIVE.us.zelle ? btn("", bi("Zelle — 은행 앱에서 송금", "Zelle — from your bank app"), "", "", GIVE.us.zelle) : btn("", "Zelle", bi("은행 앱에서 Zelle로 송금", "Send from your bank app"))}
     ${btn(GIVE.us.paypal, "PayPal", bi("PayPal 계정으로 후원", "Give with PayPal"), bi("후원하기", "Give"))}
   </div>`;
 document.getElementById("giveGrid").addEventListener("click", e => {

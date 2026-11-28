@@ -234,12 +234,16 @@ const SCHEDULE = [
 const VIDEOS = ["jTmlsZ1ny3g","WHvU96SVR7Y","XRIlKeS2PFw","DJ46YPEf82Q"];
 
 /* 후원 방법. 값을 채우면 버튼이 바로 켜집니다 (비어 있으면 '준비 중'으로 보임)
-   - 한국 toss: 토스 송금 링크 (예: https://toss.me/아이디)
-   - 한국 kakaopay: 카카오페이 송금 링크 (카카오페이 앱 > 송금 > 송금코드/링크)
-   - 한국 bank: "은행명 계좌번호 예금주" 한 줄 → '계좌 복사' 버튼이 됩니다
-   - 미국 card: Apple Pay·Google Pay·카드 결제 링크 (Stripe Payment Link, Donorbox, PayPal 등)
-   - 미국 zelle: Zelle 에 등록된 이메일 또는 전화번호 → '복사' 버튼이 됩니다 */
+   한국
+   - toss:     토스 송금 링크          예) "https://toss.me/menuha"
+   - kakaopay: 카카오페이 송금 링크     예) "https://qr.kakaopay.com/xxxxxxxx"
+   - bank:     "은행 계좌번호 예금주"  → '계좌 복사' 버튼
+   미국
+   - card:   Apple Pay · Google Pay · 카드 결제 링크 (Donorbox / Stripe / PayPal 후원 페이지)
+   - venmo:  Venmo 아이디 (@ 빼고)    예) "Menuha-Ensemble" → venmo.com/u/아이디 로 앱이 열림
+   - zelle:  Zelle 에 등록된 이메일 또는 전화번호 → '복사' 버튼
+   - paypal: PayPal.me 링크           예) "https://paypal.me/menuha" */
 const GIVE = {
   kr: { toss: "", kakaopay: "", bank: "" },
-  us: { card: "", zelle: "", paypal: "" },
+  us: { card: "", venmo: "", zelle: "", paypal: "" },
 };

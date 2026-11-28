@@ -17,7 +17,7 @@ const isPast = row => new Date((row[4] || row[0]) + "T23:59:59") < TODAY;
 (() => {
   const R = document.body.dataset.root || "";   // 하위 폴더 페이지는 <body data-root="../">
   const here = document.body.dataset.page || location.pathname.split("/").pop() || "index.html";
-  const mark = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 34 24"><path d="M3 21a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="17" r="3.2" fill="#a87a34"/></symbol></svg>`;
+  const mark = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 24 34"><circle cx="11" cy="10" r="8" fill="currentColor"/><path d="M18.4 12.6C17.6 21 13.4 27.4 6 31.4" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol></svg>`;
   const links = NAV.map(([h, ko, en]) => `<li><a href="${R}${h}"${here === h || (h === "artists.html" && here === "artist.html") ? ' aria-current="page"' : ""}>${bi(ko, en)}</a></li>`).join("");
   document.body.insertAdjacentHTML("afterbegin", `${mark}
   <nav id="nav">
