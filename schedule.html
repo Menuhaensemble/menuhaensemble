@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사역 일정 · 앙상블 메누하</title>
+<meta name="description" content="히브리어로 ‘안식’을 뜻하는 메누하. 2015년 창단, 한국과 미국을 거점으로 음악을 통해 복음을 전하는 30여 명의 전문 음악인 선교단체.">
+<meta property="og:title" content="앙상블 메누하 · Ensemble Menuha">
+<meta property="og:description" content="Classical Music Missionary · Seoul · New York">
+<meta property="og:image" content="img/site-1.jpg">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<body>
+<header class="phead"><div class="wrap">
+  <p class="kicker">Ministry Schedule</p>
+  <h1 data-ko>2026 <em>사역</em> 일정</h1><h1 data-en>2026 Ministry <em>schedule</em></h1>
+  <p class="lead" data-ko>거의 매주 한국과 미국의 교회와 사역 현장에서 찬양합니다. 아래 카드를 누르면 한 나라의 일정만 볼 수 있습니다.</p><p class="lead" data-en>Almost every week, we lead praise at churches and ministries in Korea and the United States. Tap a card to see one country only.</p>
+</div></header>
+
+<section class="band" style="padding-top:clamp(40px,4vw,60px)">
+  <div class="wrap">
+    <div class="regions">
+      <button type="button" class="region" data-f="kr" aria-pressed="false"><span><b data-ko>한국 사역</b><b data-en>Korea</b><small data-ko>서울 · 경기 · 강원 · 대전 외</small><small data-en>Seoul and across Korea</small></span><span class="big" id="nKR"></span></button>
+      <button type="button" class="region us" data-f="us" aria-pressed="false"><span><b data-ko>미국 사역</b><b data-en>USA</b><small data-ko>뉴욕 · 뉴저지</small><small data-en>New York · New Jersey</small></span><span class="big" id="nUS"></span></button>
+    </div>
+    <div class="headrow" style="margin-top:40px">
+      <p class="mute" id="count"></p>
+      <div class="filters" role="group" aria-label="지역">
+        <button type="button" data-f="all" aria-pressed="true"><span data-ko>전체</span><span data-en>All</span></button>
+        <button type="button" data-f="kr" aria-pressed="false"><i class="dot"></i><span data-ko>한국</span><span data-en>Korea</span></button>
+        <button type="button" data-f="us" aria-pressed="false"><i class="dot us"></i><span data-ko>미국</span><span data-en>USA</span></button>
+      </div>
+    </div>
+    <div id="months"></div>
+    <div class="cta" style="margin-top:64px"><a class="btn dawn" href="invite.html"><span data-ko>우리 교회에 초청하기</span><span data-en>Invite us to your church</span> <span class="ar">→</span></a></div>
+  </div>
+</section>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+
+const MK = ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"], ME = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const by = {}; SCHEDULE.forEach(r => (by[r[0].slice(0, 7)] ||= []).push(r));
+document.getElementById("months").innerHTML = Object.entries(by).map(([k, rows]) => { const m = +k.slice(5) - 1;
+  return `<section class="month"><h3 class="mh">${bi(MK[m], ME[m])}</h3><ul class="events">${rows.map(eventRow).join("")}</ul></section>`; }).join("");
+const nk = SCHEDULE.filter(r => r[3] === "kr").length, nu = SCHEDULE.filter(r => r[3] === "us").length, up = SCHEDULE.filter(r => !isPast(r)).length;
+document.getElementById("nKR").textContent = nk; document.getElementById("nUS").textContent = nu;
+document.getElementById("count").innerHTML = bi(`올해 ${SCHEDULE.length}개의 사역 · 남은 일정 ${up}개`, `${SCHEDULE.length} ministries this year · ${up} upcoming`);
+let cur = "all";
+const apply = f => { cur = f;
+  document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === f));
+  document.querySelectorAll(".month").forEach(sec => { let any = false;
+    sec.querySelectorAll("li").forEach(li => { const show = f === "all" || li.dataset.city === f; li.hidden = !show; any ||= show; });
+    sec.hidden = !any; }); };
+document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => apply(b.classList.contains("region") && cur === b.dataset.f ? "all" : b.dataset.f)));
+
+</script>
+</body>
+</html>

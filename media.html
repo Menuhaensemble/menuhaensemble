@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영상 · 앙상블 메누하</title>
+<meta name="description" content="히브리어로 ‘안식’을 뜻하는 메누하. 2015년 창단, 한국과 미국을 거점으로 음악을 통해 복음을 전하는 30여 명의 전문 음악인 선교단체.">
+<meta property="og:title" content="앙상블 메누하 · Ensemble Menuha">
+<meta property="og:description" content="Classical Music Missionary · Seoul · New York">
+<meta property="og:image" content="img/site-1.jpg">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<body>
+<header class="phead"><div class="wrap">
+  <p class="kicker">Media</p>
+  <h1 data-ko>메누하의 <em>무대</em></h1><h1 data-en>Menuha on <em>stage</em></h1>
+</div></header>
+
+<section class="band" style="padding-top:clamp(48px,5vw,72px)">
+  <div class="wrap">
+    <div class="vgrid" id="videos" style="margin-top:0"></div>
+    <div class="cta" style="margin-top:56px">
+      <a class="btn" id="yt"><span>YouTube</span> <span class="ar">→</span></a>
+      <a class="btn line" id="ig"><span>Instagram</span></a>
+    </div>
+  </div>
+</section>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+
+document.getElementById("videos").innerHTML = VIDEOS.map(v => `<div class="v"><iframe src="https://www.youtube-nocookie.com/embed/${v}" title="Ensemble Menuha" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`).join("");
+document.getElementById("yt").href = SITE.youtube; document.getElementById("ig").href = SITE.instagram;
+</script>
+</body>
+</html>

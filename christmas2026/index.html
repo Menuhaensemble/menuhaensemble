@@ -41,22 +41,7 @@
 @media (max-width:960px){.hooks{grid-template-columns:minmax(0,1fr)}.act{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
-<body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="0 0 34 24"><path d="M3 21a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="17" r="3.2" fill="#a87a34"/></symbol>
-</svg>
-
-<nav id="nav">
-  <a class="logo" href="../" aria-label="Ensemble Menuha"><svg><use href="#mark"/></svg><b>Ensemble<i>Menuha</i></b></a>
-  <ul>
-    <li><a href="#concert"><span data-ko>공연 안내</span><span data-en>Concert</span></a></li>
-    <li><a href="#program"><span data-ko>프로그램</span><span data-en>Program</span></a></li>
-    <li><a href="../#schedule"><span data-ko>전체 일정</span><span data-en>Schedule</span></a></li>
-    <li><button class="lang" id="lang" type="button" aria-label="Switch language">EN</button></li>
-    <li><a class="nav-cta" href="../#give"><span data-ko>후원하기</span><span data-en>Give</span></a></li>
-  </ul>
-</nav>
+<body data-root="../" data-page="schedule.html">
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -117,22 +102,12 @@
       <p><b>김신실</b><span data-ko>배우</span><span data-en>Actor</span></p>
       <p><b>박문수</b><span data-ko>연출</span><span data-en>Director</span></p>
     </div>
-    <a class="back" href="../#schedule"><span data-ko>← 앙상블 메누하 전체 일정</span><span data-en>← All Ensemble Menuha events</span></a>
+    <a class="back" href="../schedule.html"><span data-ko>← 앙상블 메누하 전체 일정</span><span data-en>← All Ensemble Menuha events</span></a>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <blockquote>“Come to me, all you who are weary and burdened, and I will give you rest.”
-      <small data-ko>마태복음 11:28 — 수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라</small>
-      <small data-en>Matthew 11:28</small></blockquote>
-    <div class="bottom">
-      <a class="logo" href="../"><svg><use href="#mark"/></svg><b>Ensemble<i>Menuha</i></b></a>
-      <span>Seoul · New York &nbsp;·&nbsp; © 2026 Ensemble Menuha</span>
-    </div>
-  </div>
-</footer>
-
+<script src="../data.js"></script>
+<script src="../layout.js"></script>
 <script>
 {
 const acts=[
@@ -145,15 +120,6 @@ const acts=[
 let n=0;
 document.getElementById("acts").innerHTML=acts.map(([en,ko,songs])=>`<div class="act"><div><h3>${en}</h3><p class="k">${ko}</p></div><ol>${songs.map(([t,p])=>`<li><i>${++n}</i><span>${t}<small>${p}</small></span></li>`).join("")}</ol></div>`).join("");
 
-const nav=document.getElementById("nav");
-const f=()=>nav.classList.toggle("solid",window.scrollY>20);
-window.addEventListener("scroll",f,{passive:true});f();
-
-const root=document.documentElement,btn=document.getElementById("lang");
-const set=l=>{root.lang=l;btn.textContent=l==="ko"?"EN":"한국어";try{localStorage.setItem("lang",l)}catch(e){}};
-let saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
-set(saved==="en"?"en":"ko");
-btn.addEventListener("click",()=>set(root.lang==="ko"?"en":"ko"));
 }
 </script>
 </body>

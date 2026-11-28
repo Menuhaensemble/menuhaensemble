@@ -4,53 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>앙상블 메누하 · Ensemble Menuha</title>
-<meta name="description" content="음악이 필요한 곳이라면 어디든. 한국에서 시작해 뉴욕까지, 찬양으로 하나님을 전하는 젊은 클래식 음악가들의 사역 공동체.">
+<meta name="description" content="히브리어로 ‘안식’을 뜻하는 메누하. 2015년 창단, 한국과 미국을 거점으로 음악을 통해 복음을 전하는 30여 명의 전문 음악인 선교단체.">
 <meta property="og:title" content="앙상블 메누하 · Ensemble Menuha">
-<meta property="og:description" content="음악이 필요한 곳이라면 어디든. Seoul → New York.">
-<meta property="og:type" content="website">
+<meta property="og:description" content="Classical Music Missionary · Seoul · New York">
+<meta property="og:image" content="img/site-1.jpg">
 <meta name="theme-color" content="#f7f3ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- 로고: 늘임표(𝄐). 호 = 서울과 뉴욕을 잇는 길, 점 = 쉼(메누하) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="0 0 34 24"><path d="M3 21a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="17" r="3.2" fill="#a87a34"/></symbol>
-</svg>
-
-<nav id="nav">
-  <a class="logo" href="#top" aria-label="Ensemble Menuha"><svg><use href="#mark"/></svg><b>Ensemble<i>Menuha</i></b></a>
-  <ul>
-    <li><a href="#story"><span data-ko>이야기</span><span data-en>Story</span></a></li>
-    <li><a href="#ministry"><span data-ko>사역</span><span data-en>Ministry</span></a></li>
-    <li><a href="#schedule"><span data-ko>일정</span><span data-en>Schedule</span></a></li>
-    <li><a href="#musicians"><span data-ko>단원</span><span data-en>Musicians</span></a></li>
-    <li><a href="#invite"><span data-ko>초청</span><span data-en>Invite</span></a></li>
-    <li><button class="lang" id="lang" type="button" aria-label="Switch language">EN</button></li>
-    <li><a class="nav-cta" href="#give"><span data-ko>후원하기</span><span data-en>Give</span></a></li>
-  </ul>
-</nav>
-
 <!-- ─── 첫 화면 ─── -->
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow"><b>Ensemble Menuha</b> · <span data-ko>앙상블 메누하 — ‘메누하’는 히브리어로 쉼</span><span data-en>“menuha” means rest in Hebrew</span></p>
-    <h1 data-ko>음악이 필요한 곳이라면, <em>어디든.</em></h1>
-    <h1 data-en>Wherever music is needed, <em>we go.</em></h1>
-    <p class="lead" data-ko>한국에서 시작해 뉴욕까지. 찬양으로 하나님을 전하는 젊은 클래식 음악가들의 사역 공동체입니다.</p>
-    <p class="lead" data-en>From Korea to New York — a community of young classical musicians sharing God through praise.</p>
+    <h1 class="wordmark" aria-label="Ensemble Menuha"><small><svg aria-hidden="true"><use href="#mark"/></svg>Ensemble</small><span>Menuha</span></h1>
+    <p class="eyebrow" style="margin:18px 0 0"><b>Classical Music Missionary</b> · <span data-ko>‘메누하(מְנוּחָה)’는 히브리어로 안식</span><span data-en>“menuha” (מְנוּחָה) means rest in Hebrew</span></p>
+    <h2 class="slogan hero-s" data-ko>음악이 필요한 곳이라면, <em>어디든.</em></h2>
+    <h2 class="slogan hero-s" data-en>Wherever music is needed, <em>we go.</em></h2>
+    <p class="lead" data-ko>2015년 창단, 한국과 미국을 거점으로 음악을 통해 복음을 전하는 30여 명의 전문 음악인 선교단체입니다.</p>
+    <p class="lead" data-en>Founded in 2015, a missionary organization of over 30 professional musicians proclaiming the Gospel through music, based in Korea and the United States.</p>
     <div class="cta">
-      <a class="btn dawn" href="#invite"><span data-ko>사역 초청하기</span><span data-en>Invite us</span> <span class="ar">→</span></a>
-      <a class="btn line" href="#give"><span data-ko>후원으로 함께하기</span><span data-en>Partner with us</span></a>
+      <a class="btn dawn" href="invite.html"><span data-ko>사역 초청하기</span><span data-en>Invite us</span> <span class="ar">→</span></a>
+      <a class="btn line" href="prayer.html#give"><span data-ko>기도와 후원으로 함께하기</span><span data-en>Pray & partner with us</span></a>
     </div>
 
-    <!-- 대표 그림: 서울에서 뉴욕까지 이어지는 늘임표 -->
     <div class="route" aria-hidden="true">
       <svg viewBox="0 0 1000 260" preserveAspectRatio="none">
         <path class="arc" pathLength="1" vector-effect="non-scaling-stroke" d="M6 258 C 120 -60, 880 -60, 994 258"/>
@@ -58,207 +39,118 @@
       <span class="dot" style="position:absolute;left:0;bottom:44px;width:12px;height:12px;margin:0 0 -6px 0;border-radius:50%;background:var(--ink)"></span>
       <span class="dot" style="position:absolute;right:0;bottom:44px;width:12px;height:12px;margin:0 0 -6px 0;border-radius:50%;background:var(--ink)"></span>
       <span class="dot" style="position:absolute;left:50%;top:46%;width:clamp(18px,2vw,26px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--dawn)"></span>
-      <span class="city l">SEOUL<small data-ko>서울 · 매주 이어지는 사역</small><small data-en>Weekly ministry</small></span>
-      <span class="rest">menuha<small data-ko>쉼, 그리고 찬양</small><small data-en>rest & praise</small></span>
-      <span class="city r">NEW YORK<small data-ko>뉴욕 · 넓혀가는 사역</small><small data-en>Growing ministry</small></span>
+      <span class="city l">SEOUL<small data-ko>한국 사무실 · 서초</small><small data-en>Korea office</small></span>
+      <span class="rest">menuha<small data-ko>안식, 그리고 찬양</small><small data-en>rest & praise</small></span>
+      <span class="city r">NEW YORK<small data-ko>뉴욕 사무실 · 로즐린</small><small data-en>New York office</small></span>
     </div>
 
     <div class="facts">
-      <div><b data-ko>매주</b><b data-en>Weekly</b><span data-ko>한국에서 이어지는 사역</span><span data-en>Ministry in Korea</span></div>
-      <div><b>2 Cities</b><span data-ko>서울 그리고 뉴욕</span><span data-en>Seoul and New York</span></div>
-      <div><b>Classical</b><span data-ko>클래식 음악가들의 공동체</span><span data-en>A community of classical musicians</span></div>
+      <div><b>2015</b><span data-ko>창단</span><span data-en>Founded</span></div>
+      <div><b>30+</b><span data-ko>전문 음악인</span><span data-en>Professional musicians</span></div>
+      <div><b>300+</b><span data-ko>한국과 미국에서의 공연</span><span data-en>Performances in Korea & the U.S.</span></div>
     </div>
   </div>
 </header>
 
-<!-- ─── 이야기 ─── -->
-<section class="band" id="story">
-  <div class="wrap story">
+<!-- ─── 소개 요약 ─── -->
+<section class="band">
+  <div class="wrap split">
     <div>
-      <p class="kicker">Our Story</p>
-      <h2 data-ko>쉼을 들고, <span class="serif">달려갑니다</span></h2>
-      <h2 data-en>We carry rest, <span class="serif">and we run</span></h2>
-      <!-- TODO: 창단 연도·계기 등 실제 이야기로 다듬어 주세요 -->
-      <p class="lead" data-ko>앙상블 메누하는 한국에서 시작된 젊은 클래식 음악가들의 모임입니다. 거의 매주 교회와 사역의 현장에서 찬양으로 예배를 섬기고 있고, 이제 뉴욕에서도 그 걸음을 넓혀가고 있습니다.</p>
-      <p class="lead" data-ko>우리에게 중요한 것은 무대의 크기나 사례가 아니라 찬양입니다. 지친 이들에게 하나님이 주시는 쉼(메누하)을 음악으로 전하는 것, 그것이 우리가 모인 이유입니다.</p>
-      <p class="lead" data-en>Ensemble Menuha began in Korea as a gathering of young classical musicians. Almost every week we serve churches and ministries through praise, and now we are widening our steps in New York.</p>
-      <p class="lead" data-en>What matters to us is not the size of the stage or the fee, but praise — bringing the rest (menuha) God gives to those who are weary.</p>
+      <p class="kicker">Ensemble Menuha is…</p>
+      <h2 data-ko>음악은 하나님의 <span class="serif">아름다움</span>을 드러내는 소명</h2>
+      <h2 data-en>Art is a noble calling to reveal <span class="serif">the beauty of God</span></h2>
+      <p class="lead" data-ko>실력이 곧 우상이 되어버린 치열한 문화예술계 속에서, 메누하는 성경적 가치를 실천하며 음악을 통해 복음을 전합니다. 안식을 뜻하는 이름처럼, 메누하의 무대는 하나님 안에서 누리는 쉼의 자리입니다.</p>
+      <p class="lead" data-en>In an arts scene where technical skill often becomes an idol, Menuha practices biblical values and proclaims the Gospel through music. As our name means rest, a Menuha stage is a place to rest in the presence of God.</p>
+      <a class="more" href="about.html"><span data-ko>메누하 소개 더 보기</span><span data-en>More about Menuha</span> →</a>
     </div>
-    <div class="cities">
-      <div class="cityCard">
-        <svg class="mark"><use href="#mark"/></svg>
-        <span class="tag">Korea</span>
-        <h3>Seoul</h3>
-        <p data-ko>사역이 시작된 곳. 거의 매주 교회와 예배, 사역 현장에서 찬양을 이어가고 있습니다.</p>
-        <p data-en>Where it began. Almost every week we lead praise in churches, services and ministries.</p>
-      </div>
-      <div class="cityCard ny">
-        <svg class="mark"><use href="#mark"/></svg>
-        <span class="tag">New York</span>
-        <h3>New York</h3>
-        <p data-ko>새로 열리는 길. 뉴욕과 롱아일랜드의 교회와 공동체로 사역을 넓혀가고 있습니다.</p>
-        <p data-en>A new road opening. Expanding to churches and communities across New York and Long Island.</p>
-      </div>
-    </div>
+    <figure class="photo" style="aspect-ratio:16/9"><img src="img/site-3.png" alt="앙상블 메누하 단원들" loading="lazy"></figure>
   </div>
 </section>
 
 <!-- ─── 사역 ─── -->
-<section class="band ink" id="ministry">
+<section class="band ink">
   <div class="wrap">
     <p class="kicker">Ministry</p>
-    <h2 data-ko>우리가 <span class="serif">섬기는</span> 방식</h2>
-    <h2 data-en>How we <span class="serif">serve</span></h2>
-    <p class="lead" data-ko>규모와 상관없이, 음악이 필요한 곳이라면 어디든 찾아갑니다.</p>
-    <p class="lead" data-en>Large or small, wherever music is needed, we come.</p>
-    <!-- TODO: 실제 사역 내용에 맞게 세 가지를 다듬어 주세요 -->
+    <h2 data-ko>메누하가 <span class="serif">감당하는</span> 사역</h2>
+    <h2 data-en>The ministry we <span class="serif">carry</span></h2>
     <div class="ways">
       <article class="way"><span class="n">I.</span>
-        <h3 data-ko>예배와 찬양</h3><h3 data-en>Worship & Praise</h3>
-        <p data-ko>주일 예배, 집회, 특별 예배에서 클래식 앙상블로 찬양을 섬깁니다.</p>
-        <p data-en>Leading praise as a classical ensemble for Sunday services, revivals and special worship.</p></article>
+        <h3 data-ko>음악으로 복음을, 문화를 새롭게</h3><h3 data-en>Gospel through music, culture renewed</h3>
+        <p data-ko>음악이 주는 감동을 넘어 하나님의 임재를 경험하게 하고, 이 시대의 문화예술을 성경적 시각으로 새롭게 조명합니다.</p>
+        <p data-en>Beyond emotional inspiration to the presence of God — reinterpreting contemporary culture through a biblical lens.</p></article>
       <article class="way"><span class="n">II.</span>
-        <h3 data-ko>찾아가는 음악회</h3><h3 data-en>Outreach Concerts</h3>
-        <p data-ko>작은 교회, 병원, 복지 현장 등 음악이 닿기 어려운 곳으로 먼저 찾아갑니다.</p>
-        <p data-en>Going first to small churches, hospitals and care settings where music rarely reaches.</p></article>
+        <h3 data-ko>열방을 향한 사역의 확장</h3><h3 data-en>Expanding to the nations</h3>
+        <p data-ko>국내와 북한(SYMC 협력), 미국 내 한인교회와 디아스포라, 뉴욕의 소수민족과 서남아시아까지.</p>
+        <p data-en>Korea, North Korea (with SYMC), Korean churches and the diaspora in the U.S., minority communities in New York, and South & West Asia.</p></article>
       <article class="way"><span class="n">III.</span>
-        <h3 data-ko>복음을 담은 연주회</h3><h3 data-en>Concerts of Hope</h3>
-        <p data-ko>클래식과 찬송가 편곡으로 교회 밖의 이웃에게도 복음의 메시지를 전합니다.</p>
-        <p data-en>Classical works and hymn arrangements that carry the gospel to neighbours beyond the church.</p></article>
+        <h3 data-ko>음악선교 프로젝트 100</h3><h3 data-en>Music Mission Project 100</h3>
+        <p data-ko>100개 지역교회와 협력하는 음악회로 문화예술 사역을 지원하고, 지속 가능한 문화선교 네트워크를 세웁니다.</p>
+        <p data-en>Concerts with 100 local churches to support arts ministry and build a sustainable cultural mission network.</p></article>
     </div>
+    <a class="more" href="prayer.html"><span data-ko>기도제목 전체 보기</span><span data-en>All prayer requests</span> →</a>
   </div>
 </section>
 
-<!-- ─── 일정 ─── -->
-<section class="band" id="schedule">
+<!-- ─── 다가오는 일정 ─── -->
+<section class="band">
   <div class="wrap">
     <div class="headrow">
-      <div><p class="kicker">Schedule</p>
+      <div><p class="kicker">Ministry Schedule</p>
         <h2 data-ko>다가오는 <span class="serif">사역</span></h2><h2 data-en>Upcoming <span class="serif">ministry</span></h2></div>
-      <div class="filters" role="group" aria-label="City">
-        <button type="button" data-f="all" aria-pressed="true"><span data-ko>전체</span><span data-en>All</span></button>
-        <button type="button" data-f="kr" aria-pressed="false"><span data-ko>한국</span><span data-en>Korea</span></button>
-        <button type="button" data-f="ny" aria-pressed="false"><span data-ko>뉴욕</span><span data-en>New York</span></button>
-      </div>
+      <a class="more" style="margin:0" href="schedule.html"><span data-ko>전체 일정</span><span data-en>Full schedule</span> →</a>
     </div>
-    <!-- 일정 추가: <li data-city="kr|ny"> 하나를 복사해 날짜순으로 넣으세요 -->
-    <ul class="events" id="events">
-      <li data-city="ny">
-        <span class="d">12.20<small data-ko>2026 · 일 오후 6:30</small><small data-en>2026 · Sun 6:30 PM</small></span>
-        <span class="chip ny">NEW YORK</span>
-        <div><h3 data-ko>제5회 로즐린 크리스마스 콘서트</h3><h3 data-en>5th Roslyn Christmas Concert</h3>
-          <p data-ko>로즐린한인교회 본당 · Roslyn Heights, NY · 전석 초대</p><p data-en>Roslyn Korean Methodist Church · Roslyn Heights, NY · Free</p></div>
-        <a class="go" href="christmas2026/"><span data-ko>자세히</span><span data-en>Details</span> →</a>
-      </li>
-      <li data-city="kr" class="tbd">
-        <span class="d">—<small data-ko>매주</small><small data-en>Weekly</small></span>
-        <span class="chip">KOREA</span>
-        <div><h3 data-ko>한국 정기 사역 일정이 이곳에 들어갑니다</h3><h3 data-en>Weekly ministry in Korea will be listed here</h3>
-          <p data-ko>기존 웹사이트에서 옮겨 올 예정</p><p data-en>To be imported</p></div>
-      </li>
-    </ul>
+    <ul class="events" id="upcoming"></ul>
   </div>
 </section>
 
-<!-- ─── 단원 ─── -->
-<section class="band" id="musicians" style="padding-top:0">
+<!-- ─── 연주자 미리보기 ─── -->
+<section class="band" style="padding-top:0">
   <div class="wrap">
-    <p class="kicker">Musicians</p>
-    <h2 data-ko>함께 <span class="serif">찬양하는</span> 사람들</h2>
-    <h2 data-en>The people who <span class="serif">praise</span> together</h2>
-    <!-- 단원 목록은 맨 아래 <script> 의 MEMBERS 에서 관리합니다 -->
-    <div class="people" id="people"></div>
-    <p class="note" data-ko>단원 명단은 기존 웹사이트에서 옮겨 와 채울 예정입니다.</p>
-    <p class="note" data-en>Full roster coming soon.</p>
+    <div class="headrow">
+      <div><p class="kicker">Artists</p>
+        <h2 data-ko>함께 <span class="serif">찬양하는</span> 연주자들</h2><h2 data-en>The artists who <span class="serif">praise</span> together</h2></div>
+      <a class="more" style="margin:0" href="artists.html"><span data-ko>연주자 전체 보기</span><span data-en>All artists</span> →</a>
+    </div>
+    <div class="artists" id="artistPreview"></div>
   </div>
 </section>
 
-<!-- ─── 후원 ─── -->
-<section class="give" id="give">
+<!-- ─── 영상 ─── -->
+<section class="band ink">
   <div class="wrap">
-    <p class="kicker">Partner with us</p>
-    <h2 data-ko>찬양이 먼저입니다. 그래서 <span class="serif">함께할 손</span>이 필요합니다.</h2>
-    <h2 data-en>Praise comes first. That’s why we need <span class="serif">partners.</span></h2>
-    <p class="lead" data-ko>우리는 사례보다 찬양을 먼저 생각합니다. 작은 교회와 사역지에도 기꺼이 달려갈 수 있도록, 더 먼 곳까지 사역을 넓힐 수 있도록 여러분의 동역이 필요합니다.</p>
-    <p class="lead" data-en>We put praise before fees. To keep saying yes to small churches and far-away places, and to grow this ministry, we need you alongside us.</p>
-    <div class="giveWays">
-      <div><b data-ko>기도로</b><b data-en>Pray</b><span data-ko>매주의 사역과 단원들을 위해 기도해 주세요.</span><span data-en>Pray for our weekly ministry and musicians.</span></div>
-      <div><b data-ko>정기 후원으로</b><b data-en>Give monthly</b><span data-ko>이동, 악기, 사역 준비에 쓰이는 든든한 기반이 됩니다.</span><span data-en>A steady base for travel, instruments and preparation.</span></div>
-      <div><b data-ko>초청으로</b><b data-en>Invite us</b><span data-ko>여러분의 교회와 공동체에 메누하를 불러 주세요.</span><span data-en>Bring Menuha to your church or community.</span></div>
+    <div class="headrow">
+      <div><p class="kicker">Media</p><h2 data-ko>메누하의 <span class="serif">무대</span></h2><h2 data-en>On <span class="serif">stage</span></h2></div>
+      <a class="more" style="margin:0" href="media.html"><span data-ko>영상 더 보기</span><span data-en>More videos</span> →</a>
     </div>
-    <!-- TODO: 후원 방법(계좌·온라인 후원 링크)이 정해지면 아래 버튼 주소를 바꿔 주세요 -->
-    <div class="cta">
-      <a class="btn" href="mailto:menuha316@gmail.com?subject=%ED%9B%84%EC%9B%90%20%EB%AC%B8%EC%9D%98"><span data-ko>후원 안내 받기</span><span data-en>How to give</span> <span class="ar">→</span></a>
-      <a class="btn light" href="#invite"><span data-ko>사역 초청하기</span><span data-en>Invite us</span></a>
-    </div>
+    <div class="vfeature"><iframe src="https://www.youtube-nocookie.com/embed/jTmlsZ1ny3g" title="Ensemble Menuha" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
   </div>
 </section>
 
 <!-- ─── 초청 ─── -->
-<section class="band" id="invite">
+<section class="band">
   <div class="wrap invite">
     <div>
-      <p class="kicker">Invite</p>
+      <p class="kicker">How to invite</p>
       <h2 data-ko>부르시면, <span class="serif">갑니다.</span></h2>
       <h2 data-en>Call us, <span class="serif">we’ll come.</span></h2>
-      <p class="lead" data-ko>예배, 집회, 음악회, 병원과 선교 현장까지. 장소와 규모, 사례에 상관없이 먼저 연락 주세요. 함께 기도하며 편성과 곡을 준비하겠습니다.</p>
-      <p class="lead" data-en>Services, revivals, concerts, hospitals, mission fields — whatever the size or budget, reach out first. We’ll pray with you and shape the program together.</p>
+      <p class="lead" data-ko>‘앙상블 메누하’와 은혜를 나누기를 원하는 교회나 단체는 연락주시면 자세한 안내를 해 드립니다.</p>
+      <p class="lead" data-en>If you are a church or organization that would like to share grace with Ensemble Menuha, please contact us and we will provide detailed information.</p>
+      <div class="cta"><a class="btn dawn" href="invite.html"><span data-ko>초청 신청하기</span><span data-en>Invite Ensemble Menuha</span> <span class="ar">→</span></a></div>
     </div>
-    <dl class="contactList">
-      <!-- TODO: 실제 연락처로 바꿔 주세요 -->
-      <div><dt>Email</dt><dd><a href="mailto:menuha316@gmail.com">menuha316@gmail.com</a></dd></div>
-      <div><dt>Instagram</dt><dd><a href="#">@ensemble.menuha</a></dd></div>
-      <div><dt>Korea</dt><dd data-ko>서울 및 전국</dd><dd data-en>Seoul & nationwide</dd></div>
-      <div><dt>USA</dt><dd>New York · Long Island</dd></div>
-    </dl>
+    <figure class="photo" style="aspect-ratio:16/9"><img src="img/site-4.jpg" alt="교회에서 연주하는 앙상블 메누하" loading="lazy"></figure>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <blockquote>“Come to me, all you who are weary and burdened, and I will give you rest.”
-      <small data-ko>마태복음 11:28 — 수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라</small>
-      <small data-en>Matthew 11:28</small></blockquote>
-    <div class="bottom">
-      <a class="logo" href="#top"><svg><use href="#mark"/></svg><b>Ensemble<i>Menuha</i></b></a>
-      <span>Seoul · New York &nbsp;·&nbsp; © 2026 Ensemble Menuha</span>
-    </div>
-  </div>
-</footer>
-
+<script src="data.js"></script>
+<script src="layout.js"></script>
 <script>
-{
-/* ===== 단원 데이터 =====
-   [한글 이름, 영문 이름, 파트, 지역("kr" 또는 "ny"), 사진 경로(선택)]
-   기존 웹사이트를 받으면 여기를 채웁니다. 지금은 확인된 세 명만 임시로 넣어 두었습니다. */
-const MEMBERS=[
-  ["양지혜","Jihye Yang","Piano","ny"],
-  ["진찬희","Chanhee Jin","Violin","ny"],
-  ["진은애","Eunae Jin","Cello","ny"],
-];
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-document.getElementById("people").innerHTML=MEMBERS.map(([ko,en,part,city,photo])=>`
-  <div class="p"><div class="av">${photo?`<img src="${esc(photo)}" alt="" loading="lazy">`:esc(en.split(" ").map(w=>w[0]).join(""))}</div>
-  <div><b><span data-ko>${esc(ko)}</span><span data-en>${esc(en)}</span></b><span>${esc(part)}</span>
-  <span class="loc ${city==="ny"?"ny":""}">${city==="ny"?"NEW YORK":"KOREA"}</span></div></div>`).join("");
-
-/* 일정 지역 필터 */
-const btns=document.querySelectorAll(".filters button");
-btns.forEach(b=>b.addEventListener("click",()=>{
-  btns.forEach(x=>x.setAttribute("aria-pressed",x===b));
-  document.querySelectorAll("#events li").forEach(li=>li.hidden=b.dataset.f!=="all"&&li.dataset.city!==b.dataset.f);
-}));
-
-const nav=document.getElementById("nav");
-const f=()=>nav.classList.toggle("solid",window.scrollY>20);
-window.addEventListener("scroll",f,{passive:true});f();
-
-const root=document.documentElement,btn=document.getElementById("lang");
-const set=l=>{root.lang=l;btn.textContent=l==="ko"?"EN":"한국어";try{localStorage.setItem("lang",l)}catch(e){}};
-let saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
-set(saved==="en"?"en":"ko");
-btn.addEventListener("click",()=>set(root.lang==="ko"?"en":"ko"));
-}
+document.getElementById("upcoming").innerHTML = SCHEDULE.filter(r => !isPast(r)).slice(0, 4).map(eventRow).join("")
+  || `<li><div><h3>${bi("새 일정을 준비하고 있습니다", "New dates coming soon")}</h3></div></li>`;
+document.getElementById("artistPreview").innerHTML = ARTIST_ORDER.slice(0, 4).map(id => {
+  const a = ARTISTS[id];
+  return `<a class="artist" href="artist.html?id=${id}"><div class="ph"><img src="${a.photo}" alt="${esc(a.ko)}" loading="lazy"></div>
+    <p class="part">${bi(a.part.ko, a.part.en)}</p><h3>${bi(a.ko + `<small>${a.en}</small>`, a.en + `<small>${a.ko}</small>`)}</h3></a>`;
+}).join("");
 </script>
 </body>
 </html>

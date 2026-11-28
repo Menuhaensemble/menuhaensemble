@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초청하기 · 앙상블 메누하</title>
+<meta name="description" content="히브리어로 ‘안식’을 뜻하는 메누하. 2015년 창단, 한국과 미국을 거점으로 음악을 통해 복음을 전하는 30여 명의 전문 음악인 선교단체.">
+<meta property="og:title" content="앙상블 메누하 · Ensemble Menuha">
+<meta property="og:description" content="Classical Music Missionary · Seoul · New York">
+<meta property="og:image" content="img/site-1.jpg">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<body>
+<header class="phead"><div class="wrap">
+  <p class="kicker">How to Invite</p>
+  <h1 data-ko>부르시면, <em>갑니다.</em></h1><h1 data-en>Call us, <em>we’ll come.</em></h1>
+  <p class="lead" data-ko>아래 몇 가지만 적어 주시면 초청 메시지가 자동으로 만들어집니다. 버튼 한 번으로 문자를 보내 주세요. 자세한 안내를 해 드립니다.</p><p class="lead" data-en>Fill in a few details and your invitation message is written for you. Send it as a text in one tap and we’ll get back to you.</p>
+</div></header>
+
+<section class="band" style="padding-top:clamp(48px,5vw,72px)">
+  <div class="wrap wizard">
+    <form id="inv" onsubmit="return false">
+      <div class="step"><h3><em>1</em><span data-ko>어디에서 초청하시나요?</span><span data-en>Where are you inviting us?</span></h3>
+        <div class="regions" style="margin-top:18px">
+          <button type="button" class="region" data-r="kr" aria-pressed="true"><span><b data-ko>한국</b><b data-en>Korea</b><small>+82-10-2510-4054</small></span></button>
+          <button type="button" class="region us" data-r="us" aria-pressed="false"><span><b data-ko>미국</b><b data-en>USA</b><small>+1-917-242-1038</small></span></button>
+        </div></div>
+      <div class="step"><h3><em>2</em><span data-ko>어떤 자리인가요?</span><span data-en>What kind of event?</span></h3>
+        <div class="chips" id="kinds"></div></div>
+      <div class="step"><h3><em>3</em><span data-ko>기본 정보</span><span data-en>Details</span></h3>
+        <div class="fields">
+          <label class="full"><span data-ko>교회 · 단체 이름</span><span data-en>Church / organization</span><input name="org" autocomplete="organization"></label>
+          <label><span data-ko>희망 날짜</span><span data-en>Preferred date</span><input name="date" type="date"></label>
+          <label><span data-ko>지역 (도시)</span><span data-en>City</span><input name="city" autocomplete="address-level2"></label>
+          <label><span data-ko>담당자 이름</span><span data-en>Your name</span><input name="name" autocomplete="name"></label>
+          <label><span data-ko>연락처</span><span data-en>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+          <label class="full"><span data-ko>더 전하실 말씀 (선택)</span><span data-en>Anything else (optional)</span><textarea name="note"></textarea></label>
+        </div></div>
+    </form>
+    <aside class="sendbox">
+      <h3><span data-ko>보낼 메시지</span><span data-en>Your message</span></h3>
+      <pre id="preview"></pre>
+      <a class="btn go" id="sms"><span data-ko>문자로 보내기</span><span data-en>Send as text</span> <span class="ar">→</span></a>
+      <button type="button" class="btn alt" id="copy"><span data-ko>복사해서 카카오톡에 붙여넣기</span><span data-en>Copy (for KakaoTalk, WhatsApp)</span></button>
+      <a class="btn alt" id="mail"><span data-ko>이메일로 보내기</span><span data-en>Send by email</span></a>
+      <a class="btn alt" id="call"><span data-ko>전화하기</span><span data-en>Call</span></a>
+      <p class="to" id="to"></p>
+      <p class="done" id="done" aria-live="polite"></p>
+    </aside>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Or use the form</p>
+    <h2 data-ko>신청서로 <span class="serif">접수하기</span></h2><h2 data-en>Prefer a <span class="serif">form?</span></h2>
+    <div class="forms" id="forms"></div>
+  </div>
+</section>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+
+const KINDS = [["주일 예배","Sunday service"],["집회 · 부흥회","Revival / gathering"],["음악회","Concert"],["선교 · 수련회","Mission / retreat"],["병원 · 복지 시설","Hospital / care home"],["기타","Other"]];
+let region = "kr", kind = new Set();
+const f = document.getElementById("inv"), $ = id => document.getElementById(id);
+$("kinds").innerHTML = KINDS.map(([k, e], i) => `<button type="button" data-k="${i}" aria-pressed="false">${bi(k, e)}</button>`).join("");
+const msg = () => { const v = n => f.elements[n].value.trim(), en = document.documentElement.lang === "en";
+  const ks = [...kind].map(i => KINDS[i][en ? 1 : 0]).join(", ");
+  return en
+    ? `[Ensemble Menuha · Invitation]
+Organization: ${v("org") || "-"}
+Event: ${ks || "-"}
+Date: ${v("date") || "TBD"}
+City: ${v("city") || "-"}
+Contact: ${v("name") || "-"} ${v("phone")}
+${v("note") ? "Note: " + v("note") : ""}`.trim()
+    : `[앙상블 메누하 초청 문의]
+교회·단체: ${v("org") || "-"}
+행사: ${ks || "-"}
+희망 날짜: ${v("date") || "미정"}
+지역: ${v("city") || "-"}
+담당자: ${v("name") || "-"} ${v("phone")}
+${v("note") ? "전하실 말씀: " + v("note") : ""}`.trim(); };
+const num = () => region === "us" ? SITE.phoneUS : SITE.phoneKR;
+const update = () => { const m = msg(), n = num().replace(/-/g, "");
+  $("preview").textContent = m;
+  $("sms").href = `sms:${n}?&body=${encodeURIComponent(m)}`;
+  $("call").href = `tel:${n}`;
+  $("mail").href = `mailto:${SITE.email}?subject=${encodeURIComponent(document.documentElement.lang === "en" ? "Invitation request" : "앙상블 메누하 초청 문의")}&body=${encodeURIComponent(m)}`;
+  $("to").innerHTML = bi(`받는 번호: ${region === "us" ? "미국" : "한국"} ${num()}`, `To: ${region === "us" ? "USA" : "Korea"} ${num()}`); };
+document.querySelectorAll("[data-r]").forEach(b => b.addEventListener("click", () => { region = b.dataset.r;
+  document.querySelectorAll("[data-r]").forEach(x => x.setAttribute("aria-pressed", x === b)); update(); }));
+$("kinds").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return;
+  const i = +b.dataset.k; kind.has(i) ? kind.delete(i) : kind.add(i); b.setAttribute("aria-pressed", kind.has(i)); update(); });
+f.addEventListener("input", update); document.addEventListener("langchange", update);
+$("copy").addEventListener("click", () => navigator.clipboard.writeText(msg()).then(() => $("done").innerHTML = bi("복사했습니다. 카카오톡이나 문자에 붙여넣어 보내 주세요.", "Copied — paste it into any messenger.")));
+update();
+$("forms").innerHTML = `
+  <a class="formcard" href="${SITE.inviteKO}" target="_blank" rel="noopener"><small>한국어 신청서</small><b>앙상블 메누하 초청 신청하기</b><span>Google 설문지로 이동 →</span></a>
+  <a class="formcard" href="${SITE.inviteEN}" target="_blank" rel="noopener"><small>English form</small><b>Invite Ensemble Menuha</b><span>Opens Google Forms →</span></a>`;
+
+</script>
+</body>
+</html>

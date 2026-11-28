@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연주자 프로필 · 앙상블 메누하</title>
+<meta name="description" content="히브리어로 ‘안식’을 뜻하는 메누하. 2015년 창단, 한국과 미국을 거점으로 음악을 통해 복음을 전하는 30여 명의 전문 음악인 선교단체.">
+<meta property="og:title" content="앙상블 메누하 · Ensemble Menuha">
+<meta property="og:description" content="Classical Music Missionary · Seoul · New York">
+<meta property="og:image" content="img/site-1.jpg">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<body>
+
+<article class="wrap profile" id="profile"></article>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+
+const ids = ARTIST_ORDER, id = new URLSearchParams(location.search).get("id"), a = ARTISTS[id];
+const el = document.getElementById("profile");
+if (!a) { el.innerHTML = `<div><a class="crumb" href="artists.html">← ${bi("연주자 목록","All artists")}</a><h1>${bi("프로필을 찾을 수 없습니다","Profile not found")}</h1></div>`; }
+else {
+  document.title = `${a.ko} ${a.en} · 앙상블 메누하`;
+  const r = ROSTER.find(x => x[6] === id) || [];
+  const i = ids.indexOf(id), prev = ARTISTS[ids[(i - 1 + ids.length) % ids.length]], next = ARTISTS[ids[(i + 1) % ids.length]];
+  const pid = ids[(i - 1 + ids.length) % ids.length], nid = ids[(i + 1) % ids.length];
+  const blocks = a.blocks.map(b => typeof b === "string" ? `<p>${esc(b)}</p>` : `<h4>${esc(b.h)}</h4><ul>${b.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("");
+  const isKo = /[가-힣]/.test(JSON.stringify(a.blocks));
+  el.innerHTML = `
+    <div class="ph"><img src="${a.photo}" alt="${esc(a.ko)} ${esc(a.en)}"></div>
+    <div>
+      <a class="crumb" href="artists.html">← ${bi("연주자 목록", "All artists")}</a>
+      <p class="part">${bi(a.part.ko, a.part.en)}</p>
+      <h1>${bi(a.ko + `<small>${a.en}</small>`, a.en + `<small>${a.ko}</small>`)}</h1>
+      ${r[3] ? `<p class="school">${bi(esc(r[3]), esc(r[5]))}</p>` : ""}
+      <div class="bio">
+        ${a.quote ? `<blockquote>“${esc(a.quote.text)}”<cite>— ${esc(a.quote.by)}</cite></blockquote>` : ""}
+        ${blocks}
+        <p class="note">${isKo ? bi("", "This biography is provided in Korean.") : bi("이 프로필은 영어 원문입니다.", "")}</p>
+      </div>
+      <div class="pager" role="navigation" aria-label="연주자 이동">
+        <a href="artist.html?id=${pid}"><small>← ${bi("이전", "Previous")}</small><b>${bi(prev.ko, prev.en)}</b></a>
+        <a href="artist.html?id=${nid}" style="text-align:right"><small>${bi("다음", "Next")} →</small><b>${bi(next.ko, next.en)}</b></a>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>

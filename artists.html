@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연주자 · 앙상블 메누하</title>
+<meta name="description" content="히브리어로 ‘안식’을 뜻하는 메누하. 2015년 창단, 한국과 미국을 거점으로 음악을 통해 복음을 전하는 30여 명의 전문 음악인 선교단체.">
+<meta property="og:title" content="앙상블 메누하 · Ensemble Menuha">
+<meta property="og:description" content="Classical Music Missionary · Seoul · New York">
+<meta property="og:image" content="img/site-1.jpg">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<body>
+<header class="phead"><div class="wrap">
+  <p class="kicker">Artists & Staff</p>
+  <h1 data-ko>함께 <em>찬양하는</em> 연주자들</h1><h1 data-en>The artists who <em>praise</em> together</h1>
+  <p class="lead" data-ko>국내외 음악대학에서 공부한 30여 명의 전문 음악인이 메누하로 함께 사역합니다. 사진을 누르면 연주자의 프로필을 볼 수 있습니다.</p><p class="lead" data-en>Over 30 professional musicians trained at leading conservatories serve together as Menuha. Tap a portrait to read the artist’s profile.</p>
+</div></header>
+
+<section class="band" style="padding-top:clamp(56px,6vw,80px)">
+  <div class="wrap">
+    <p class="kicker">Profiles of Artists</p>
+    <h2 data-ko>연주자 <span class="serif">프로필</span></h2><h2 data-en>Artist <span class="serif">profiles</span></h2>
+    <div class="artists" id="profiles"></div>
+  </div>
+</section>
+<section class="band" style="background:var(--paper-2)">
+  <div class="wrap">
+    <p class="kicker">All Artists</p>
+    <h2 data-ko>전체 <span class="serif">연주자</span></h2><h2 data-en>All <span class="serif">artists</span></h2>
+    <div class="roster" id="roster"></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Staff</p>
+    <h2 data-ko>섬기는 <span class="serif">사람들</span></h2><h2 data-en>Staff</h2>
+    <div class="staff" id="staff"></div>
+  </div>
+</section>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+
+document.getElementById("profiles").innerHTML = ARTIST_ORDER.map(id => { const a = ARTISTS[id];
+  return `<a class="artist" href="artist.html?id=${id}"><div class="ph"><img src="${a.photo}" alt="${esc(a.ko)}" loading="lazy"></div>
+  <p class="part">${bi(a.part.ko, a.part.en)}</p><h3>${bi(a.ko + `<small>${a.en}</small>`, a.en + `<small>${a.ko}</small>`)}</h3>
+  <span class="go">${bi("프로필 보기 →", "View profile →")}</span></a>`; }).join("");
+document.getElementById("roster").innerHTML = Object.entries(GROUPS).map(([g, n]) => {
+  const rows = ROSTER.filter(r => r[0] === g); if (!rows.length) return "";
+  return `<div><h3>${bi(n.ko, n.en)}<small>${n.en}</small></h3><ul>${rows.map(([, pt, ko, sko, en, sen, id]) => `
+    <li><span class="pt">${esc(pt)}</span><span><b>${bi(esc(ko), esc(en))}</b><span class="sch">${bi(esc(sko), esc(sen))}</span></span>
+    ${id ? `<a href="artist.html?id=${id}">${bi("프로필", "Profile")} →</a>` : "<span></span>"}</li>`).join("")}</ul></div>`; }).join("");
+document.getElementById("staff").innerHTML = STAFF.map(s => `<div><span>${bi(s.role.ko, s.role.en)}</span><b>${bi(esc(s.ko), esc(s.en))}</b></div>`).join("");
+</script>
+</body>
+</html>
