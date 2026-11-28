@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>앙상블 메누하 · Ensemble Menuha</title>
+<meta name="description" content="뉴욕 롱아일랜드의 실내악 앙상블, 앙상블 메누하. Ensemble Menuha — a chamber ensemble based on Long Island, New York.">
+<meta property="og:title" content="앙상블 메누하 · Ensemble Menuha">
+<meta property="og:description" content="음악 안에서 쉼을 건네는 앙상블. Music as rest.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#171a30">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@500&family=Noto+Sans+KR:wght@400;500&family=Mea+Culpa&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav">
+  <a class="brand" href="#top"><b>Ensemble <i>Menuha</i></b><small data-ko>앙상블 메누하</small><small data-en>New York</small></a>
+  <ul>
+    <li><a href="#about"><span data-ko>소개</span><span data-en>About</span></a></li>
+    <li><a href="#season"><span data-ko>공연</span><span data-en>Concerts</span></a></li>
+    <li><a href="#musicians"><span data-ko>단원</span><span data-en>Musicians</span></a></li>
+    <li><a href="#media"><span data-ko>미디어</span><span data-en>Media</span></a></li>
+    <li><a href="#contact"><span data-ko>문의</span><span data-en>Contact</span></a></li>
+  </ul>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+</nav>
+
+<header class="hero" id="top">
+  <!-- 인상주의 붓터치 하늘과 물: paint.js 가 캔버스에 붓질을 한 획씩 그립니다 -->
+  <canvas class="paint" id="paint" aria-hidden="true"></canvas>
+  <div class="inner wrap">
+    <p class="pre">Chamber Ensemble · Long Island, New York</p>
+    <h1><span class="sm">Ensemble</span><span class="script">Menuha</span></h1>
+    <p class="brush" aria-hidden="true">쉼, 메누하</p>
+    <p class="lede" data-ko>‘메누하(מְנוּחָה)’는 히브리어로 ‘쉼’을 뜻합니다.<br>음악이 지친 마음에 건네는 쉼이 되기를 바라며 연주합니다.</p>
+    <p class="lede" data-en><i>Menuha</i> (מְנוּחָה) is the Hebrew word for rest.<br>We play so that music can offer rest to weary hearts.</p>
+    <div class="cta">
+      <a class="btn" href="#season"><span data-ko>공연 일정</span><span data-en>Concerts</span></a>
+      <a class="btn ghost" href="#contact"><span data-ko>연주 섭외</span><span data-en>Engage the ensemble</span></a>
+    </div>
+  </div>
+  <a class="next wrap" href="#season" style="width:calc(100% - 2*max(5vw,20px));max-width:1200px;margin-inline:auto">
+    <span class="k">Next</span>
+    <span><b><span data-ko>제5회 로즐린 크리스마스 콘서트</span><span data-en>Roslyn Christmas Concert</span></b>
+      <span class="m"><span data-ko>2026년 12월 20일 (일) 오후 6:30 · 로즐린한인교회</span><span data-en>Sun, Dec 20, 2026 · 6:30 PM · Roslyn Heights, NY</span></span></span>
+    <span class="go"><span data-ko>자세히 →</span><span data-en>Details →</span></span>
+  </a>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <p class="label">About</p>
+    <!-- TODO: 실제 창단 이야기에 맞게 문장을 다듬어 주세요 -->
+    <p class="statement" data-ko>앙상블 메누하는 뉴욕 롱아일랜드를 기반으로 활동하는 실내악 앙상블입니다. 무대와 객석 사이의 거리를 좁히고, <em>음악이 쉼이 되는 시간</em>을 만들어 갑니다.</p>
+    <p class="statement" data-en>Ensemble Menuha is a chamber ensemble based on Long Island, New York — closing the distance between stage and audience, and making <em>time for music to become rest.</em></p>
+    <div class="about-cols">
+      <div data-ko>
+        <p>바로크와 고전의 실내악에서 탱고와 현대 편곡 작품, 성가에 이르기까지 시대와 장르를 넘나드는 레퍼토리를 연주합니다. 곡마다 필요한 편성으로 단원이 모여, 듀오부터 체임버 오케스트라 규모까지 유연하게 무대를 꾸립니다.</p>
+      </div>
+      <div data-ko>
+        <p>교회와 지역 공동체의 음악회, 기념 행사와 하우스 콘서트 등 청중 가까이에서 호흡할 수 있는 무대를 소중히 여깁니다.</p>
+        <a class="link" href="#contact">연주 섭외 문의 →</a>
+      </div>
+      <div data-en>
+        <p>The repertoire moves freely across eras and genres — from Baroque and Classical chamber music to tango, new arrangements and sacred works. Musicians gather in whatever formation each piece asks for, from duo to chamber orchestra.</p>
+      </div>
+      <div data-en>
+        <p>The ensemble treasures stages where it can breathe with its listeners: church and community concerts, celebrations and house concerts.</p>
+        <a class="link" href="#contact">Engage the ensemble →</a>
+      </div>
+    </div>
+    <dl class="stats">
+      <div><dt data-ko>활동 지역</dt><dt data-en>Based in</dt><dd>New York<small>Long Island</small></dd></div>
+      <div><dt data-ko>편성</dt><dt data-en>Formation</dt><dd>Chamber<small data-ko>듀오부터 체임버 오케스트라까지</small><small data-en>From duo to chamber orchestra</small></dd></div>
+      <div><dt data-ko>단원</dt><dt data-en>Musicians</dt><dd id="count">—<small data-ko>현악 · 건반 · 성악</small><small data-en>Strings · Keys · Voice</small></dd></div>
+      <div><dt data-ko>다음 공연</dt><dt data-en>Next concert</dt><dd>Dec 20<small>Roslyn Heights, NY</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band season" id="season">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Season 2026–27</p><h2><em class="cal">Concerts</em><span class="ko">공연 일정</span></h2></div>
+    </div>
+
+    <a class="feature" href="https://roslynkmc.com/christmas2026/">
+      <div class="art"><span><small>December</small>20</span></div>
+      <div class="body">
+        <span class="tag"><span data-ko>다가오는 공연 · 전석 초대</span><span data-en>Upcoming · Free admission</span></span>
+        <h3>Roslyn Christmas Concert</h3>
+        <p class="k" data-ko>제5회 로즐린 크리스마스 콘서트 「낯선 땅, 거룩한 밤」</p>
+        <p class="k" data-en>“Strange Land, Holy Night”</p>
+        <p class="meta" data-ko>2026년 12월 20일 (일) 오후 6:30<br>로즐린한인교회 본당 · 108 Warner Ave, Roslyn Heights, NY</p>
+        <p class="meta" data-en>Sunday, December 20, 2026 · 6:30 PM<br>Roslyn Korean Methodist Church · 108 Warner Ave, Roslyn Heights, NY</p>
+        <p class="rep">Piazzolla · Invierno Porteño &nbsp;/&nbsp; Kreisler · Liebesleid</p>
+        <span class="more"><span data-ko>공연 자세히 보기 →</span><span data-en>Concert details →</span></span>
+      </div>
+    </a>
+
+    <!-- 공연 추가: <li> 하나를 복사해 날짜순으로 넣으세요. 지난 공연에는 class="past" -->
+    <ul class="concerts">
+      <li class="past">
+        <span class="d">—</span>
+        <span class="w">TBA</span>
+        <div><h3><span data-ko>지난 공연 기록이 이곳에 쌓입니다</span><span data-en>Past concerts will be listed here</span></h3>
+          <p data-ko>기존 웹사이트의 공연 기록을 옮겨 올 예정입니다.</p><p data-en>To be imported from the previous website.</p></div>
+        <span class="chip">Archive</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="musicians">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Musicians</p><h2>The <em class="cal">Ensemble</em><span class="ko">단원 소개</span></h2></div>
+    </div>
+    <!-- 단원 목록은 아래 <script> 의 LEAD(대표 단원) / SECTIONS(파트별) 에서 관리합니다 -->
+    <div class="roster-lead" id="lead"></div>
+    <div class="sections" id="sections"></div>
+  </div>
+</section>
+
+<section class="band dusk" id="media">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Media</p><h2><em class="cal">Watch</em> &amp; Listen<span class="ko">영상</span></h2></div>
+      <a class="link" href="https://www.youtube.com/@roslynkoreanmethodistchurch">YouTube →</a>
+    </div>
+    <!-- 영상이 생기면 .vid 안에 <iframe src="https://www.youtube-nocookie.com/embed/영상ID" title="..." allowfullscreen></iframe> 를 넣으세요 -->
+    <div class="videos">
+      <a class="vid" href="https://www.youtube.com/@roslynkoreanmethodistchurch"><span><small>Featured</small>Piazzolla · Invierno Porteño</span></a>
+      <div class="side">
+        <a class="vid" href="https://www.youtube.com/@roslynkoreanmethodistchurch"><span><small>Live</small>Kreisler · Liebesleid</span></a>
+        <a class="vid" href="https://www.youtube.com/@roslynkoreanmethodistchurch"><span><small>Live</small>Amor Dei</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="label">Engagements</p>
+      <h2><span data-ko>연주 섭외 · 문의</span><span data-en>Book the Ensemble</span></h2>
+      <p data-ko>음악회와 예배, 결혼식, 기념 행사, 하우스 콘서트 연주를 맡고 있습니다. 행사의 성격과 공간에 맞춰 편성과 프로그램을 함께 구성해 드립니다.</p>
+      <p data-en>We perform for concerts, services, weddings, celebrations and house concerts, and shape the formation and program around your event and space.</p>
+    </div>
+    <dl>
+      <!-- TODO: 실제 연락처로 바꿔 주세요 -->
+      <div><dt>Email</dt><dd><a href="mailto:ensemblemenuha@example.com">ensemblemenuha@example.com</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="#">@ensemble.menuha</a></dd></div>
+      <div><dt data-ko>지역</dt><dt data-en>Region</dt><dd>Long Island &amp; New York City</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><b>Ensemble <i>Menuha</i></b><small>앙상블 메누하 · New York</small></span>
+    <span>© 2026 Ensemble Menuha</span>
+  </div>
+</footer>
+
+<script src="paint.js" defer></script>
+<script>
+{
+/* ===== 단원 데이터 =====
+   LEAD: 사진과 함께 크게 보여줄 단원 (음악감독, 리더 등). photo 는 'img/파일명.jpg' (없으면 이니셜)
+   SECTIONS: 파트별 명단. [한글 이름, 영문 이름, 비고(선택: 악장, 수석 등)]
+   기존 웹사이트를 받으면 여기를 채웁니다. */
+const LEAD=[
+  {ko:"양지혜",en:"Jihye Yang",role:"Piano",photo:""},
+  {ko:"진찬희",en:"Chanhee Jin",role:"Violin",photo:""},
+  {ko:"진은애",en:"Eunae Jin",role:"Cello",photo:""},
+];
+const SECTIONS=[
+  {name:"Violin",ko:"바이올린",list:[["진찬희","Chanhee Jin"]]},
+  {name:"Viola",ko:"비올라",list:[]},
+  {name:"Cello",ko:"첼로",list:[["진은애","Eunae Jin"]]},
+  {name:"Piano",ko:"피아노",list:[["양지혜","Jihye Yang"]]},
+];
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ini=en=>en.split(/\s+/).map(w=>w[0]).join("");
+document.getElementById("lead").innerHTML=LEAD.map(p=>`
+  <article class="person">
+    <div class="ph">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.en)}" loading="lazy">`:esc(ini(p.en))}</div>
+    <p class="role">${esc(p.role)}</p>
+    <h3><span data-ko>${esc(p.ko)}<small>${esc(p.en)}</small></span><span data-en>${esc(p.en)}<small>${esc(p.ko)}</small></span></h3>
+  </article>`).join("");
+document.getElementById("sections").innerHTML=SECTIONS.filter(s=>s.list.length).map(s=>`
+  <div class="sec"><h4><span data-ko>${esc(s.ko)} </span>${esc(s.name)}</h4><ul>${s.list.map(([k,e,n])=>`
+    <li><span><span data-ko>${esc(k)}</span><span data-en>${esc(e)}</span></span>${n?`<small>${esc(n)}</small>`:""}</li>`).join("")}</ul></div>`).join("");
+const names=new Set(SECTIONS.flatMap(s=>s.list.map(m=>m[1])));
+const c=document.getElementById("count");c.firstChild.nodeValue=names.size;
+
+const nav=document.getElementById("nav");
+const f=()=>nav.classList.toggle("solid",window.scrollY>40);
+window.addEventListener("scroll",f,{passive:true});f();
+
+const root=document.documentElement,btn=document.getElementById("lang");
+const set=l=>{root.lang=l;btn.textContent=l==="ko"?"EN":"한국어";try{localStorage.setItem("lang",l)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+set(saved==="en"?"en":"ko"); // 기본은 한국어, 방문자가 EN을 누르면 기억
+btn.addEventListener("click",()=>set(root.lang==="ko"?"en":"ko"));
+}
+</script>
+</body>
+</html>
