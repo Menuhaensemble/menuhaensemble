@@ -232,7 +232,7 @@ const SCHEDULE = [
 ];
 
 /* 영상 (YouTube 영상 ID) */
-const VIDEOS = ["jTmlsZ1ny3g","WHvU96SVR7Y","XRIlKeS2PFw","NxqfeM42ZC4","8Iw2q0fDM4k","5qZ70qw25LM"];  // 소개 · 주와 같이 길가는 것 · 올바니 사랑의교회 · 2026 열린음악회 · 파파게노 · 헨델 메시아
+const VIDEOS = ["_7MAnz1qug0","jTmlsZ1ny3g","WHvU96SVR7Y","XRIlKeS2PFw","NxqfeM42ZC4","8Iw2q0fDM4k","5qZ70qw25LM"];  // 2026 MENUHA INTRO · 소개 · 주와 같이 길가는 것 · 올바니 사랑의교회 · 2026 열린음악회 · 파파게노 · 헨델 메시아
 
 /* 후원 방법. 값을 채우면 버튼이 바로 켜집니다 (비어 있으면 '준비 중'으로 보임)
    한국
