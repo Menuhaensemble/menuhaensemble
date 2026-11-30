@@ -33,7 +33,7 @@ const ROSTER = [
   ["strings","Vn.","권소원","줄리어드","Sowon Kwon","The Juilliard School"],
   ["strings","Vc.","진은애","줄리어드, 커티스","Eunae Jin","The Juilliard School, Curtis","eunae-jin"],
   ["strings","Vc.","김재은","보스턴음대","Jae-eun Kim","Boston University"],
-  ["strings","Vc.","윤진현","이대대학원","Jinhyun Yoon","Ewha Womans University – Graduate School"],
+  ["strings","Vc.","윤진현","이대대학원","Jinhyun Yoon","Ewha Womans University – Graduate School","jinhyun-yoon"],
   ["strings","Vc.","이효비","서울대, 베를린","Hyobi Lee","Seoul National University"],
   ["winds","Fl.","김성찬","연대, 모짜르테움, 서울대 DMA","Seongchan Kim","Mozarteum University","seongchan-kim"],
   ["winds","Fl.","최원석","한예종","Wonseok Choi","Korea National University of Arts"],
@@ -174,6 +174,10 @@ const ARTISTS = {
         "독일 바이에른 Immling Festival Orchestra 수석 역임",
       ] },
     ] },
+  "jinhyun-yoon": { ko: "윤진현", en: "Jinhyun Yoon", part: { ko: "첼로", en: "Cello" }, photo: "img/artists/jinhyun-yoon.jpg", pos: "50% 22%",
+    blocks: [
+      "첼리스트 윤진현은 이화여자대학교 대학원에서 첼로를 공부했으며, 앙상블 메누하의 첼리스트로 함께하고 있다.",
+    ] },
   "gaon-park": { ko: "박가온", en: "Gaon Park", part: { ko: "클라리넷", en: "Clarinet" }, photo: "img/artists/gaon-park.jpg",
     blocks: [
       "섬세하고 따뜻한 음색을 바탕으로 진정성 있는 연주를 추구하는 클라리네티스트 박가온은 예원학교와 서울예술고등학교, 한국예술종합학교를 졸업하며 음악적 토대를 다졌다.",
@@ -197,7 +201,7 @@ const ARTISTS = {
     ] },
 };
 /* 연주자 페이지에서 보여 줄 순서 */
-const ARTIST_ORDER = ["jonghyun-park","eunae-jin","joseph-jin","jihye-yang","chanhee-jin","seongchan-lee","seongchan-kim","gaon-park","jaeyoung-lee","yohan-won"];
+const ARTIST_ORDER = ["jonghyun-park","eunae-jin","joseph-jin","jihye-yang","chanhee-jin","seongchan-lee","seongchan-kim","gaon-park","jaeyoung-lee","yohan-won","jinhyun-yoon"];
 
 /* 2026 사역 일정 (기존 사이트 원문). [날짜, 요일, 영문 이름, 지역 kr|us, 종료일(없으면 ""), 자세히 링크(없으면 ""), 한글 이름(한국 사역: 크게 표시, 영문은 작게)] */
 const SCHEDULE = [
