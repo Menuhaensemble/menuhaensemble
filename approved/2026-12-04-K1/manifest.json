@@ -3,7 +3,7 @@
  "title": "MENUHA IN SEOUL: 12월 서울 두 공연 안내",
  "action": "create_carousel_post",
  "post_at": "2026-12-03T20:00:00-05:00",
- "approval": "요셉 님이 2026-12-02 17:2x EST 채팅에서 미리보기 v2(https://claude.ai/artifact/PrScTBJzufFtUZ914PYCJv)를 보고 '승인. 오늘 밤부터 올리자'. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것. / 2026-12-02 진요셉 지시로 캡션 끝에 Baton Marketing 크레딧 한 줄 추가(그 외 동일).",
+ "approval": "요셉 님이 2026-12-02 17:2x EST 채팅에서 미리보기 v2(https://claude.ai/artifact/PrScTBJzufFtUZ914PYCJv)를 보고 '승인. 오늘 밤부터 올리자'. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것. / 2026-12-02 진요셉 지시로 캡션 끝에 Baton Marketing 크레딧 한 줄 추가(그 외 동일). / 12-02 17:5x EST 요셉 님 지시로 '비행기는 저희가 탈게요' 문구를 '서울에서 기다릴게요'로 수정(한국 단원 연주).",
  "dispatch": true,
  "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
  "images": [
@@ -25,5 +25,5 @@
   }
  ],
  "caption_file": "approved/2026-12-04-K1/caption.txt",
- "caption_sha256": "d020721cd774eb753a5913a1aed43528e850cfab5f31f9e7dc73c8a7f8e80c5d"
+ "caption_sha256": "85325907e92c3341f9465694d4ca17d20d625d8c5a278ffc4bd4069b75324cf8"
 }

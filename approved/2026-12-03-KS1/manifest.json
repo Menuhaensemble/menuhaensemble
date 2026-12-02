@@ -3,13 +3,13 @@
  "title": "MENUHA IN SEOUL 티저 스토리",
  "action": "create_story",
  "post_at": "2026-12-02T20:00:00-05:00",
- "approval": "요셉 님이 2026-12-02 17:2x EST 채팅에서 미리보기 v2(https://claude.ai/artifact/PrScTBJzufFtUZ914PYCJv)를 보고 '승인. 오늘 밤부터 올리자'. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것.",
+ "approval": "요셉 님이 2026-12-02 17:2x EST 채팅에서 미리보기 v2(https://claude.ai/artifact/PrScTBJzufFtUZ914PYCJv)를 보고 '승인. 오늘 밤부터 올리자'. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것. / 12-02 17:5x EST 요셉 님 지시로 '비행기는 저희가 탈게요' 문구를 '서울에서 기다릴게요'로 수정(한국 단원 연주).",
  "dispatch": true,
  "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
  "images": [
   {
    "path": "approved/2026-12-03-KS1/2026-12-03-KS1.jpg",
-   "sha256": "bc4ff85f0dec94a5996717312a0b9b1bec9c9c97a38fcd2c8a86b4a147b79705"
+   "sha256": "60ef8b3f34c1e9e2b6061ee6e3a1ce4c82b70afe8b1cf871a4e0f32b46c9da50"
   }
  ]
 }
