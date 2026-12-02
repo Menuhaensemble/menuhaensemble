@@ -33,7 +33,7 @@ const ROSTER = [
   ["strings","Vn.","권소원","줄리어드","Sowon Kwon","The Juilliard School"],
   ["strings","Vc.","진은애","줄리어드, 커티스","Eunae Jin","The Juilliard School, Curtis","eunae-jin"],
   ["strings","Vc.","김재은","보스턴음대","Jae-eun Kim","Boston University"],
-  ["strings","Vc.","윤진현","이대대학원","Jinhyun Yoon","Ewha Womans University – Graduate School","jinhyun-yoon"],
+  ["strings","Vc.","윤진현","경북대, 이대대학원","Jinhyun Yoon","Ewha Womans University – Graduate School","jinhyun-yoon"],
   ["strings","Vc.","이효비","서울대, 베를린","Hyobi Lee","Seoul National University"],
   ["winds","Fl.","김성찬","연대, 모짜르테움, 서울대 DMA","Seongchan Kim","Mozarteum University","seongchan-kim"],
   ["winds","Fl.","최원석","한예종","Wonseok Choi","Korea National University of Arts"],
@@ -43,7 +43,7 @@ const ROSTER = [
   ["voice","Ten.","박종현","서울대, 예일대","Jonghyun Park","Yale University","jonghyun-park"],
   ["voice","Sop.","한예린","서울대, Manhattan","Yerin Han","Seoul National University"],
   ["voice","Sop.","강현선","메네스","Hyunseon Kang","Mannes School of Music"],
-  ["voice","Sop.","정주희","경희대","Juhui Jeong","Kyung Hee University","juhui-jeong","gaeun-song"],
+  ["voice","Sop.","정주희","경희대","Juhui Jeong","Kyung Hee University","juhui-jeong"],
   ["voice","Sop.","송가은","서울대, Mannes","Gaeun Song","Seoul National University, Mannes","gaeun-song"],
   ["voice","Bar.","유선호","서울대, 인디에나","Sunho Yoo","Seoul National University"],
   ["korean","해금","김예인","한예종","Yeiin Kim","Korea National University of Arts"],
@@ -176,7 +176,10 @@ const ARTISTS = {
     ] },
   "jinhyun-yoon": { ko: "윤진현", en: "Jinhyun Yoon", part: { ko: "첼로", en: "Cello" }, photo: "img/artists/jinhyun-yoon.jpg", pos: "50% 22%",
     blocks: [
-      "첼리스트 윤진현은 이화여자대학교 대학원에서 첼로를 공부했으며, 앙상블 메누하의 첼리스트로 함께하고 있다.",
+      "첼리스트 윤진현은 경북대학교 예술대학을 장학 입학 및 졸업한 후, 이화여자대학교 음악대학 석사과정을 졸업하며 전문 연주자로서의 기반을 다졌다.",
+      "일찍이 유니버셜 음악콩쿠르, 예음클래식 음악콩쿠르 등 다수의 콩쿠르에서 입상하며 실력을 인정받았으며, 글로빌 음악콩쿠르 실내악 부문 최우수상을 수상하는 등 독주뿐만 아니라 실내악 분야에서도 뛰어난 음악적 역량을 발휘했다.",
+      "예술의전당에서의 연주를 비롯해 소울 첼로 앙상블 연주, 경산시립교향악단 협연 및 객원 연주, 통영국제음악제 참가 등 오케스트라와 실내악을 넘나들며 다채롭고 활발한 연주 활동을 이어오고 있다.",
+      "강희윤, 장하얀을 사사한 그는 독창적인 음색과 깊이 있는 해석을 바탕으로 청중과 소통하고 있다.",
     ] },
   "juhui-jeong": { ko: "정주희", en: "Juhui Jeong", part: { ko: "소프라노", en: "Soprano" }, photo: "img/artists/juhui-jeong.jpg", pos: "50% 20%",
     blocks: [
@@ -186,7 +189,9 @@ const ARTISTS = {
     ] },
   "gaeun-song": { ko: "송가은", en: "Gaeun Song", part: { ko: "소프라노", en: "Soprano" }, photo: "img/artists/gaeun-song.jpg", pos: "50% 30%",
     blocks: [
-      "소프라노 송가은은 서울대학교를 졸업하고 매네스 음대(Mannes School of Music) 석사 과정에 재학 중이다. Opera Index 콩쿠르에서 입상했으며, 2026년 코른골트 「Die stumme Serenade」 미국 초연에서 루이즈 역을 맡았다.",
+      "뉴욕에서 활동하는 콜로라투라 소프라노 송가은은 서울대학교를 최우등(Summa Cum Laude)으로 졸업하고, 현재 매네스 음대(Mannes School of Music) 석사 과정에 재학 중이다. Opera Index Competition 등 권위 있는 콩쿠르에서 입상하며 실력을 인정받았다.",
+      "카이야 사리아호의 「La passion de Simone」 소프라노 커버, 풀랑크 「카르멜회 수녀들의 대화」의 콩스탕스 수녀 역으로 무대에 섰으며, 헨델 「알치나」의 모르가나 커버를 맡았다. CLA 여름 프로그램에서는 모차르트 「양치기 왕」의 엘리자, 「피가로의 결혼」의 수잔나를 노래했다. 2026년에는 코른골트 「Die stumme Serenade」 미국 초연에서 루이즈 역을 맡았다.",
+      "서울대학교에서 제니퍼 라모어, 정호정을, 매네스 음대에서 아서 레비, 조슈아 그린을 사사하고 있다.",
     ] },
   "gaon-park": { ko: "박가온", en: "Gaon Park", part: { ko: "클라리넷", en: "Clarinet" }, photo: "img/artists/gaon-park.jpg",
     blocks: [
@@ -211,7 +216,7 @@ const ARTISTS = {
     ] },
 };
 /* 연주자 페이지에서 보여 줄 순서 */
-const ARTIST_ORDER = ["jonghyun-park","eunae-jin","joseph-jin","jihye-yang","chanhee-jin","seongchan-lee","seongchan-kim","gaon-park","jaeyoung-lee","yohan-won","jinhyun-yoon","juhui-jeong"];
+const ARTIST_ORDER = ["jonghyun-park","eunae-jin","joseph-jin","jihye-yang","chanhee-jin","seongchan-lee","seongchan-kim","gaon-park","jaeyoung-lee","yohan-won","jinhyun-yoon","juhui-jeong","gaeun-song"];
 
 /* 2026 사역 일정 (기존 사이트 원문). [날짜, 요일, 영문 이름, 지역 kr|us, 종료일(없으면 ""), 자세히 링크(없으면 ""), 한글 이름(한국 사역: 크게 표시, 영문은 작게)] */
 const SCHEDULE = [
