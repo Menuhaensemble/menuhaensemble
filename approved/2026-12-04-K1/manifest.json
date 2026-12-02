@@ -1,0 +1,29 @@
+{
+ "id": "2026-12-04-K1",
+ "title": "MENUHA IN SEOUL: 12월 서울 두 공연 안내",
+ "action": "create_carousel_post",
+ "post_at": "2026-12-03T20:00:00-05:00",
+ "approval": "요셉 님이 2026-12-02 17:2x EST 채팅에서 미리보기 v2(https://claude.ai/artifact/PrScTBJzufFtUZ914PYCJv)를 보고 '승인. 오늘 밤부터 올리자'. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것.",
+ "dispatch": true,
+ "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
+ "images": [
+  {
+   "path": "approved/2026-12-04-K1/2026-12-04-K1-1.jpg",
+   "sha256": "0ab296d4a8a5d37ab4481f760ea8343ffefb48f5d2f496f24113bb89d4c2ce4d"
+  },
+  {
+   "path": "approved/2026-12-04-K1/2026-12-04-K1-2.jpg",
+   "sha256": "62520e22b501c626dc9b47aa3a5b11c9b5f81074d068d83de80f03eb3f64a339"
+  },
+  {
+   "path": "approved/2026-12-04-K1/2026-12-04-K1-3.jpg",
+   "sha256": "1ee5bb7f112b7d8296477fa3306ad799e94e2a7647b81872ba94ec320373f30a"
+  },
+  {
+   "path": "approved/2026-12-04-K1/2026-12-04-K1-4.jpg",
+   "sha256": "43de23d900850db1ee621a52bd38702d588a1e75d9d164435e503e6efceff510"
+  }
+ ],
+ "caption_file": "approved/2026-12-04-K1/caption.txt",
+ "caption_sha256": "f8c385bb5c0ba956eb148dc4eecc3cf523d2ed5aad5d911d6e938320665895c1"
+}
