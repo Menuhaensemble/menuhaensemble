@@ -43,7 +43,7 @@ const ROSTER = [
   ["voice","Ten.","박종현","서울대, 예일대","Jonghyun Park","Yale University","jonghyun-park"],
   ["voice","Sop.","한예린","서울대, Manhattan","Yerin Han","Seoul National University"],
   ["voice","Sop.","강현선","메네스","Hyunseon Kang","Mannes School of Music"],
-  ["voice","Sop.","정주희","경희대","Juhui Jeong","Kyung Hee University"],
+  ["voice","Sop.","정주희","경희대","Juhui Jeong","Kyung Hee University","juhui-jeong"],
   ["voice","Sop.","송가은","서울대, Mannes","Gaeun Song","Seoul National University, Mannes"],
   ["voice","Bar.","유선호","서울대, 인디에나","Sunho Yoo","Seoul National University"],
   ["korean","해금","김예인","한예종","Yeiin Kim","Korea National University of Arts"],
@@ -178,6 +178,12 @@ const ARTISTS = {
     blocks: [
       "첼리스트 윤진현은 이화여자대학교 대학원에서 첼로를 공부했으며, 앙상블 메누하의 첼리스트로 함께하고 있다.",
     ] },
+  "juhui-jeong": { ko: "정주희", en: "Juhui Jeong", part: { ko: "소프라노", en: "Soprano" }, photo: "img/artists/juhui-jeong.jpg", pos: "50% 20%",
+    blocks: [
+      "사람을 듣고 삶을 노래하는 소프라노 정주희는 경희대학교 음악대학 성악과 및 동 대학원을 졸업하며 전문 연주자로서의 탄탄한 기반을 다졌다. 재학 시절 4년 연속 실기우수 장학금을 수혜하고, 한예음악콩쿠르 성악 부문 대상을 수상하며 뛰어난 음악적 역량을 인정받았다.",
+      "서초유스오케스트라와의 협연을 비롯해 삼익아트홀 재능기부 연주, 강남문화재단 기획 연주 등 다채로운 무대에서 활약해 왔으며, 오페라 <마술피리>, <리골렛토>, <가면무도회> 등 다수의 작품에서 주역으로 출연하여 깊이 있는 해석과 섬세한 표현력으로 관객들과 소통해 왔다.",
+      "연주 활동뿐만 아니라 지도자이자 지휘자로서도 넓은 음악적 스펙트럼을 보여주었다. 아리엘 소년소녀 합창단과 86정비대대 군인합창단을 지휘하며 이끈 합창 대회에서 모두 대상을 수상하며 탁월한 리더십과 음악적 깊이를 입증하였다.",
+    ] },
   "gaon-park": { ko: "박가온", en: "Gaon Park", part: { ko: "클라리넷", en: "Clarinet" }, photo: "img/artists/gaon-park.jpg",
     blocks: [
       "섬세하고 따뜻한 음색을 바탕으로 진정성 있는 연주를 추구하는 클라리네티스트 박가온은 예원학교와 서울예술고등학교, 한국예술종합학교를 졸업하며 음악적 토대를 다졌다.",
@@ -201,7 +207,7 @@ const ARTISTS = {
     ] },
 };
 /* 연주자 페이지에서 보여 줄 순서 */
-const ARTIST_ORDER = ["jonghyun-park","eunae-jin","joseph-jin","jihye-yang","chanhee-jin","seongchan-lee","seongchan-kim","gaon-park","jaeyoung-lee","yohan-won","jinhyun-yoon"];
+const ARTIST_ORDER = ["jonghyun-park","eunae-jin","joseph-jin","jihye-yang","chanhee-jin","seongchan-lee","seongchan-kim","gaon-park","jaeyoung-lee","yohan-won","jinhyun-yoon","juhui-jeong"];
 
 /* 2026 사역 일정 (기존 사이트 원문). [날짜, 요일, 영문 이름, 지역 kr|us, 종료일(없으면 ""), 자세히 링크(없으면 ""), 한글 이름(한국 사역: 크게 표시, 영문은 작게)] */
 const SCHEDULE = [
@@ -230,8 +236,8 @@ const SCHEDULE = [
   ["2026-11-15","Sun","Jeil Hanju Church, Seoul","kr","","","서울 제일한주교회"],
   ["2026-12-06","Sun","New Gate Church of New York","us"],
   ["2026-12-12","Sat","Choongshin Church of New York","us"],
-  ["2026-12-13","Sun","Seocho Seongil Church, Seoul","kr","","","서초 성일교회"],
-  ["2026-12-17","Thu","Jubilee Unification Concert (Sarang Church Art Hall)","kr","","","쥬빌리 통일 콘서트 (사랑의교회 아트홀)"],
+  ["2026-12-13","Sun","Healing Concert, Seoul Seongil Church","kr","","","메누하 초청 힐링음악회 (서울성일교회)"],
+  ["2026-12-17","Thu","2026 Jubilee Unification Concert, SaRang Church Art Chapel","kr","","","2026 쥬빌리 통일 콘서트 (사랑의교회 사랑아트채플)"],
   ["2026-12-20","Sun","Roslyn Church of New York — 5th Roslyn Christmas Concert","us","","christmas2026/"],
 ];
 
