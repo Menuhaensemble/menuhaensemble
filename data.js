@@ -43,8 +43,8 @@ const ROSTER = [
   ["voice","Ten.","박종현","서울대, 예일대","Jonghyun Park","Yale University","jonghyun-park"],
   ["voice","Sop.","한예린","서울대, Manhattan","Yerin Han","Seoul National University"],
   ["voice","Sop.","강현선","메네스","Hyunseon Kang","Mannes School of Music"],
-  ["voice","Sop.","정주희","경희대","Juhui Jeong","Kyung Hee University","juhui-jeong"],
-  ["voice","Sop.","송가은","서울대, Mannes","Gaeun Song","Seoul National University, Mannes"],
+  ["voice","Sop.","정주희","경희대","Juhui Jeong","Kyung Hee University","juhui-jeong","gaeun-song"],
+  ["voice","Sop.","송가은","서울대, Mannes","Gaeun Song","Seoul National University, Mannes","gaeun-song"],
   ["voice","Bar.","유선호","서울대, 인디에나","Sunho Yoo","Seoul National University"],
   ["korean","해금","김예인","한예종","Yeiin Kim","Korea National University of Arts"],
   ["korean","가야금","정유리","이화여대","Yuri Jeong","Ewha Womans University"],
@@ -183,6 +183,10 @@ const ARTISTS = {
       "사람을 듣고 삶을 노래하는 소프라노 정주희는 경희대학교 음악대학 성악과 및 동 대학원을 졸업하며 전문 연주자로서의 탄탄한 기반을 다졌다. 재학 시절 4년 연속 실기우수 장학금을 수혜하고, 한예음악콩쿠르 성악 부문 대상을 수상하며 뛰어난 음악적 역량을 인정받았다.",
       "서초유스오케스트라와의 협연을 비롯해 삼익아트홀 재능기부 연주, 강남문화재단 기획 연주 등 다채로운 무대에서 활약해 왔으며, 오페라 <마술피리>, <리골렛토>, <가면무도회> 등 다수의 작품에서 주역으로 출연하여 깊이 있는 해석과 섬세한 표현력으로 관객들과 소통해 왔다.",
       "연주 활동뿐만 아니라 지도자이자 지휘자로서도 넓은 음악적 스펙트럼을 보여주었다. 아리엘 소년소녀 합창단과 86정비대대 군인합창단을 지휘하며 이끈 합창 대회에서 모두 대상을 수상하며 탁월한 리더십과 음악적 깊이를 입증하였다.",
+    ] },
+  "gaeun-song": { ko: "송가은", en: "Gaeun Song", part: { ko: "소프라노", en: "Soprano" }, photo: "img/artists/gaeun-song.jpg", pos: "50% 30%",
+    blocks: [
+      "소프라노 송가은은 서울대학교를 졸업하고 매네스 음대(Mannes School of Music) 석사 과정에 재학 중이다. Opera Index 콩쿠르에서 입상했으며, 2026년 코른골트 「Die stumme Serenade」 미국 초연에서 루이즈 역을 맡았다.",
     ] },
   "gaon-park": { ko: "박가온", en: "Gaon Park", part: { ko: "클라리넷", en: "Clarinet" }, photo: "img/artists/gaon-park.jpg",
     blocks: [
