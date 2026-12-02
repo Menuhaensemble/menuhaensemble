@@ -3,7 +3,7 @@
  "title": "12월 6일, 무대에 서는 사람들",
  "action": "create_carousel_post",
  "post_at": "2026-12-04T20:00:00-05:00",
- "approval": "요셉 님이 2026-12-01 13:38 EST에 채팅에서 이 게시물(쉼표 로고 v4)을 승인함. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것.",
+ "approval": "요셉 님이 2026-12-01 13:38 EST에 채팅에서 이 게시물(쉼표 로고 v4)을 승인함. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것. / 2026-12-02 진요셉 지시로 캡션 끝에 Baton Marketing 크레딧 한 줄 추가(그 외 동일).",
  "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
  "images": [
   {
@@ -32,5 +32,5 @@
   }
  ],
  "caption_file": "approved/2026-12-04-1/caption.txt",
- "caption_sha256": "c1e7525878eae6226bf5ffb515485ae624c31436acd15c198207779509d32aa2"
+ "caption_sha256": "25055b9640e7c6d2be8febb6229149842eb5429f54e50b8822c66f417c2545a3"
 }
