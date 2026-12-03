@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-05-V1",
+ "title": "12/6 이웃과 함께하는 성탄 음악회 홍보 릴스",
+ "action": "create_video_post",
+ "post_at": "2026-12-05T20:00:00-05:00",
+ "approval": "진요셉 님이 2026-12-03 채팅에서 홍보 릴스(뉴욕 젊은 스타일, 날짜 크게, 메누하 크리스마스 메들리 스튜디오 마스터링 A안, 진요셉 사진 보정본)를 고르고 '12/5엔 릴스 영상만 올리자'고 지시. 게시 시각 12/5 20:00 EST. 인스타 릴스 규격에 맞춰 오디오만 AAC 120kbps. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것.",
+ "dispatch": false,
+ "note": "1회용 예약으로 게시(정기 루틴 대상 아님)",
+ "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
+ "video": {
+  "path": "approved/2026-12-05-V1/2026-12-05-V1.mp4",
+  "sha256": "04bfe15cd7ee2bec0e36949a1e60af2767f6743746d2e61d39024f4f48162e08"
+ },
+ "share_to_feed": true,
+ "caption_file": "approved/2026-12-05-V1/caption.txt",
+ "caption_sha256": "99711ddaf2ce3f79d550727acd0d71edc4f4bcc4fe0dbbc489a388ea3e8ec570"
+}
