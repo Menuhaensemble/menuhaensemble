@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-03-3",
+ "title": "「낯선 땅, 거룩한 밤」 리허설 릴스 (쉿, 리허설 중)",
+ "action": "create_video_post",
+ "post_at": "2026-12-03T13:00:00-05:00",
+ "approval": "진요셉 님이 2026-12-03 00:5x EST 채팅에서 최종본 B(64초)와 캡션을 '승인'. 01:0x EST '자동 게시 + 사람 태그' 선택(6명 user_tags). 2026-12-03-1 과 영상·캡션 동일, 인스타 릴스 규격(오디오 AAC 128kbps 이하)에 맞추려고 오디오만 120kbps로 다시 인코딩해 새 ID로 등록. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것. / 2026-12-03 01:0x EST 진요셉 채팅 지시: 충신교회 영어 이름을 구글 지도 표기 'Choongsyn Korean Church'로 바꿔서(엔딩카드 티켓 + 캡션 영어 줄) 자동 게시. 그 외 동일.",
+ "replaces": "2026-12-03-2",
+ "dispatch": false,
+ "note": "1회용 예약으로 게시(정기 루틴 대상 아님)",
+ "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
+ "video": {
+  "path": "approved/2026-12-03-3/2026-12-03-3.mp4",
+  "sha256": "3a8e4d19fec1e6e8089482fd6c61aacd42c9a7138e3549992d72103377f453b2"
+ },
+ "share_to_feed": true,
+ "user_tags": [
+  "prowtp",
+  "snslkm",
+  "g_eunni",
+  "eunae___jin",
+  "chanhee.jin_vn",
+  "1ikeazye"
+ ],
+ "caption_file": "approved/2026-12-03-3/caption.txt",
+ "caption_sha256": "9c04af052c27dd4e36b5771645dd3237e5d360c1dfe3c70fb72f93ce24d5fdcf"
+}
