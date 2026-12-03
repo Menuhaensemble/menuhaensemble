@@ -1,0 +1,38 @@
+{
+ "id": "2026-12-08-2",
+ "title": "공연 해부 01: 「낯선 땅, 거룩한 밤」 다섯 장면",
+ "account": "menuha_ensemble_official",
+ "action": "create_carousel_post",
+ "post_at": "2026-12-08T20:00:00-05:00",
+ "approval": "2026-12-08-1(12/2 승인본)의 교회 영어 이름만 'Choongshin Church of New York' → 'Choongsyn Korean Church' 로 바꾼 판(캡션 2곳, 6번 이미지 1곳). 그 외 이미지 1~5와 캡션은 승인본과 동일. 진요셉 님이 2026-12-03 18:5x EST 채팅에서 '당연히 다 고쳐서 해야지. 승인할게.' 2026-12-08-1 은 보류.",
+ "dispatch": true,
+ "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
+ "images": [
+  {
+   "path": "approved/2026-12-08-2/2026-12-08-2-1.jpg",
+   "sha256": "daa3d927ab568fd8a5551eac38a971074fdc96a65217ceed02b9b1ace93dcbc6"
+  },
+  {
+   "path": "approved/2026-12-08-2/2026-12-08-2-2.jpg",
+   "sha256": "1ebe5bd3ee226937c2bb9ab7dd1dfc0bf7eb97098d7707a9fa8b1c6f0f7e2d9f"
+  },
+  {
+   "path": "approved/2026-12-08-2/2026-12-08-2-3.jpg",
+   "sha256": "483e9e0e0cc6e9d242cd8d0dddc4299dcd81c3ceb65b6d61cd0e968a54fcc8b5"
+  },
+  {
+   "path": "approved/2026-12-08-2/2026-12-08-2-4.jpg",
+   "sha256": "9309095dad0a5d9187a0fde8e10bf6a3d84ee0c4dabb980e2be6b8a1ac47f49e"
+  },
+  {
+   "path": "approved/2026-12-08-2/2026-12-08-2-5.jpg",
+   "sha256": "d52fb9727a59b6cd18823aa1d4bce3631c67e428684caa0f08f9756f37e9b8bb"
+  },
+  {
+   "path": "approved/2026-12-08-2/2026-12-08-2-6.jpg",
+   "sha256": "0daff58d89dfa58088e28b1a22a573430a62f31fc1eec014b675169dd366edb8"
+  }
+ ],
+ "caption_file": "approved/2026-12-08-2/caption.txt",
+ "caption_sha256": "da0c54ad55345352bcb248af383c4ce2133cef04cd630af6d27dc9c714f0ff64"
+}
