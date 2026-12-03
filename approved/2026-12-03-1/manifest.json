@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-03-1",
+ "title": "「낯선 땅, 거룩한 밤」 리허설 릴스 (쉿, 리허설 중)",
+ "action": "create_video_post",
+ "post_at": "2026-12-03T13:00:00-05:00",
+ "approval": "진요셉 님이 2026-12-03 00:5x EST 채팅에서 최종본 B(64초, 4K 원본 + 배우 낭독 + 뉴욕 엔딩카드)와 캡션을 보고 '승인'. 게시 시각은 앞서 승인한 12/3 오후 1시(EST). 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것.",
+ "dispatch": false,
+ "note": "1회용 예약으로 게시(정기 루틴은 영상 게시 대상 아님)",
+ "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
+ "video": {
+  "path": "approved/2026-12-03-1/2026-12-03-1.mp4",
+  "sha256": "0cd79511875134384e32c3009e0fb8302fd6af8adb9598e6d9f6800a7ec4c8e6"
+ },
+ "share_to_feed": true,
+ "caption_file": "approved/2026-12-03-1/caption.txt",
+ "caption_sha256": "7b1029d344acaca6b64a0dfb0d28902e5a5acb866b99f40092b8975f84038d8d"
+}
