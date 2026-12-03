@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-11-K3",
+ "title": "12.13 성일교회 힐링음악회 프로그램",
+ "action": "create_carousel_post",
+ "post_at": "2026-12-11T06:00:00-05:00",
+ "approval": "요셉 님이 2026-12-03 01:0x EST 채팅에서 한국 2차 묶음 미리보기 v3(https://claude.ai/artifact/DazJXGaFBZMaiibKVDo5nr, 이재영 카드 포함)를 보고 '확인 끝. 승인함.' 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것.",
+ "dispatch": true,
+ "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
+ "images": [
+  {
+   "path": "approved/2026-12-11-K3/2026-12-11-K3-1.jpg",
+   "sha256": "86215a7d9bfc2cdd92d32457b4750290810b72c7634bf7d5360bad3455131e50"
+  },
+  {
+   "path": "approved/2026-12-11-K3/2026-12-11-K3-2.jpg",
+   "sha256": "cee94b79176f01e0e934b78552b50b924e7e53d6c3f317bd4a21c708175fcd64"
+  }
+ ],
+ "caption_file": "approved/2026-12-11-K3/caption.txt",
+ "caption_sha256": "3326bad3bfb0be139b45679d2609d8097c5d9893090df69f9a349ffe9de38ad5"
+}
