@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-04-2",
+ "title": "12월 6일, 무대에 서는 사람들 (연주자·프로그램)",
+ "action": "create_carousel_post",
+ "post_at": "2026-12-03T20:00:00-05:00",
+ "approval": "2026-12-03 19:33 EST 진요셉 채팅 '승인해서 오늘 올리자'로 승인한 3장 구성(표지 / 연주자 한 페이지, 악기 보이게 재크롭 / 프로그램)으로 2026-12-04-1을 대체. 캡션은 04-1에서 한 줄('넘겨서 연주자와 이날 프로그램을 만나 보세요.')만 변경. 1회용 예약 작업이 게시하며 dispatch 없음. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것.",
+ "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
+ "images": [
+  {
+   "path": "approved/2026-12-04-2/2026-12-04-2-1.jpg",
+   "sha256": "9c79a822ce263d3235c9fa92ce345b49ef7e6771c04ae9e3bb1c798eefbf12c0"
+  },
+  {
+   "path": "approved/2026-12-04-2/2026-12-04-2-2.jpg",
+   "sha256": "c827ef027fe3cafc17bee18f1eddc8f3e767a491b7bcb92aca4e29a99b29be75"
+  },
+  {
+   "path": "approved/2026-12-04-2/2026-12-04-2-3.jpg",
+   "sha256": "d0728fdef2e9628dce6e6fafbdc06dab2e615a392c5ae6e3a9a165a9b27c6dc5"
+  }
+ ],
+ "caption_file": "approved/2026-12-04-2/caption.txt",
+ "caption_sha256": "d739e0129fe828a93615ca6dd59fdd3e4e5eac7080511628e7d54ebaa95286f7"
+}
