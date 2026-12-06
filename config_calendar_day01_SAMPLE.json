@@ -1,0 +1,10 @@
+{
+  "mode": "calendar",
+  "sample": true,
+  "day": 1,
+  "title": "곡명 (캐럴 영상 받으면 입력)",
+  "performers": "Ensemble Menuha",
+  "clip": { "file": "../source_videos/7yHaWsM8g_M.mp4", "start": 60.0, "dur": 16, "u": 0.45 },
+  "next": "DAY 02",
+  "next_sub": "내일 이 시간에 열려요"
+}
