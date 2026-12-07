@@ -65,3 +65,12 @@
 - 유튜브 배너: `reference/youtube_banner_E_newlogo.jpg`(아이보리, 추천), `reference/youtube_banner_F_newlogo.jpg`(네이비) — 만드는 코드 `tools/ytbanner_newlogo.py`
 - 유튜브 배너 규격 2560×1440, 모바일에 보이는 영역은 가운데 1546×423 → 글자·로고는 반드시 이 안에
 - (구) 틸 박스 로고 ENSEMBLE MENUHA #057273는 예전 로고 — 새 작업에는 쓰지 않음 (`tools/ytbanner.py`, `reference/youtube_banner_C/D.jpg`는 기록용)
+
+## 8. 유튜브 썸네일 (1280×720) — 새 로고 스타일
+- 배경: 영상 속 장면(가장 좋은 프레임) + 따뜻한 색보정, 왼쪽→오른쪽 네이비(#18193A) 그라데이션
+- 왼쪽 위: 쉼표 마크(#CBB594) + `Menuha`(Instrument Serif, 아이보리)
+- 장소 라벨: `NEW YORK` / `KOREA` / `ENSEMBLE MENUHA` — 골드 #CBB594, 자간 넓게, 아래 짧은 골드 선
+- 제목: 한글은 Noto Serif KR 600, 영어는 Instrument Serif — 아이보리, 1~2줄, 크게
+- 부제: 연주자/작곡가 — Instrument Serif Italic, 골드
+- 통일감 = 같은 틀·색·글꼴 / 특색 = 각 영상의 실제 장면과 제목
+- 코드: `tools/youtube_thumbs.py` (목록 V에 영상 id·프레임 번호·제목·부제·장소만 추가), 예시: `reference/youtube_thumbnails_sheet.jpg`
