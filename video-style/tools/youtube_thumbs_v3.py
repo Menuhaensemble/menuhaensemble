@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from brand import *
 from cinelib import F
 FR = '/tmp/claude-0/s/967157151719/scratchpad/yt/fr/'
-OUT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] not in ('AB', 'AB2') else '/home/user/newgate/work/thumbs_v3/'
+OUT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] not in ('AB', 'AB2', 'C2') else '/home/user/newgate/work/thumbs_v3/'
 os.makedirs(OUT, exist_ok=True)
 CREAM = (245, 237, 216); BLUE = (74, 111, 174); ORANGE = (228, 87, 46); WHITE = (255, 255, 255)
 AN = 'Anton-Regular.ttf'; SR = 'noto-serif-kr-v32-korean_latin-500.ttf'; SR6 = 'noto-serif-kr-v32-korean_latin-600.ttf'
@@ -250,11 +250,52 @@ def AB2(n, id_, k, title, sub, region, en, focus=0.5, dbg=False):
         fx, fy, fh = face; ImageDraw.Draw(im).rectangle((fx - fh / 2, fy - fh / 2, fx + fh / 2, fy + fh / 2), outline=(255, 0, 0), width=3)
     im.convert('RGB').save(f'{OUT}AB2{P["tag"]}_{n:02d}{"_dbg" if dbg else ""}.jpg', quality=93)
 
+
+# ---------- C2: editorial (C) updated — performer centred, Y2 bright grade, big condensed English title, city tag + line drawing ----------
+EN_ALL = {1: 'Open Concert 2026', 2: 'Live in Albany', 3: 'Papageno', 4: 'Live in New Jersey', 5: 'Healing Concert',
+    6: 'Wonderful Peace', 7: 'Messiah', 8: 'All the Way', 9: "My Father's World", 10: 'Under His Shadow', 11: 'My God',
+    12: 'My Hometown', 13: 'God Will Take Care of You', 14: 'Meet Menuha', 15: 'Grace of God', 16: 'Wisdom for Life',
+    17: 'Grace of God', 18: "Jochebed's Song", 19: 'Psalm 23', 20: 'A Thousand Times', 21: 'Duettino Américain',
+    22: 'First Love', 23: 'Amor Dei', 24: 'Amor Dei', 25: 'Sweet Hour of Prayer', 26: 'O Holy Night',
+    27: 'Christmas Medley', 28: 'Grace of God', 29: 'Trust and Obey'}
+def C2(n, id_, k, title, sub, region, en=None, focus=0.5):
+    PAL.clear(); PAL.update(PALS['Y2'])
+    en = en or EN_ALL[n]
+    city = CITY[region]; kr = city == 'SEOUL'
+    im, face = frame_subject(n, id_, k, tx=640, ty=235)
+    im.alpha_composite(grad(1280, 720, 0, 0.86, 0.42, 1.0, col=(12, 14, 28)))
+    im.alpha_composite(grad(1280, 720, 0.30, 0, 0, 0.22, col=(12, 14, 28)))
+    d = ImageDraw.Draw(im)
+    # city tag: NY orange (poster accent), Seoul blue (Korean poster), both = ink
+    tagc = PALS['Y2']['blue'] if kr else (ORANGE if city else INK)
+    tg = city or 'NEW YORK · SEOUL'; f = F(AN, 30); w = d.textlength(tg, font=f) + 36
+    d.rectangle((54, 46, 54 + w, 98), fill=tagc); d.text((72, 72), tg, font=f, fill=WHITE, anchor='lm')
+    comma(im, 1214, 40, 56, (251, 247, 238))
+    # big condensed English title (max 2 lines)
+    words = en.upper().split(); lines = [en.upper()]
+    if len(en) > 13:
+        best = min(range(1, len(words)), key=lambda i: abs(len(' '.join(words[:i])) - len(' '.join(words[i:]))))
+        lines = [' '.join(words[:best]), ' '.join(words[best:])]
+    fe = fit(d, lines, AN, 800, 190 if len(lines) == 1 else 128, 70)
+    lh = int(fe.size * 0.98); base = 720 - 96 - lh * (len(lines) - 1)
+    for i, l in enumerate(lines): d.text((50, base + i * lh), l, font=fe, fill=(251, 247, 238), anchor='ls')
+    kt = ' '.join(title)
+    fk = fit(d, [kt], SR6, 560, 34, 22); d.text((54, 720 - 44), kt, font=fk, fill=WHITE, anchor='ls')
+    d.text((54 + d.textlength(kt, font=fk) + 20, 720 - 46), sub, font=fit(d, [sub], SANS, 1180 - 54 - d.textlength(kt, font=fk) - 340, 19, 12), fill=(215, 215, 228), anchor='ls')
+    lc = (251, 247, 238, 230); gc = (255, 160, 110, 255)
+    if kr: seoul(im, 930, 704, 300, lc, gc)
+    elif city: ny(im, 930, 704, 300, lc, gc)
+    else: ny(im, 930, 704, 150, lc, gc); seoul(im, 1085, 704, 150, lc, gc)
+    im.convert('RGB').save(f'{OUT}C2_{n:02d}.jpg', quality=93)
+
 if __name__ == '__main__':
     src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'youtube_thumbs.py')).read()
     US, KRr, UN = 'NEW YORK', 'KOREA', 'ENSEMBLE MENUHA'
     V = eval(src[src.index('V=') + 2:src.index('GR=')].strip())
     EN = {26: 'O Holy Night', 18: 'Song of Jochebed', 28: 'The Grace of God', 14: 'Meet Menuha', 12: 'My Hometown', 7: 'Messiah', 1: 'Open Concert 2026'}
+    if 'C2' in sys.argv:
+        for n in range(1, 30): C2(n, *V[n - 1])
+        sys.exit()
     if 'AB2' in sys.argv:
         ns = range(1, 30) if 'ALL' in sys.argv else EN
         for n in ns: AB2(n, *V[n - 1], EN.get(n, ''), dbg='DBG' in sys.argv)
