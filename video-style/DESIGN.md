@@ -57,9 +57,11 @@
 ## 6. 진행 순서 (대표 요청)
 기획 → 미리보기(저해상도) → 자체 검수(프레임 시트 + 안전영역 시뮬레이션) → 보여주기 → 승인 → 1080 렌더 → 업로드
 
-## 7. 브랜드 로고 (유튜브 채널 기준)
-- 로고: 틸 테두리 박스 + 왼쪽 틸 사각형 안 흰색 `ENSEMBLE`(Montserrat Regular, 자간) + 오른쪽 틸 `MENUHA`(Montserrat ExtraBold)
-- 틸 색상: **#057273** (5,114,115), 배경 아이보리 #F8F7F4
-- 고해상도 재현 함수: `tools/ytbanner.py`의 `logo()` (어떤 크기로도 선명하게 그림)
-- 유튜브 배너 시안: `reference/youtube_banner_C.jpg`(아이보리, 추천), `reference/youtube_banner_D.jpg`(틸+공연사진)
+## 7. 브랜드 로고 — **새 로고 = 인스타 로고 (쉼표 + Menuha)** (대표 확인 2026-12-07)
+- 심볼: 쉼표 마크 (웹사이트 `layout.js`의 `#mark`와 같은 모양), 색 dawn **#8F7350** (어두운 배경에선 #CBB594)
+- 워드마크: `Menuha` — Instrument Serif (웹사이트 serif와 동일), 색 ink 네이비 **#18193A** (어두운 배경에선 아이보리)
+- 브랜드 색 (style.css): paper #F8F7F4 · paper-2 #EFEDE8 · ink #18193A · ink-2 #2A2C5A · dawn #8F7350 · dawn-2 #CBB594 · mute #6A6A80
+- 고해상도 재현: `tools/brand.py`의 `comma()` / `wordmark()`
+- 유튜브 배너: `reference/youtube_banner_E_newlogo.jpg`(아이보리, 추천), `reference/youtube_banner_F_newlogo.jpg`(네이비) — 만드는 코드 `tools/ytbanner_newlogo.py`
 - 유튜브 배너 규격 2560×1440, 모바일에 보이는 영역은 가운데 1546×423 → 글자·로고는 반드시 이 안에
+- (구) 틸 박스 로고 ENSEMBLE MENUHA #057273는 예전 로고 — 새 작업에는 쓰지 않음 (`tools/ytbanner.py`, `reference/youtube_banner_C/D.jpg`는 기록용)
