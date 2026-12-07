@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.12 하루 촬영 콜시트</title>
+<meta name="claude:search" content="한 장짜리 영상 촬영 콜시트. 연주 하루를 집을 나서는 아침부터 리허설, 무대, 뒤풀이, 귀가까지 여덟 장면으로 나누고 장면마다 찍을 컷을 적었다. 상단의 호 모양 그림이 하루의 흐름을 보여 주고, 아래에 공통 촬영 규칙과 역할별 디렉션이 있다. 남색과 브론즈 색의 단정한 문서.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, 조용하고 단정하게. 멤버에게 보내는 촬영 콜시트
+   IDEA 영화 현장의 콜시트 한 장 + 메누하의 늘임표(쉼) 호
+   PICTURE 집에서 출발해 무대(점)를 지나 다시 집으로 오는 호, 위에 여덟 장면
+   COLOUR paper 바탕, ink 남색 띠, dawn 브론즈 포인트
+   TYPE Noto Serif KR 제목 + Pretendard 본문 + Instrument Serif 숫자
+   LAYOUT 남색 띠(제목+호) → 장면 표 → 규칙 | 역할 2단 → 공개 계획. 폰에서는 한 줄씩 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f7f4,#101127);--ink:light-dark(#18193a,#ecebf2);--mute:light-dark(#62627a,#a3a3bb);
+--line:light-dark(rgba(24,25,58,.14),rgba(236,235,242,.14));--card:light-dark(#efede8,#181a38);
+--band:#18193a;--bandink:#f3f1ec;--dawn:light-dark(#8f7350,#cbb594);--dawn2:#cbb594}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--band);color:var(--bandink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:rgba(243,241,236,.72)}
+.meta b{color:var(--dawn2);font-weight:600}
+h1{margin-top:14px;font:600 clamp(32px,5vw,50px)/1.1 "Noto Serif KR",serif;letter-spacing:-.03em;text-wrap:balance}
+h1 i{font:400 italic 1.05em/1 "Instrument Serif",serif;color:var(--dawn2)}
+.lead{margin-top:12px;font-size:17px;color:rgba(243,241,236,.8);max-width:36em}
+.fig{position:relative;height:230px;margin-top:22px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+h2{font:600 24px/1.2 "Noto Serif KR",serif;letter-spacing:-.02em;margin-bottom:14px}
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.sc{background:var(--bg);padding:16px 16px 18px}
+.sc .n{font:400 italic 26px/1 "Instrument Serif",serif;color:var(--dawn)}
+.sc h3{margin-top:6px;font-size:17px;font-weight:700}
+.sc .w{font-size:13px;color:var(--mute)}
+.sc ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.5}
+.sc li{padding-left:12px;position:relative;margin-top:3px}
+.sc li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:1px;background:var(--dawn)}
+.sc.key{background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,48px)}
+.rules{margin:0;padding:0;list-style:none}
+.rules li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.rules b{font-weight:700}
+.roles{display:grid;gap:10px}
+.role{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 16px;background:var(--card);border-radius:4px}
+.role .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.role b{font-size:16px}
+.role .who{font-size:14px;color:var(--mute);white-space:nowrap}
+.role .who span{display:inline-block;min-width:6em;border-bottom:1px solid var(--mute)}
+.role p{font-size:15px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.out div{border-top:2px solid var(--ink);padding-top:10px}
+.out .d{font:400 italic 22px/1 "Instrument Serif",serif;color:var(--dawn);white-space:nowrap}
+.out b{display:block;margin-top:6px;font-size:16px}
+.out p{font-size:14px;color:var(--mute)}
+.note{margin-top:18px;font-size:13px;color:var(--mute)}
+.ask{margin-top:14px;padding:14px 16px;border:1px solid var(--dawn);border-radius:4px;font-size:15px}
+.ask b{color:var(--dawn)}
+@media(max-width:860px){.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.scenes{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:minmax(0,1fr)}.fig{height:190px}}
+@media(prefers-reduced-motion:no-preference){.dot{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+
+<section class="band top">
+  <div class="wrap">
+    <div class="meta"><span><b>12월 12일 (토)</b></span><span>뉴욕 충신교회</span><span>메누하 하루 기록 촬영</span></div>
+    <h1>각자의 문에서 한 무대까지, <i>하루</i></h1>
+    <p class="lead">집을 나서는 순간부터 다시 문을 닫는 순간까지. 따로 출발해 한 소리로 모이고, 다시 각자의 쉼으로 돌아가는 하루를 찍습니다.</p>
+    <div class="fig"><svg id="arc" aria-label="하루의 흐름: 집에서 출발해 무대를 지나 다시 집으로"></svg></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>여덟 장면</h2>
+    <div class="scenes" id="scenes"></div>
+    <p class="note">시간은 확정 후 단톡방에 따로 공지합니다. 장면당 5~10초짜리 짧은 컷 여러 개면 충분해요.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>모두 공통</h2>
+      <ul class="rules">
+        <li><b>화면</b><span>휴대폰 <b>세로</b>, 4K 30fps. 무대만 가로.</span></li>
+        <li><b>길이</b><span>한 컷 5~10초. 찍고 2초 더 기다렸다 끄기.</span></li>
+        <li><b>소리</b><span>말소리·악기 소리 살리기. 음악 덧입히지 않기.</span></li>
+        <li><b>느낌</b><span>연출 말고 있는 그대로. 손, 발, 창밖 같은 디테일 환영.</span></li>
+        <li><b>금지</b><span>렌즈 앞 손가락, 줌 당기기, 필터.</span></li>
+        <li><b>올리기</b><span>12/13(일)까지 공유 폴더에. 파일명 <b>이름_장면번호</b></span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>역할별 디렉션</h2>
+      <div class="roles" id="roles"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>이렇게 공개합니다</h2>
+    <div class="out" id="out"></div>
+    <p class="ask"><b>뒤풀이 질문 하나:</b> "오늘 하루를 한 단어로 말하면?" 모두 한 명씩 카메라 보고 답해 주세요. 영상 마지막 장면이 됩니다.</p>
+  </div>
+</section>
+
+<script>
+{
+const S=[
+ ["1","문을 나서다","아침 · 각자 집","현관문 닫는 순간","악기 케이스 메는 손","창밖 날씨, 커피 한 잔",0],
+ ["2","가는 길","이동","차창, 지하철, 걷는 발","교회 외관 첫 장면",0],
+ ["3","만나다","도착","서로 인사, 하이파이브","케이스 여는 소리",0],
+ ["4","맞추다","리허설","튜닝 A음 하나","악보에 연필 표시","빈 객석 와이드",0],
+ ["5","기다리다","대기실","드레스·넥타이 매만지기","함께 기도하는 손",0],
+ ["6","연주하다","무대","메인캠 고정 와이드","첫 음, 마지막 음 뒤 정적","박수 받는 얼굴",1],
+ ["7","쉬다","뒤풀이","건배, 웃음","한 단어 인터뷰",0],
+ ["8","돌아오다","밤 · 각자 집","케이스 내려놓기","1번과 같은 문, 닫는 순간",0]
+];
+document.getElementById('scenes').innerHTML=S.map(s=>`<div class="sc${s[s.length-1]?' key':''}"><div class="n">${s[0]}</div><h3>${s[1]}</h3><div class="w">${s[2]}</div><ul>${s.slice(3,-1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const R=[
+ ["모든 멤버","전원","<b>1·2·8번</b>은 각자 셀프로. 집 문, 가는 길, 돌아온 문. 이것만은 꼭 부탁해요."],
+ ["메인캠","1명","리허설·무대를 삼각대로 <b>가로 고정</b>. 공연 내내 끄지 않기."],
+ ["서브캠","1~2명","3~5번 장면 담당. 리허설과 대기실의 손, 표정, 디테일."],
+ ["뒤풀이 인터뷰","1명","7번 장면. 한 명씩 \"한 단어\" 질문하고 세로로 찍기."],
+ ["공연 중 객석","가족·지인 1명","관객 시선으로 무대 한두 컷. 플래시 금지."]
+];
+document.getElementById('roles').innerHTML=R.map(r=>`<div class="role"><div class="h"><b>${r[0]}</b><span class="who">${r[1]==='전원'?'전원':r[1]+' · 담당 <span></span>'}</span></div><p>${r[2]}</p></div>`).join('');
+
+const O=[
+ ["12/13","소스 마감","모든 영상 공유 폴더로"],
+ ["12/15","30초 티저","1번 문 → 6번 첫 음. 릴스·쇼츠"],
+ ["12/18","하루 브이로그","3~5분. 12/20 로슬린 크리스마스 콘서트 안내로 마무리"]
+];
+document.getElementById('out').innerHTML=O.map(o=>`<div><span class="d">${o[0]}</span><b>${o[1]}</b><p>${o[2]}</p></div>`).join('');
+
+const s=document.getElementById('arc');
+const L=["집","길","만남","리허설","대기","무대","뒤풀이","귀가"];
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,m=W<520?18:34,base=H-26,top=40,n=L.length;
+ const cx=W/2,rx=(W-2*m)/2,ry=base-top;
+ const pt=i=>{const t=Math.PI*(1-i/(n-1));return[cx+rx*Math.cos(t),base-ry*Math.sin(t)]};
+ let g=`<path d="M${m} ${base} A${rx} ${ry} 0 0 1 ${W-m} ${base}" fill="none" stroke="rgba(243,241,236,.35)" stroke-width="1.5"/>`;
+ g+=`<line x1="${m-6}" y1="${base}" x2="${W-m+6}" y2="${base}" stroke="rgba(243,241,236,.2)"/>`;
+ L.forEach((l,i)=>{const[x,y]=pt(i),k=i===5,fs=W<520?12:14,lift=k?18:12;
+  g+=`<circle cx="${x}" cy="${y}" r="${k?7:4}" fill="${k?'#cbb594':'#f3f1ec'}"${k?' class="dot"':''}/>`;
+  const lx=i===0?x+8:i===n-1?x-8:x,anc=i===0?'start':i===n-1?'end':'middle';
+  if(W>=520||i%2===0||k) g+=`<text x="${lx}" y="${y-lift}" text-anchor="${anc}" font-size="${fs}" font-weight="${k?700:500}" fill="${k?'#cbb594':'rgba(243,241,236,.85)'}" font-family="Pretendard Variable,Pretendard,sans-serif">${l}</text>`;
+ });
+ const[fx,fy]=pt(5);
+ g+=`<text x="${cx}" y="${base+20}" text-anchor="middle" font-size="13" fill="rgba(243,241,236,.55)" font-family="Pretendard Variable,Pretendard,sans-serif">같은 문에서 시작해 같은 문으로</text>`;
+ s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
