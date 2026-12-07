@@ -173,7 +173,7 @@ def AB(n, id_, k, title, sub, region, en, focus=0.5):
 # ---------- AB2: one image — full-bleed photo, performer centred in the open area, panel colour melts into the photo ----------
 from subject import find
 FOCUS = {  # manual overrides (checked by eye): n -> (cx, cy, face_h) in source px; duos/groups use the group centre
-    2: (880, 200, 100), 8: (853, 370, 60), 14: (960, 250, 150), 15: (320, 410, 70), 17: (640, 330, 130),
+    10: (552, 381, 46), 2: (880, 200, 100), 8: (853, 370, 60), 14: (960, 250, 150), 15: (320, 410, 70), 17: (640, 330, 130),
     18: (400, 340, 55), 20: (740, 440, 50), 21: (800, 430, 60), 23: (820, 470, 50), 25: (600, 300, 140), 28: (535, 350, 45)}
 def frame_subject(n, id_, k, tx=900, ty=300):
     path = f'{FR}{id_}_maxres{k}.jpg'
@@ -283,9 +283,10 @@ def C2(n, id_, k, title, sub, region, en=None, focus=0.5):
     fk = fit(d, [kt], SR6, 560, 34, 22); d.text((54, 720 - 44), kt, font=fk, fill=WHITE, anchor='ls')
     d.text((54 + d.textlength(kt, font=fk) + 20, 720 - 46), sub, font=fit(d, [sub], SANS, 1180 - 54 - d.textlength(kt, font=fk) - 340, 19, 12), fill=(215, 215, 228), anchor='ls')
     lc = (251, 247, 238, 230); gc = (255, 160, 110, 255)
-    if kr: seoul(im, 930, 704, 300, lc, gc)
-    elif city: ny(im, 930, 704, 300, lc, gc)
-    else: ny(im, 930, 704, 150, lc, gc); seoul(im, 1085, 704, 150, lc, gc)
+    # kept above YouTube's duration badge (bottom-right ~120x56)
+    if kr: seoul(im, 930, 646, 300, lc, gc)
+    elif city: ny(im, 930, 646, 300, lc, gc)
+    else: ny(im, 930, 646, 150, lc, gc); seoul(im, 1085, 646, 150, lc, gc)
     im.convert('RGB').save(f'{OUT}C2_{n:02d}.jpg', quality=93)
 
 if __name__ == '__main__':
