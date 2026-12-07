@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from brand import *
 from cinelib import F
 FR = '/tmp/claude-0/s/967157151719/scratchpad/yt/fr/'
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/user/newgate/work/thumbs_v3/'
+OUT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != 'AB' else '/home/user/newgate/work/thumbs_v3/'
 os.makedirs(OUT, exist_ok=True)
 CREAM = (245, 237, 216); BLUE = (74, 111, 174); ORANGE = (228, 87, 46); WHITE = (255, 255, 255)
 AN = 'Anton-Regular.ttf'; SR = 'noto-serif-kr-v32-korean_latin-500.ttf'; SR6 = 'noto-serif-kr-v32-korean_latin-600.ttf'
@@ -122,10 +122,57 @@ def C(n, id_, k, title, sub, region, en, focus=0.5):
     im.convert('RGB').save(f'{OUT}C_{n:02d}.jpg', quality=93)
 
 
+
+# ---------- AB: poster series x cinema (A layout, B typography + film look, city line drawing) ----------
+from skyline import ny, seoul
+SAND = (203, 181, 148)
+def AB(n, id_, k, title, sub, region, en, focus=0.5):
+    city = CITY[region]
+    kr = city == 'SEOUL'
+    bg = BLUE if kr else (CREAM if city else PAPER)
+    fg = WHITE if kr else INK
+    im = Image.new('RGBA', (1280, 720), bg + (255,))
+    # photo: cinema treatment (warm grade, vignette, letterbox bars, gold hairline)
+    PW = 690; ph = frame(id_, k, PW, 720, focus)
+    vg = Image.new('L', (PW, 720), 0); dv = ImageDraw.Draw(vg)
+    for i in range(60): dv.rectangle((i * 2, i * 2, PW - i * 2, 720 - i * 2), outline=int(150 * (1 - i / 60) ** 2))
+    vgi = Image.new('RGBA', (PW, 720), (8, 8, 16, 255)); vgi.putalpha(vg); ph.alpha_composite(vgi)
+    im.alpha_composite(ph, (1280 - PW, 0))
+    d = ImageDraw.Draw(im)
+    bar = 34
+    d.rectangle((1280 - PW, 0, 1280, bar), fill=(12, 12, 22)); d.rectangle((1280 - PW, 720 - bar, 1280, 720), fill=(12, 12, 22))
+    tracked(d, (1280 - PW + 22, 10), 'ENSEMBLE MENUHA', F(SANS, 13), DAWN2, 4)
+    tracked(d, (1280 - 22, 720 - bar + 10), (city or 'NEW YORK · SEOUL'), F(SANS, 13), DAWN2, 4, anchor='r')
+    PX = 1280 - PW
+    # Seoul: sand moon cut by panel corner with comma inside (Korean poster language)
+    if kr:
+        mo = Image.new('RGBA', (1280, 720), (0, 0, 0, 0)); ImageDraw.Draw(mo).ellipse((PX - 150, -95, PX + 45, 100), fill=SAND + (255,))
+        mo.paste((0, 0, 0, 0), (PX, 0, 1280, 720)); im.alpha_composite(mo); d = ImageDraw.Draw(im)
+        comma(im, PX - 62, 16, 50, BLUE)
+    else:
+        comma(im, PX - 58, 50, 54, INK)
+    head = ['MENUHA', f'IN {city}'] if city else ['ENSEMBLE', 'MENUHA']
+    fa = fit(d, head, AN, PX - 170, 80); y = 44
+    for l in head:
+        d.text((52, y), l, font=fa, fill=fg); y += int(fa.size * 1.06)
+    y += 22
+    ft = fit(d, title, SR6, PX - 100, 56 if len(title) == 1 else 46, 30)
+    for l in title:
+        d.text((52, y), l, font=ft, fill=fg); y += int(ft.size * 1.34)
+    if en and ' '.join(title).lower() != en.lower():
+        d.text((54, y + 2), en, font=fit(d, [en], ISI, PX - 100, 38, 24), fill=SAND if kr else DAWN); y += 46
+    d.text((54, y + 6), sub, font=fit(d, [sub], SANS, PX - 100, 19, 14), fill=(222, 228, 240) if kr else MUTE)
+    # city line drawing along the bottom of the panel
+    if kr: seoul(im, 30, 704, PX - 60, (236, 240, 248, 235), (240, 205, 120, 255))
+    elif city: ny(im, 30, 704, PX - 60, INK + (200,), DAWN + (255,))
+    else:
+        ny(im, 24, 704, (PX - 60) // 2, INK + (200,), DAWN + (255,)); seoul(im, 24 + (PX - 48) // 2, 704, (PX - 60) // 2, INK + (200,), DAWN + (255,))
+    im.convert('RGB').save(f'{OUT}AB_{n:02d}.jpg', quality=93)
+
 if __name__ == '__main__':
     src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'youtube_thumbs.py')).read()
     US, KRr, UN = 'NEW YORK', 'KOREA', 'ENSEMBLE MENUHA'
     V = eval(src[src.index('V=') + 2:src.index('GR=')].strip())
-    EN = {26: 'O Holy Night', 18: 'Song of Jochebed', 28: 'The Grace of God', 14: 'Meet Menuha', 12: 'My Hometown', 7: 'Messiah'}
+    EN = {26: 'O Holy Night', 18: 'Song of Jochebed', 28: 'The Grace of God', 14: 'Meet Menuha', 12: 'My Hometown', 7: 'Messiah', 1: 'Open Concert 2026'}
     for n, e in EN.items():
-        for fn in (A, B, C): fn(n, *V[n - 1], e)
+        for fn in ((AB,) if 'AB' in sys.argv else (A, B, C)): fn(n, *V[n - 1], e)
