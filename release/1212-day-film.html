@@ -39,6 +39,8 @@ h2{font:600 24px/1.2 "Noto Serif KR",serif;letter-spacing:-.02em;margin-bottom:1
 .sc .n{font:400 italic 26px/1 "Instrument Serif",serif;color:var(--dawn)}
 .sc h3{margin-top:6px;font-size:17px;font-weight:700}
 .sc .w{font-size:13px;color:var(--mute)}
+.sc .d{margin-top:8px;font-size:15px;line-height:1.5;font-weight:500}
+.sc .t{margin-top:6px;font-size:13px;color:var(--mute)}
 .sc ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.5}
 .sc li{padding-left:12px;position:relative;margin-top:3px}
 .sc li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:1px;background:var(--dawn)}
@@ -119,19 +121,19 @@ h2{font:600 24px/1.2 "Noto Serif KR",serif;letter-spacing:-.02em;margin-bottom:1
 <script>
 {
 const S=[
- ["1","문을 나서다","오전 · 각자 집","현관문 닫는 순간","악기 케이스 메는 손","창밖 날씨, 커피 한 잔",0],
- ["2","낯선 길","오후 · 플러싱으로","차창, 지하철, 걷는 발","Barclay Ave 교회 외관 첫 장면",0],
- ["3","만나다","도착","서로 인사, 하이파이브","케이스 여는 소리",0],
- ["4","맞추다","본당 리허설","튜닝 A음 하나","대본 넘기는 손, 대사 연습","빈 객석 와이드",0],
- ["5","기다리다","대기실","드레스·넥타이 매만지기","함께 기도하는 손",0],
- ["6","거룩한 밤","19:30 무대","무대 영상은 교회 녹화본","객석 뒤 고정캠 한 대","커튼콜 인사",1],
- ["7","쉬다","뒤풀이","건배, 웃음","한 단어 인터뷰",0],
- ["8","돌아오다","밤 · 각자 집","케이스 내려놓기","1번과 같은 문, 닫는 순간",0]
+ ["1","아침 준비","오전 · 각자 집","일어나 준비하는 시간부터 현관문을 열고 집 밖으로 나오는 순간까지 담아주세요.","예: 커피 한 잔, 악기·드레스 챙기기, 거울 앞, 문 닫는 소리",0],
+ ["2","오는 길","오후 · 집에서 교회까지","자기 집에서 충신교회까지 오는 길을 담아주세요.","예: 차창 밖 풍경, 지하철, 걷는 발, 교회 건물이 처음 보이는 순간",0],
+ ["3","만나다","도착","교회에 도착해 멤버들을 만나는 순간을 담아주세요.","예: 인사, 웃음, 하이파이브, 케이스 여는 소리",0],
+ ["4","맞추다","본당 리허설","리허설하며 소리를 맞춰 가는 모습을 담아주세요.","예: 튜닝 A음, 눈빛 신호, 대본 넘기며 대사 연습, 빈 객석",0],
+ ["5","기다리다","대기실","무대에 오르기 전 대기실의 공기를 담아주세요.","예: 옷 매만지기, 마지막 튜닝, 함께 기도하는 손",0],
+ ["6","거룩한 밤","19:30 무대","무대는 교회 녹화본을 씁니다. 객석 고정캠은 첫 음부터 커튼콜까지 켜 두세요.","출연자는 공연 중 촬영 쉬기",1],
+ ["7","쉬다","뒤풀이","끝나고 함께 먹고 웃는 시간을 담아주세요.","예: 건배, 수다, 한 명씩 \"오늘 하루를 한 단어로\"",0],
+ ["8","돌아오다","밤 · 각자 집","집에 돌아와 악기를 내려놓고 문을 닫는 순간까지 담아주세요.","1번과 같은 문, 같은 자리에서 찍으면 최고",0]
 ];
-document.getElementById('scenes').innerHTML=S.map(s=>`<div class="sc${s[s.length-1]?' key':''}"><div class="n">${s[0]}</div><h3>${s[1]}</h3><div class="w">${s[2]}</div><ul>${s.slice(3,-1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('scenes').innerHTML=S.map(s=>`<div class="sc${s[5]?' key':''}"><div class="n">${s[0]}</div><h3>${s[1]}</h3><div class="w">${s[2]}</div><p class="d">${s[3]}</p><p class="t">${s[4]}</p></div>`).join('');
 
 const R=[
- ["모든 멤버","전원","<b>1·2·8번</b>은 각자 셀프로. 집 문, 가는 길, 돌아온 문. 이것만은 꼭 부탁해요."],
+ ["모든 멤버","전원","<b>1·2·8번</b>은 각자 셀프로. 아침 준비부터 집을 나서는 순간, 교회까지 오는 길, 돌아와 문 닫는 순간까지. 이것만은 꼭 부탁해요."],
  ["백스테이지캠","1명","3~5번 담당. 리허설과 대기실의 손, 표정, 디테일."],
  ["객석 고정캠","가족·지인 1명","객석 뒤 옆쪽에 삼각대, <b>가로 고정</b>. 공연 내내 끄지 않기. 교회 녹화본의 보조 앵글이에요."],
  ["뒤풀이 인터뷰","1명","7번 장면. 한 명씩 \"한 단어\" 질문하고 세로로 찍기."],
@@ -147,7 +149,7 @@ const O=[
 document.getElementById('out').innerHTML=O.map(o=>`<div><span class="d">${o[0]}</span><b>${o[1]}</b><p>${o[2]}</p></div>`).join('');
 
 const s=document.getElementById('arc');
-const L=["집","길","만남","리허설","대기","19:30 무대","뒤풀이","귀가"];
+const L=["아침","오는 길","만남","리허설","대기","19:30 무대","뒤풀이","귀가"];
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight,m=W<520?18:34,base=H-26,top=40,n=L.length;
  const cx=W/2,rx=(W-2*m)/2,ry=base-top;
