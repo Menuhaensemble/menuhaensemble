@@ -195,27 +195,40 @@ def frame_subject(n, id_, k, tx=900, ty=300):
     c = s.crop((x0, y0, x1, y1)).resize((int(cw * sc), int(ch * sc)), Image.LANCZOS)
     out = Image.new('RGB', (1280, 720)); out.paste(c, (int(ox), int(oy)))
     p = OUT + '_a.png'; q = OUT + '_b.png'; out.save(p)
-    subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-vf', GRADE + ',noise=alls=5:allf=t', '-y', q], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-vf', PAL['grade'] + (f",noise=alls={PAL['grain']}:allf=t" if PAL['grain'] else ''), '-y', q], check=True)
     return Image.open(q).convert('RGBA'), (fx * sc + ox, fy * sc + oy, fh * sc)
 
+# colour palettes: base = approved AB2 look; Y1-Y3 = younger options
+PALS = {
+ 'base': dict(cream=CREAM, blue=BLUE, ivory=PAPER, acc=DAWN, acc_kr=SAND, gold_kr=(240, 205, 120), grade=GRADE, grain=5, tint=34, vig=110, tag=''),
+ 'Y1': dict(cream=(251, 247, 238), blue=(62, 112, 204), ivory=(252, 252, 250), acc=DAWN, acc_kr=SAND, gold_kr=(240, 205, 120),
+            grade="colortemperature=temperature=6200:mix=0.3,eq=brightness=0.05:contrast=1.08:saturation=1.14:gamma=1.10", grain=3, tint=16, vig=45, tag='Y1'),
+ 'Y2': dict(cream=(251, 247, 238), blue=(62, 112, 204), ivory=(252, 252, 250), acc=ORANGE, acc_kr=(255, 178, 140), gold_kr=(255, 160, 110),
+            grade="colortemperature=temperature=6200:mix=0.3,eq=brightness=0.05:contrast=1.08:saturation=1.14:gamma=1.10", grain=3, tint=16, vig=45, tag='Y2'),
+ 'Y3': dict(cream=(255, 236, 220), blue=(45, 94, 222), ivory=(255, 244, 236), acc=ORANGE, acc_kr=(255, 196, 150), gold_kr=(255, 170, 110),
+            grade="colortemperature=temperature=6000:mix=0.3,eq=brightness=0.04:contrast=1.12:saturation=1.22:gamma=1.06", grain=0, tint=20, vig=0, tag='Y3'),
+}
+PAL = dict(PALS['base'])
+
 def AB2(n, id_, k, title, sub, region, en, focus=0.5, dbg=False):
+    P = PAL
     city = CITY[region]; kr = city == 'SEOUL'
-    bg = BLUE if kr else (CREAM if city else PAPER)
+    bg = P['blue'] if kr else (P['cream'] if city else P['ivory'])
     fg = WHITE if kr else INK
     im, face = frame_subject(n, id_, k)
     # tint the photo slightly toward the panel colour so both read as one picture
-    tint = Image.new('RGBA', (1280, 720), bg + (34,)); im.alpha_composite(tint)
+    tint = Image.new('RGBA', (1280, 720), bg + (P['tint'],)); im.alpha_composite(tint)
     # panel colour melts into the photo
     m = Image.new('L', (1280, 1)); m.putdata([int(255 * (1 if x < 400 else max(0, 1 - (x - 400) / 300) ** 1.6)) for x in range(1280)])
     pan = Image.new('RGBA', (1280, 720), bg + (255,)); pan.putalpha(m.resize((1280, 720))); im.alpha_composite(pan)
     # soft vignette on the photo side
     vg = Image.new('L', (1280, 720), 0); dv = ImageDraw.Draw(vg)
-    for i in range(50): dv.rectangle((i * 3, i * 3, 1280 - i * 3, 720 - i * 3), outline=int(110 * (1 - i / 50) ** 2))
+    for i in range(50): dv.rectangle((i * 3, i * 3, 1280 - i * 3, 720 - i * 3), outline=int(P['vig'] * (1 - i / 50) ** 2))
     vgi = Image.new('RGBA', (1280, 720), (10, 10, 20, 255)); vgi.putalpha(vg); im.alpha_composite(vgi)
     d = ImageDraw.Draw(im)
     if kr:
         mo = Image.new('RGBA', (1280, 720), (0, 0, 0, 0)); ImageDraw.Draw(mo).ellipse((300, -100, 480, 80), fill=SAND + (255,)); im.alpha_composite(mo)
-        comma(im, 392, 6, 44, BLUE)
+        comma(im, 392, 6, 44, bg)
     else:
         comma(im, 410, 46, 52, INK)
     head = ['MENUHA', f'IN {city}'] if city else ['ENSEMBLE', 'MENUHA']
@@ -227,15 +240,15 @@ def AB2(n, id_, k, title, sub, region, en, focus=0.5, dbg=False):
     for l in title:
         d.text((50, y), l, font=ft, fill=fg); y += int(ft.size * 1.34)
     if en and ' '.join(title).lower() != en.lower():
-        d.text((52, y + 2), en, font=fit(d, [en], ISI, 440, 38, 24), fill=SAND if kr else DAWN); y += 46
+        d.text((52, y + 2), en, font=fit(d, [en], ISI, 440, 38, 24), fill=P['acc_kr'] if kr else P['acc']); y += 46
     d.text((52, y + 6), sub, font=fit(d, [sub], SANS, 440, 19, 13), fill=(222, 228, 240) if kr else MUTE)
-    lc = (236, 240, 248, 235) if kr else INK + (200,); gc = (240, 205, 120, 255) if kr else DAWN + (255,)
+    lc = (236, 240, 248, 235) if kr else INK + (200,); gc = P['gold_kr'] + (255,) if kr else P['acc'] + (255,)
     if kr: seoul(im, 28, 700, 420, lc, gc)
     elif city: ny(im, 28, 700, 420, lc, gc)
     else: ny(im, 24, 700, 210, lc, gc); seoul(im, 240, 700, 210, lc, gc)
     if dbg:
         fx, fy, fh = face; ImageDraw.Draw(im).rectangle((fx - fh / 2, fy - fh / 2, fx + fh / 2, fy + fh / 2), outline=(255, 0, 0), width=3)
-    im.convert('RGB').save(f'{OUT}AB2_{n:02d}{"_dbg" if dbg else ""}.jpg', quality=93)
+    im.convert('RGB').save(f'{OUT}AB2{P["tag"]}_{n:02d}{"_dbg" if dbg else ""}.jpg', quality=93)
 
 if __name__ == '__main__':
     src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'youtube_thumbs.py')).read()
