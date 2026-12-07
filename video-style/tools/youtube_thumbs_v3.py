@@ -1,0 +1,131 @@
+"""YouTube thumbnails v3 — three directions drawn from 기술_디자인 + the December poster set.
+A  Poster series  : poster's condensed caps 'MENUHA IN NEW YORK / SEOUL', cream(NY) / blue #4A6FAE(Seoul) panel + real photo
+B  Cinema         : full-bleed warm footage in 2.39:1 band, Noto Serif KR title + gold italic, calm classic
+C  Editorial      : full-bleed photo, huge condensed English title, small serif Korean, orange city tag
+"""
+import os, sys, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from brand import *
+from cinelib import F
+FR = '/tmp/claude-0/s/967157151719/scratchpad/yt/fr/'
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/user/newgate/work/thumbs_v3/'
+os.makedirs(OUT, exist_ok=True)
+CREAM = (245, 237, 216); BLUE = (74, 111, 174); ORANGE = (228, 87, 46); WHITE = (255, 255, 255)
+AN = 'Anton-Regular.ttf'; SR = 'noto-serif-kr-v32-korean_latin-500.ttf'; SR6 = 'noto-serif-kr-v32-korean_latin-600.ttf'
+SANS = 'noto-sans-kr-v40-korean_latin-500.ttf'
+GRADE = "colortemperature=temperature=5200:mix=0.55,colorbalance=rs=0.02:bs=-0.05:rh=0.02:bh=-0.03,eq=brightness=0.03:contrast=1.06:saturation=1.04:gamma=1.06"
+CITY = {'NEW YORK': 'NEW YORK', 'KOREA': 'SEOUL', 'ENSEMBLE MENUHA': None}
+
+
+def frame(id_, k, w, h, focus=0.5):
+    s = Image.open(f'{FR}{id_}_maxres{k}.jpg').convert('RGB')
+    g = s.convert('L'); W0, H0 = s.size; px = g.load()
+    rows = [sum(px[x, y] for x in range(0, W0, 8)) / (W0 / 8) for y in range(H0)]
+    cols = [sum(px[x, y] for y in range(0, H0, 8)) / (H0 / 8) for x in range(W0)]
+    y0 = next(y for y in range(H0) if rows[y] > 20) + 4; y1 = H0 - next(y for y in range(H0) if rows[H0 - 1 - y] > 20) - 4
+    x0 = next(x for x in range(W0) if cols[x] > 20) + 4; x1 = W0 - next(x for x in range(W0) if cols[W0 - 1 - x] > 20) - 4
+    c = s.crop((x0, y0, x1, y1)); cw, ch = c.size; tr = w / h
+    if cw / ch > tr:
+        nw = int(ch * tr); l = int((cw - nw) * focus); c = c.crop((l, 0, l + nw, ch))
+    else:
+        nh = int(cw / tr); t = (ch - nh) // 3; c = c.crop((0, t, cw, t + nh))
+    p = OUT + '_a.png'; q = OUT + '_b.png'; c.resize((w, h), Image.LANCZOS).save(p)
+    subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-vf', GRADE, '-y', q], check=True)
+    return Image.open(q).convert('RGBA')
+
+
+def fit(d, lines, name, maxw, start, minsz=30):
+    s = start
+    while s > minsz and max(d.textlength(l, font=F(name, s)) for l in lines) > maxw: s -= 2
+    return F(name, s)
+
+
+def tracked(d, xy, text, font, fill, track, anchor='l'):
+    x, y = xy
+    w = sum(d.textlength(ch, font=font) for ch in text) + track * (len(text) - 1)
+    if anchor == 'r': x -= w
+    if anchor == 'm': x -= w / 2
+    for ch in text:
+        d.text((x, y), ch, font=font, fill=fill); x += d.textlength(ch, font=font) + track
+    return w
+
+
+def grad(w, h, a0, a1, p0=0.0, p1=1.0, col=(10, 10, 20), horiz=False, gamma=1.3):
+    n = w if horiz else h
+    m = Image.new('L', (n, 1) if horiz else (1, n))
+    m.putdata([int(255 * (a0 + (a1 - a0) * max(0, min(1, (i / n - p0) / (p1 - p0))) ** gamma)) for i in range(n)])
+    m = m.resize((w, h)); im = Image.new('RGBA', (w, h), col + (255,)); im.putalpha(m); return im
+
+
+# ---------- A: poster series ----------
+def A(n, id_, k, title, sub, region, en, focus=0.5):
+    city = CITY[region]
+    bg = BLUE if city == 'SEOUL' else (CREAM if city else PAPER)
+    fg = WHITE if city == 'SEOUL' else INK
+    acc = CREAM if city == 'SEOUL' else DAWN
+    im = Image.new('RGBA', (1280, 720), bg + (255,))
+    im.alpha_composite(frame(id_, k, 700, 720, focus), (580, 0))
+    d = ImageDraw.Draw(im)
+    head = ['MENUHA', f'IN {city}'] if city else ['ENSEMBLE', 'MENUHA']
+    fa = fit(d, head, AN, 460, 96); y = 52
+    for l in head:
+        d.text((60, y), l, font=fa, fill=fg); y += int(fa.size * 1.08)
+    comma(im, 520, 58, 70, fg if city == 'SEOUL' else INK)
+    y += 30
+    d.line((62, y, 520, y), fill=fg if city == 'SEOUL' else (168, 164, 160), width=4)
+    ft = fit(d, title, SR6, 470, 64 if len(title) == 1 else 54, 34); y += 34
+    for l in title:
+        d.text((60, y), l, font=ft, fill=fg); y += int(ft.size * 1.32)
+    d.text((62, y + 8), sub, font=fit(d, [sub], ISI, 470, 36, 22), fill=acc)
+    im.convert('RGB').save(f'{OUT}A_{n:02d}.jpg', quality=93)
+
+
+# ---------- B: cinema 2.39 ----------
+def B(n, id_, k, title, sub, region, en, focus=0.5):
+    im = Image.new('RGBA', (1280, 720), (12, 12, 22, 255))
+    bh = int(1280 / 2.39)  # 536
+    top = 52
+    im.alpha_composite(frame(id_, k, 1280, bh, focus), (0, top))
+    im.alpha_composite(grad(1280, bh, 0, 0.55, 0.55, 1.0), (0, top))  # gentle fall-off into lower bar
+    im.alpha_composite(grad(1280, bh, 0.35, 0, 0, 0.35, horiz=True), (0, top))
+    d = ImageDraw.Draw(im)
+    city = CITY[region]
+    lab = 'ENSEMBLE MENUHA' + (f'  ·  {city}' if city else '')
+    tracked(d, (60, 16), lab, F(SANS, 17), DAWN2, 5)
+    comma(im, 1222, 12, 30, DAWN2)
+    ft = fit(d, [' '.join(title)], SR, 1000, 60, 36)
+    if ' '.join(title).lower() == en.lower(): en = ''
+    yb = 720 - 132 + 14
+    d.text((60, yb - 40), ' '.join(title), font=ft, fill=WHITE, anchor='ls')
+    d.text((62, yb + 22), en, font=F(ISI, 40), fill=DAWN2, anchor='ls')
+    w = d.textlength(en, font=F(ISI, 40)) + (22 if en else 0)
+    d.text((62 + w, yb + 14), sub, font=F(SANS, 19), fill=(190, 188, 200), anchor='ls')
+    im.convert('RGB').save(f'{OUT}B_{n:02d}.jpg', quality=93)
+
+
+# ---------- C: editorial big type ----------
+def C(n, id_, k, title, sub, region, en, focus=0.5):
+    im = frame(id_, k, 1280, 720, focus)
+    im.alpha_composite(grad(1280, 720, 0, 0.82, 0.35, 1.0))
+    d = ImageDraw.Draw(im)
+    words = en.upper().split()
+    lines = [en.upper()] if len(en) <= 12 else [' '.join(words[:len(words) // 2 + len(words) % 2]), ' '.join(words[len(words) // 2 + len(words) % 2:])]
+    fe = fit(d, lines, AN, 1120, 200 if len(lines) == 1 else 150, 80)
+    lh = int(fe.size * 0.98); base = 720 - 92 - lh * (len(lines) - 1)
+    for i, l in enumerate(lines):
+        d.text((54, base + i * lh), l, font=fe, fill=CREAM, anchor='ls')
+    d.text((60, 720 - 38), ' '.join(title) + '   ' + sub, font=fit(d, [' '.join(title) + '   ' + sub], SR, 1100, 30, 20), fill=WHITE, anchor='ls')
+    city = CITY[region] or 'MENUHA'
+    f = F(AN, 30); w = d.textlength(city, font=f) + 36
+    d.rectangle((54, 46, 54 + w, 46 + 52), fill=ORANGE); d.text((54 + 18, 46 + 26), city, font=f, fill=WHITE, anchor='lm')
+    comma(im, 1218, 40, 54, CREAM)
+    im.convert('RGB').save(f'{OUT}C_{n:02d}.jpg', quality=93)
+
+
+if __name__ == '__main__':
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'youtube_thumbs.py')).read()
+    US, KRr, UN = 'NEW YORK', 'KOREA', 'ENSEMBLE MENUHA'
+    V = eval(src[src.index('V=') + 2:src.index('GR=')].strip())
+    EN = {26: 'O Holy Night', 18: 'Song of Jochebed', 28: 'The Grace of God', 14: 'Meet Menuha', 12: 'My Hometown', 7: 'Messiah'}
+    for n, e in EN.items():
+        for fn in (A, B, C): fn(n, *V[n - 1], e)
