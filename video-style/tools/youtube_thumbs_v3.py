@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from brand import *
 from cinelib import F
 FR = '/tmp/claude-0/s/967157151719/scratchpad/yt/fr/'
-OUT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != 'AB' else '/home/user/newgate/work/thumbs_v3/'
+OUT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] not in ('AB', 'AB2') else '/home/user/newgate/work/thumbs_v3/'
 os.makedirs(OUT, exist_ok=True)
 CREAM = (245, 237, 216); BLUE = (74, 111, 174); ORANGE = (228, 87, 46); WHITE = (255, 255, 255)
 AN = 'Anton-Regular.ttf'; SR = 'noto-serif-kr-v32-korean_latin-500.ttf'; SR6 = 'noto-serif-kr-v32-korean_latin-600.ttf'
@@ -169,10 +169,82 @@ def AB(n, id_, k, title, sub, region, en, focus=0.5):
         ny(im, 24, 704, (PX - 60) // 2, INK + (200,), DAWN + (255,)); seoul(im, 24 + (PX - 48) // 2, 704, (PX - 60) // 2, INK + (200,), DAWN + (255,))
     im.convert('RGB').save(f'{OUT}AB_{n:02d}.jpg', quality=93)
 
+
+# ---------- AB2: one image — full-bleed photo, performer centred in the open area, panel colour melts into the photo ----------
+from subject import find
+FOCUS = {  # manual overrides (checked by eye): n -> (cx, cy, face_h) in source px; duos/groups use the group centre
+    2: (880, 200, 100), 8: (853, 370, 60), 14: (960, 250, 150), 15: (320, 410, 70), 17: (640, 330, 130),
+    18: (400, 340, 55), 20: (740, 440, 50), 21: (800, 430, 60), 23: (820, 470, 50), 25: (600, 300, 140), 28: (535, 350, 45)}
+def frame_subject(n, id_, k, tx=900, ty=300):
+    path = f'{FR}{id_}_maxres{k}.jpg'
+    s = Image.open(path).convert('RGB'); W0, H0 = s.size
+    g = s.convert('L'); px = g.load()
+    rows = [sum(px[x, y] for x in range(0, W0, 8)) / (W0 / 8) for y in range(H0)]
+    cols = [sum(px[x, y] for y in range(0, H0, 8)) / (H0 / 8) for x in range(W0)]
+    y0 = next(y for y in range(H0) if rows[y] > 20) + 4; y1 = H0 - next(y for y in range(H0) if rows[H0 - 1 - y] > 20) - 4
+    x0 = next(x for x in range(W0) if cols[x] > 20) + 4; x1 = W0 - next(x for x in range(W0) if cols[W0 - 1 - x] > 20) - 4
+    f = FOCUS.get(n) or find(path, (x0, y0, x1, y1))
+    cw, ch = x1 - x0, y1 - y0
+    if f: fx, fy, fh = f[0] - x0, f[1] - y0, f[2]
+    else: fx, fy, fh = cw * 0.6, ch * 0.4, ch * 0.08
+    # scale: cover the frame, give the face ~95px, keep the face reachable at (tx,ty)
+    sc = max(1280 / cw, 720 / ch, min(95 / fh, 1.9))
+    sc = max(sc, min(2.4, tx / max(1, fx)), min(2.4, (1280 - tx) / max(1, cw - fx)))
+    ox = tx - fx * sc; oy = ty - fy * sc
+    ox = min(0, max(1280 - cw * sc, ox)); oy = min(0, max(720 - ch * sc, oy))
+    c = s.crop((x0, y0, x1, y1)).resize((int(cw * sc), int(ch * sc)), Image.LANCZOS)
+    out = Image.new('RGB', (1280, 720)); out.paste(c, (int(ox), int(oy)))
+    p = OUT + '_a.png'; q = OUT + '_b.png'; out.save(p)
+    subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-vf', GRADE + ',noise=alls=5:allf=t', '-y', q], check=True)
+    return Image.open(q).convert('RGBA'), (fx * sc + ox, fy * sc + oy, fh * sc)
+
+def AB2(n, id_, k, title, sub, region, en, focus=0.5, dbg=False):
+    city = CITY[region]; kr = city == 'SEOUL'
+    bg = BLUE if kr else (CREAM if city else PAPER)
+    fg = WHITE if kr else INK
+    im, face = frame_subject(n, id_, k)
+    # tint the photo slightly toward the panel colour so both read as one picture
+    tint = Image.new('RGBA', (1280, 720), bg + (34,)); im.alpha_composite(tint)
+    # panel colour melts into the photo
+    m = Image.new('L', (1280, 1)); m.putdata([int(255 * (1 if x < 400 else max(0, 1 - (x - 400) / 300) ** 1.6)) for x in range(1280)])
+    pan = Image.new('RGBA', (1280, 720), bg + (255,)); pan.putalpha(m.resize((1280, 720))); im.alpha_composite(pan)
+    # soft vignette on the photo side
+    vg = Image.new('L', (1280, 720), 0); dv = ImageDraw.Draw(vg)
+    for i in range(50): dv.rectangle((i * 3, i * 3, 1280 - i * 3, 720 - i * 3), outline=int(110 * (1 - i / 50) ** 2))
+    vgi = Image.new('RGBA', (1280, 720), (10, 10, 20, 255)); vgi.putalpha(vg); im.alpha_composite(vgi)
+    d = ImageDraw.Draw(im)
+    if kr:
+        mo = Image.new('RGBA', (1280, 720), (0, 0, 0, 0)); ImageDraw.Draw(mo).ellipse((300, -100, 480, 80), fill=SAND + (255,)); im.alpha_composite(mo)
+        comma(im, 392, 6, 44, BLUE)
+    else:
+        comma(im, 410, 46, 52, INK)
+    head = ['MENUHA', f'IN {city}'] if city else ['ENSEMBLE', 'MENUHA']
+    fa = fit(d, head, AN, 320, 76); y = 44
+    for l in head:
+        d.text((50, y), l, font=fa, fill=fg); y += int(fa.size * 1.06)
+    y += 22
+    ft = fit(d, title, SR6, 440, 54 if len(title) == 1 else 44, 28)
+    for l in title:
+        d.text((50, y), l, font=ft, fill=fg); y += int(ft.size * 1.34)
+    if en and ' '.join(title).lower() != en.lower():
+        d.text((52, y + 2), en, font=fit(d, [en], ISI, 440, 38, 24), fill=SAND if kr else DAWN); y += 46
+    d.text((52, y + 6), sub, font=fit(d, [sub], SANS, 440, 19, 13), fill=(222, 228, 240) if kr else MUTE)
+    lc = (236, 240, 248, 235) if kr else INK + (200,); gc = (240, 205, 120, 255) if kr else DAWN + (255,)
+    if kr: seoul(im, 28, 700, 420, lc, gc)
+    elif city: ny(im, 28, 700, 420, lc, gc)
+    else: ny(im, 24, 700, 210, lc, gc); seoul(im, 240, 700, 210, lc, gc)
+    if dbg:
+        fx, fy, fh = face; ImageDraw.Draw(im).rectangle((fx - fh / 2, fy - fh / 2, fx + fh / 2, fy + fh / 2), outline=(255, 0, 0), width=3)
+    im.convert('RGB').save(f'{OUT}AB2_{n:02d}{"_dbg" if dbg else ""}.jpg', quality=93)
+
 if __name__ == '__main__':
     src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'youtube_thumbs.py')).read()
     US, KRr, UN = 'NEW YORK', 'KOREA', 'ENSEMBLE MENUHA'
     V = eval(src[src.index('V=') + 2:src.index('GR=')].strip())
     EN = {26: 'O Holy Night', 18: 'Song of Jochebed', 28: 'The Grace of God', 14: 'Meet Menuha', 12: 'My Hometown', 7: 'Messiah', 1: 'Open Concert 2026'}
+    if 'AB2' in sys.argv:
+        ns = range(1, 30) if 'ALL' in sys.argv else EN
+        for n in ns: AB2(n, *V[n - 1], EN.get(n, ''), dbg='DBG' in sys.argv)
+        sys.exit()
     for n, e in EN.items():
         for fn in ((AB,) if 'AB' in sys.argv else (A, B, C)): fn(n, *V[n - 1], e)
