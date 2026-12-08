@@ -1,0 +1,38 @@
+{
+ "id": "2026-12-08-4",
+ "title": "공연 해부 01: 「낯선 땅, 거룩한 밤」 다섯 장면 (12/8 Liebesleid 삭제 반영)",
+ "account": "menuha_ensemble_official",
+ "action": "create_carousel_post",
+ "post_at": "2026-12-08T20:00:00-05:00",
+ "approval": "2026-12-08-3 에서 12/8 곡목 변경(Kreisler Liebesleid 삭제)만 반영. 3번 이미지의 Liebesleid 줄과 '그리고 사랑의 슬픔' 문구, 캡션 Chapter 1 줄의 '크라이슬러 사랑의 슬픔'만 삭제. 1·2·4·5·6번은 2026-12-08-3 과 같은 파일. 2026-12-08 관제탑 채팅에서 요셉 님 '메누하 공연해부 예약해'.",
+ "dispatch": true,
+ "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
+ "images": [
+  {
+   "path": "approved/2026-12-08-4/2026-12-08-4-1.jpg",
+   "sha256": "daa3d927ab568fd8a5551eac38a971074fdc96a65217ceed02b9b1ace93dcbc6"
+  },
+  {
+   "path": "approved/2026-12-08-4/2026-12-08-4-2.jpg",
+   "sha256": "1ebe5bd3ee226937c2bb9ab7dd1dfc0bf7eb97098d7707a9fa8b1c6f0f7e2d9f"
+  },
+  {
+   "path": "approved/2026-12-08-4/2026-12-08-4-3.jpg",
+   "sha256": "447c2357a52db6d0ab97e8fcfb27db2823316f032eed28f38df56df8de35964e"
+  },
+  {
+   "path": "approved/2026-12-08-4/2026-12-08-4-4.jpg",
+   "sha256": "ff8acf47a51a968c4c222e842f34427c5b52d99472d297cb05c0c1cd359d963b"
+  },
+  {
+   "path": "approved/2026-12-08-4/2026-12-08-4-5.jpg",
+   "sha256": "d52fb9727a59b6cd18823aa1d4bce3631c67e428684caa0f08f9756f37e9b8bb"
+  },
+  {
+   "path": "approved/2026-12-08-4/2026-12-08-4-6.jpg",
+   "sha256": "0daff58d89dfa58088e28b1a22a573430a62f31fc1eec014b675169dd366edb8"
+  }
+ ],
+ "caption_file": "approved/2026-12-08-4/caption.txt",
+ "caption_sha256": "32b0a2880e14ed324db29069f037d03bd5c48c1e7bc4e1165ea61741b31ae89b"
+}
