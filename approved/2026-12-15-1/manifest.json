@@ -3,32 +3,32 @@
  "title": "「기쁘다 구주 오셨네」는 캐럴이 아니었습니다",
  "action": "create_carousel_post",
  "post_at": "2026-12-15T20:00:00-05:00",
- "approval": "요셉 님이 2026-12-02 밤 채팅에서 '인스타 업로드까지 다 검토하고 처리해줘'라고 맡김. Claude가 사실관계·날짜·주소를 검토하고 쉼표 로고 v4로 다시 만든 승인본. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것. / 2026-12-02 진요셉 지시로 캡션 끝에 Baton Marketing 크레딧 한 줄 추가(그 외 동일).",
+ "approval": "요셉 님이 2026-12-02 밤 채팅에서 '인스타 업로드까지 다 검토하고 처리해줘'라고 맡김. Claude가 사실관계·날짜·주소를 검토하고 쉼표 로고 v4로 다시 만든 승인본. 내용을 바꾸지 말고 그대로 게시할 것. 파일이나 캡션이 승인본과 다르면 게시하지 말고 알림만 보낼 것. / 2026-12-02 진요셉 지시로 캡션 끝에 Baton Marketing 크레딧 한 줄 추가(그 외 동일). / 2026-12-09 진요셉 채팅 승인('전부 승인'): 하단 뉴욕 스카이라인 좌우 전체 폭 수정본으로 이미지 교체(글자·캡션 동일). 12/11-S1은 교회 영문 이름 Choongsyn Korean Church 반영.",
  "sheet_id": "10ILOo3LKF6VZK2Kor9BfWOVjb233YToahgaFKdrTn24",
  "images": [
   {
    "path": "approved/2026-12-15-1/2026-12-15-1-1.jpg",
-   "sha256": "28da4f8af620ae0993ddaaab267b684f218757d0ff53041b3c506eb0bdcd25a0"
+   "sha256": "aad7a5e74e580d0c4dc4f55af46602f50f6a5fcbfc91b7334ad7151d55a8594d"
   },
   {
    "path": "approved/2026-12-15-1/2026-12-15-1-2.jpg",
-   "sha256": "5247316960d928e001952303f6cd87e6a88bea67bf0f0d1234964fdc52cf84e5"
+   "sha256": "5e02ae398046a6518c31c423a122dcb2874d3e170c1a2fe7b3e6f237aa40d1f7"
   },
   {
    "path": "approved/2026-12-15-1/2026-12-15-1-3.jpg",
-   "sha256": "ae88f3d14322dff913ba95a999fbe1082809c8ecb2e085912809594a88f2d8cc"
+   "sha256": "897b445d19111c2b784099751a4e636c8c520cd31300d86d3c0760fec3611a3d"
   },
   {
    "path": "approved/2026-12-15-1/2026-12-15-1-4.jpg",
-   "sha256": "34af478873a11e13e9c6c8a4c22e2a6de0a13dd53b52500829fe7d77def6f7b3"
+   "sha256": "5d0282477ff4939bac3e4547c2e46f2e9f2ba036503efe618055af96d5fde37b"
   },
   {
    "path": "approved/2026-12-15-1/2026-12-15-1-5.jpg",
-   "sha256": "38e05ac7b6cccf23f6859f1c75aefb5356e62bcd833a3d7ec7a395e486c46e74"
+   "sha256": "5b7c3cdcd9d46c42ab8a1b93e1df6363572e25d2e57f04bd83aff8136e64d671"
   },
   {
    "path": "approved/2026-12-15-1/2026-12-15-1-6.jpg",
-   "sha256": "31eaa7d61874fc3afbb24ed9ae6a628ba5c2a086c2e93cbad0da1dabe0578df6"
+   "sha256": "6c18f778c9020912d2090763a6664d28d13716ed9cc538d9b7bfb8bd47b3838d"
   }
  ],
  "caption_file": "approved/2026-12-15-1/caption.txt",
