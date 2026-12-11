@@ -22,27 +22,31 @@ VIOL, CELLO, WIDE = box(150, 860, 1000), box(1000, 940, 1000), box(230, 640, 172
 ACT = box(0, 0, 1215)
 PIANO = box(0, 900, 1600)
 
-# (dur, src, ss, crop, slow, own-audio gain, bed gain, stamp, caption ko, caption en)
+# 대표 피드백 12/11: "노래가 장례식 같다. 캐럴이나 따뜻하고 좋은 걸로. 더 재밌게."
+BGM = '/home/user/newgate/raw/10 christmas medely.mov'; BGM_SS = 252.71   # 메들리 마지막 화음이 안내 화면 시작과 맞도록
+# (dur, src, ss, crop, speed, own-audio gain, unused, stamp, caption ko, caption en)
+# 재밌는 컷 (대표 12/11 "컷도 더 재밌는 거"): 셀카 걷기, 37분 연습 빨리감기, 카메라 앞 깜짝 등장, 웃는 얼굴
 SH = [
- (1.8, RAW, 282.0, VIOL, 1, 1.0, 0, '', '', ''),                                       # 맛보기: 가장 센 소리
- (2.2, S+'IMG_3260.MOV', 1.5, FULL4K, 1, 0.5, 0.35, '12.9  ·  1:32 AM', 'D-3, 새벽 1시 반. 체력 충전 중', 'Charging up'),
- (1.8, S+'IMG_3367.MOV', 8.4, FULL4K, 1, 0.6, 0.35, '12.10  ·  1:25 PM', '리허설 가는 날', 'Rehearsal day'),
- (1.6, S+'IMG_5360.MOV', 11.6, FULL4K, 1, 0.6, 0.35, '1:47 PM', '일단 크로플부터', 'Croffle first'),
- (1.8, S+'IMG_3374.MOV', 2.6, FULL4K, 1, 0.6, 0.35, '1:50 PM', '커피 마시며 악보 한 번 더', 'One more look at the score'),
- (1.8, S+'IMG_5361.MOV', 7.0, FULL4K, 1, 0.6, 0.35, '1:51 PM', '출발', "Let's go"),
- (1.8, S+'IMG_3322.MOV', 1.0, FULLHD, 1, 0.5, 0.35, '2:43 PM', '도착. 오늘의 순서', 'Arrived. Today\'s run-through'),
- (2.0, S+'IMG_3375.MOV', 12.0, PIANO, 1, 0.6, 0.35, '2:45 PM', '피아노 파트 맞추는 중', 'Piano part'),
- (2.6, RAW, 1236.0, ACT, 1, 1.0, 0.0, '3:34 PM', '이번엔 대사도 합니다 (진짜로요)', 'Yes, we act this time'),
- (2.4, RAW, 268.0, CELLO, 1, 1.0, 0, '', '', ''),                                       # 연주가 들어오는 순간
- (2.4, RAW, 270.4, WIDE, 1, 1.0, 0, '', '', ''),
- (2.2, S+'IMG_3377.MOV', 1.4, FULL4K, 1, 0.7, 0.3, '4:01 PM', '리허설 끝!', 'Rehearsal done'),
- (1.6, S+'IMG_3324.MOV', 3.0, FULLHD, 1, 0.5, 0.3, '4:04 PM', '', ''),
- (2.0, S+'IMG_5364.MOV', 1.8, FULL4K, 1, 0.5, 0.3, '4:28 PM', '집에 가는 길. 이제 진짜 공연만 남았다', 'Now, only the concert is left'),
- (2.2, RAW, 282.0, VIOL, 1, 1.0, 0, '', '', ''),                                       # 다시 클라이맥스
- (5.0, RAW, 284.2, WIDE, 1, 1.0, 0, 'END', '', ''),                                     # 안내 화면 아래
+ (1.6, S+'IMG_3377.MOV', 4.2, FULL4K, 1, 0.3, 0, '', '메누하 리허설 브이로그', 'Rehearsal vlog'),
+ (2.0, S+'IMG_3260.MOV', 1.5, FULL4K, 1, 0.3, 0, '12.9  ·  1:32 AM', '새벽 1시 반. 체력 충전 중', 'Charging up'),
+ (1.2, S+'IMG_3367.MOV', 8.4, FULL4K, 1.25, 0, 0, '12.10  ·  1:25 PM', '리허설 가는 날', 'Rehearsal day'),
+ (1.6, S+'IMG_5360.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:47 PM', '출발!', "Let's go"),
+ (1.2, S+'IMG_5360.MOV', 11.6, FULL4K, 1, 0.3, 0, '', '일단 크로플부터', 'Croffle first'),
+ (1.6, S+'IMG_3374.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:50 PM', '커피 마시며 악보 한 번 더', 'One more look at the score'),
+ (1.6, S+'IMG_5361.MOV', 7.0, FULL4K, 1, 0.3, 0, '1:51 PM', '충전 완료', 'Fully charged'),
+ (1.6, S+'IMG_3322.MOV', 1.0, FULLHD, 1, 0.3, 0, '2:43 PM', '도착. 오늘의 순서', "Today's run-through"),
+ (2.0, S+'IMG_3375.MOV', 12.0, PIANO, 1, 0.3, 0, '2:45 PM', '피아노 파트 맞추는 중', 'Piano part'),
+ (2.4, RAW, 300.0, WIDE, 375, 0, 0, '3:14 PM', '37분 연습, 빨리 감기', 'Fast-forward'),
+ (2.4, RAW, 1236.0, ACT, 1, 0.45, 0, '3:34 PM', '이번엔 대사도 합니다 (진짜로요)', 'Yes, we act this time'),
+ (2.4, RAW, 1441.6, FULL4K, 1, 0.6, 0, '', '(갑자기 등장)', ''),
+ (1.6, RAW, 300.0, CELLO, 1, 0, 0, '', '', ''),
+ (1.6, RAW, 290.0, VIOL, 1, 0, 0, '', '', ''),
+ (2.0, S+'IMG_3377.MOV', 0.0, FULL4K, 1, 0.3, 0, '4:01 PM', '리허설 끝!', 'Rehearsal done'),
+ (1.6, S+'IMG_3324.MOV', 3.0, FULLHD, 1.25, 0, 0, '4:04 PM', '', ''),
+ (2.4, S+'IMG_5364.MOV', 1.8, FULL4K, 1, 0.3, 0, '4:28 PM', '이제 진짜 공연만 남았다', 'Now, only the concert is left'),
+ (4.8, RAW, 284.2, WIDE, 1, 0, 0, 'END', '', ''),
 ]
-BED = (395.0, 0.0)   # 브이로그 구간 아래 은은하게 까는 리허설 연주 (6:35~)
-END = sum(s[0] for s in SH)
+END = sum(x[0] for x in SH)
 
 def shadow_text(im, xy, text, font, fill, anchor, sp=0):
     lay = Image.new('RGBA', im.size, (0,0,0,0)); d = ImageDraw.Draw(lay)
@@ -60,8 +64,8 @@ def overlay(stamp, ko, en):
     if ko:
         size = 50
         while ImageDraw.Draw(im).textlength(ko, font=F(KR5, size)) > 760 and size > 34: size -= 1
-        shadow_text(im, (W/2, 1430), ko, F(KR5, size), IV+(255,), 'mm')
-        if en: shadow_text(im, (W/2, 1500), en, F(CG_IT, 36), GOLD2+(255,), 'mm')
+        shadow_text(im, (W/2, 1320), ko, F(KR5, size), IV+(255,), 'mm')
+        if en: shadow_text(im, (W/2, 1392), en, F(CG_IT, 46), (217,201,163,255), 'mm')
     return im
 
 def end_card():
@@ -81,9 +85,12 @@ GRADE = M + ",eq=contrast=1.05:saturation=1.05,vignette=angle=PI/5"
 ins, fl, t = [], [], 0.0
 for i, (dur, src, ss, crop, slow, ag, bg, stamp, ko, en) in enumerate(SH):
     o = WD + f's{i}.mp4'
-    vf = f"fps=30,{crop},scale={OW}:{OH}:flags=lanczos,setsar=1,{GRADE},format=yuv420p"
-    af = f"aformat=sample_rates=48000:channel_layouts=stereo,volume={ag},afade=t=in:d=0.04,afade=t=out:st={dur-0.06:.3f}:d=0.06"
-    subprocess.run(['ffmpeg','-v','error','-ss',f'{ss:.3f}','-t',f'{dur:.3f}','-i',src,'-vf',vf,'-af',af,'-t',f'{dur:.3f}',
+    sp = slow
+    vf = f"setpts=(PTS-STARTPTS)/{sp},fps=30,{crop},scale={OW}:{OH}:flags=lanczos,setsar=1,{GRADE},format=yuv420p"
+    at = f"atempo={sp}," if sp <= 2 else "volume=0,"
+    af = f"{at}aformat=sample_rates=48000:channel_layouts=stereo,volume={ag},afade=t=in:d=0.04,afade=t=out:st={dur-0.06:.3f}:d=0.06"
+    skip = ['-skip_frame','nokey'] if sp > 10 else []
+    subprocess.run(['ffmpeg','-v','error',*skip,'-ss',f'{ss:.3f}','-t',f'{dur*sp+0.1:.3f}','-i',src,'-vf',vf,'-af',af,'-t',f'{dur:.3f}',
                     '-c:v','libx264','-preset','veryfast','-crf','16','-c:a','pcm_s16le','-y',o.replace('.mp4','.mov')], check=True)
     ins += ['-i', o.replace('.mp4','.mov')]
     pic = WD + f'o{i}.png'
@@ -97,13 +104,9 @@ for i, (dur, src, ss, crop, slow, ag, bg, stamp, ko, en) in enumerate(SH):
     t += dur
 n = len(SH)
 fl.append(''.join(f'[v{i}][a{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=1[vc][ac]')
-# 은은한 연주 깔기: 각 컷의 bed gain 에 맞춰 볼륨 자동화
-bi = 2*n; ins += ['-ss', f'{BED[0]:.3f}', '-t', f'{END:.3f}', '-i', RAW]
-expr, t = [], 0.0
-for (dur, *_r) in SH:
-    g = _r[5]; expr.append(f"between(t,{t:.3f},{t+dur:.3f})*{g}"); t += dur
-fl.append(f"[{bi}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume='{'+'.join(expr)}':eval=frame,lowpass=f=6000[bed]")
-fl.append(f"[ac][bed]amix=inputs=2:normalize=0,afade=t=out:st={END-1.5:.3f}:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+bi = 2*n; ins += ['-ss', f'{BGM_SS:.3f}', '-t', f'{END:.3f}', '-i', BGM]
+fl.append(f"[{bi}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.02[bed]")
+fl.append(f"[ac][bed]amix=inputs=2:normalize=0,afade=t=out:st={END-1.2:.3f}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled[aout]")
 fl.append(f"[vc]fade=t=out:st={END-0.4:.3f}:d=0.4[vout]")
 out = WD + f'vlog_{"preview" if SC < 1 else "1080"}.mp4'
 r = subprocess.run(['ffmpeg','-v','error',*ins,'-filter_complex',';'.join(fl),'-map','[vout]','-map','[aout]',
