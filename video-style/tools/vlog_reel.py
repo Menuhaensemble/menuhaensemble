@@ -14,6 +14,7 @@ OW, OH = int(W*SC)//2*2, int(H*SC)//2*2
 S = '/tmp/claude-0/s/967157151719/scratchpad/o1212/src/'
 WD = '/tmp/claude-0/s/967157151719/scratchpad/o1212/work/vlog/'; os.makedirs(WD, exist_ok=True)
 RAW = S + 'IMG_5363.MOV'
+RAW2 = S + 'IMG_4659.MOV'   # 정면 고정 카메라 (대표 12/11 업로드): 배우 연기·카메라 앞 대사
 KR5 = 'noto-serif-kr-v32-korean_latin-500.ttf'
 
 def box(x, y, w): h = int(w*16/9)//2*2; return f'crop={w}:{h}:{x}:{y}'
@@ -23,30 +24,29 @@ ACT = box(0, 0, 1215)
 PIANO = box(0, 900, 1600)
 
 # 대표 피드백 12/11: "노래가 장례식 같다. 캐럴이나 따뜻하고 좋은 걸로. 더 재밌게."
-BGM = '/tmp/claude-0/s/967157151719/scratchpad/o1212/yt7/m22src'; BGM_SS = 71.65   # 2022 로즐린 크리스마스 메들리(대표 지정 12/11), 끝 화음이 안내 화면과 맞도록
+BGM = '/tmp/claude-0/s/967157151719/scratchpad/o1212/yt7/m22src'; BGM_SS = 75.18   # 2022 로즐린 크리스마스 메들리(대표 지정 12/11), 끝 화음이 안내 화면과 맞도록
 # (dur, src, ss, crop, speed, own-audio gain, unused, stamp, caption ko, caption en)
 # 재밌는 컷 (대표 12/11 "컷도 더 재밌는 거"): 셀카 걷기, 37분 연습 빨리감기, 카메라 앞 깜짝 등장, 웃는 얼굴
-INTRO = 3.6   # 예상 파트 길이: 이 동안은 리허설 실제 연주 소리, 현실 컷에서 메들리가 들어온다
+INTRO = 4.4   # 훅: 배우가 카메라로 다가와 관객에게 묻는 장면(현장 소리만), 끝나면 메들리 시작
+# 대표 12/11: "재미없어" → "배우 연기하는 장면 많이 넣어줘". 재미는 사람에게서: 배우 대사·카메라 앞 장면 비중 크게
 SH = [
- (1.8, RAW, 282.2, VIOL, 1, 0.4, 0, 'EXP', '클래식 연주자의 공연 전날', '(expectation)'),
- (1.8, RAW, 284.0, CELLO, 1, 0.4, 0, 'EXP', '클래식 연주자의 공연 전날', '(expectation)'),
- (2.0, S+'IMG_3260.MOV', 1.5, FULL4K, 1, 0.3, 0, '12.9  ·  1:32 AM', '!REAL 공연 사흘 전, 새벽 1시 반 기차', 'Three days to go, 1:32 AM train'),
- (1.2, S+'IMG_3367.MOV', 8.4, FULL4K, 1.25, 0, 0, '12.10  ·  1:25 PM', '리허설 가는 날', 'Rehearsal day'),
- (1.6, S+'IMG_5360.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:47 PM', '출발!', "Let's go"),
+ (4.4, RAW2, 2182.0, box(2200, 0, 1215), 1, 1.0, 0, '', '권사님, 권사님에게 성탄이란?', 'Deaconess, what does Christmas mean to you?'),
+ (1.6, S+'IMG_3260.MOV', 1.5, FULL4K, 1, 0.3, 0, '12.9  ·  1:32 AM', '공연 사흘 전, 새벽 1시 반', 'Three days to go'),
+ (1.2, S+'IMG_5360.MOV', 2.6, FULL4K, 1, 0.3, 0, '12.10  ·  1:47 PM', '출발!', "Let's go"),
  (1.2, S+'IMG_5360.MOV', 11.6, FULL4K, 1, 0.3, 0, '1:48 PM', '연습보다 크로플 먼저', 'Croffle before practice'),
- (1.6, S+'IMG_3374.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:50 PM', '악보는 커피랑 봐야 들어온다', 'Scores read better with coffee'),
- (1.6, S+'IMG_5361.MOV', 7.0, FULL4K, 1, 0.3, 0, '1:51 PM', '(충전 완료)', '(fully charged)'),
- (1.6, S+'IMG_3322.MOV', 1.0, FULLHD, 1, 0.3, 0, '2:43 PM', '도착. 오늘 할 거: 전부', "Today's list: everything"),
- (2.0, S+'IMG_3375.MOV', 12.0, FULL4K, 1, 0.3, 0, '2:45 PM', '리허설 전, 함께 기도', 'A prayer before we begin'),
- (2.4, RAW, 300.0, WIDE, 375, 0, 0, '3:14 PM', '37분 연습을 2초로', '37 minutes in 2 seconds'),
- (1.6, RAW, 1298.0, ACT, 1, 0.45, 0, '3:35 PM', '그리고 이번엔, 연극 배우님들이 왔다', 'And this time, actors'),
- (1.2, RAW, 1404.0, ACT, 1, 0.5, 0, '3:37 PM', '연주 위에 대사가 얹히는 순간', 'Lines over music'),
- (2.4, RAW, 1441.6, FULL4K, 1, 0.6, 0, '3:38 PM', '(갑자기 등장)', ''),
+ (1.2, S+'IMG_3374.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:50 PM', '악보는 커피랑 봐야 들어온다', 'Scores read better with coffee'),
+ (1.2, S+'IMG_3322.MOV', 1.0, FULLHD, 1, 0.3, 0, '2:43 PM', '교회 도착', 'Arrived'),
+ (1.6, S+'IMG_3375.MOV', 12.0, FULL4K, 1, 0.3, 0, '2:45 PM', '리허설 전, 함께 기도', 'A prayer before we begin'),
+ (1.6, RAW, 300.0, WIDE, 375, 0, 0, '3:14 PM', '37분 연습을 2초로', '37 minutes in 2 seconds'),
+ (1.6, RAW, 1298.0, ACT, 1, 0.5, 0, '3:35 PM', '이번 공연엔 연극 배우님들이 함께', 'This time, with actors'),
+ (2.4, RAW2, 1465.6, box(1407, 150, 1000), 1, 0.9, 0, '3:35 PM', '연주 옆에서, 연극이 시작된다', 'A play begins beside the music'),
+ (1.2, RAW, 1404.0, ACT, 1, 0.6, 0, '3:37 PM', '연주 위에 대사가 얹히는 순간', 'Lines over music'),
+ (2.4, RAW, 1441.6, FULL4K, 1, 0.7, 0, '3:38 PM', '(배우님, 카메라 습격)', '(camera ambush)'),
+ (2.0, RAW2, 2185.6, box(2150, 0, 1215), 1, 1.0, 0, '3:47 PM', '그럼 집사님에게 성탄이란?', 'And to you, Deacon?'),
  (1.2, RAW, 2004.5, ACT, 1, 0.3, 0, '3:47 PM', '(미소 포착)', ''),
- (1.6, RAW, 2160.0, VIOL, 1, 0, 0, '3:50 PM', '', ''),
- (2.0, S+'IMG_3377.MOV', 0.0, FULL4K, 1, 0.3, 0, '4:01 PM', '리허설 끝!', 'Rehearsal done'),
- (1.6, S+'IMG_3324.MOV', 3.0, FULLHD, 1.25, 0, 0, '4:04 PM', '', ''),
- (2.4, S+'IMG_5364.MOV', 1.8, FULL4K, 1, 0.3, 0, '4:28 PM', '우아함은 오늘 저녁, 무대에서', 'The elegant part: tonight, on stage'),
+ (1.2, RAW, 2160.0, VIOL, 1, 0, 0, '3:50 PM', '', ''),
+ (1.6, S+'IMG_3377.MOV', 0.0, FULL4K, 1, 0.3, 0, '4:01 PM', '리허설 끝!', 'Rehearsal done'),
+ (2.4, S+'IMG_5364.MOV', 1.8, FULL4K, 1, 0.3, 0, '4:28 PM', '나머지는 오늘 저녁, 무대에서', 'The rest: tonight, on stage'),
  (4.8, RAW, 284.2, WIDE, 1, 0, 0, 'END', '', ''),
 ]
 END = sum(x[0] for x in SH)
@@ -128,7 +128,8 @@ n = len(SH)
 fl.append(''.join(f'[v{i}][a{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=1[vc][ac]')
 bi = 2*n; ins += ['-ss', f'{BGM_SS:.3f}', '-t', f'{END-INTRO:.3f}', '-i', BGM]
 fl.append(f"[{bi}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.02,adelay={int(INTRO*1000)}:all=1[bed]")
-fl.append(f"[ac][bed]amix=inputs=2:normalize=0,afade=t=out:st={END-1.2:.3f}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled[aout]")
+fl.append("[ac]asplit=2[ac1][ac2]"); fl.append("[bed][ac2]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=400[bedd]")
+fl.append(f"[ac1][bedd]amix=inputs=2:normalize=0,afade=t=out:st={END-1.2:.3f}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled[aout]")
 fl.append(f"[vc]fade=t=out:st={END-0.4:.3f}:d=0.4[vout]")
 out = WD + f'vlog_{"preview" if SC < 1 else "1080"}.mp4'
 r = subprocess.run(['ffmpeg','-v','error',*ins,'-filter_complex',';'.join(fl),'-map','[vout]','-map','[aout]',
