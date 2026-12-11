@@ -35,7 +35,7 @@ SH = [
  (1.6, S+'IMG_3374.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:50 PM', '커피 마시며 악보 한 번 더', 'One more look at the score'),
  (1.6, S+'IMG_5361.MOV', 7.0, FULL4K, 1, 0.3, 0, '1:51 PM', '충전 완료', 'Fully charged'),
  (1.6, S+'IMG_3322.MOV', 1.0, FULLHD, 1, 0.3, 0, '2:43 PM', '도착. 오늘의 순서', "Today's run-through"),
- (2.0, S+'IMG_3375.MOV', 12.0, PIANO, 1, 0.3, 0, '2:45 PM', '피아노 파트 맞추는 중', 'Piano part'),
+ (2.0, S+'IMG_3375.MOV', 12.0, FULL4K, 1, 0.3, 0, '2:45 PM', '리허설 전, 함께 기도', 'A prayer before we begin'),
  (2.4, RAW, 300.0, WIDE, 375, 0, 0, '3:14 PM', '37분 연습, 빨리 감기', 'Fast-forward'),
  (2.4, RAW, 1236.0, ACT, 1, 0.45, 0, '3:34 PM', '이번엔 대사도 합니다 (진짜로요)', 'Yes, we act this time'),
  (2.4, RAW, 1441.6, FULL4K, 1, 0.6, 0, '', '(갑자기 등장)', ''),
