@@ -13,32 +13,35 @@ S = '/tmp/claude-0/s/967157151719/scratchpad/o1212/src/'
 WD = '/tmp/claude-0/s/967157151719/scratchpad/o1212/work/'; os.makedirs(WD, exist_ok=True)
 RAW = S + 'IMG_5363.MOV'   # 37분 리허설 전체 (세로 4K)
 A0 = 282.0                 # 오디오 시작 = 가장 센 소리 (4:42)
-END = 30.0
-TAG = 'v2'
+END = 32.0
+TAG = 'v3'
 
-# crop boxes on the portrait 2160x3840 frame, aspect 1080:1190
+# crop boxes on the portrait frame (4K: 2160x3840, 1080p: 1080x1920), aspect 1080:1190
 def box(x, y, w): h = int(w*1190/1080)//2*2; return f'crop={w}:{h}:{x}:{y}'
 WIDE  = box(260, 880, 1720)
 VIOL  = box(230, 1230, 900)
 CELLO = box(1050, 1290, 900)
 ACT   = box(120, 60, 1200)      # 대사 장면 (12/10 리허설 20:36~20:52, 옆모습)
-ACT2  = box(180, 120, 900)
+PIANO = box(0, 1250, 1500)      # IMG_3375 피아노 파트 (피아노·첼로)
 FULLV = lambda y: box(0, y, 2160)
-# 컷 1.5~2.6초. 시작(가는 길) → 긴장(조용한 무대, 대사) → 해소(연주) → 안내 → 처음으로 루프
+FULL1080 = lambda y: box(0, y, 1080)
+# 컷 1.6~2.4초. 훅 → 가는 길(기차·역·거리·커피) → 도착(본당, 단원들) → 긴장(큐시트·악보·대사) → 해소(연주) → 안내 → 루프
 # (out_start, out_end, src, src_start or None=synced, crop, grade, slow, transition, xdur)
 X = 0.2
-SH = [(0.0,  2.6, RAW,              None, VIOL,  M, 1,    'fade', X),
-      (2.6,  4.2, S+'IMG_5359.MOV', 1.0,  FULLV(1460), M, 1, 'fade', X),
-      (4.2,  5.8, S+'IMG_5360.MOV', 11.8, FULLV(1200), M, 1, 'fade', X),
-      (5.8,  8.2, S+'IMG_5361.MOV', 7.0,  FULLV(760),  M, 0.8, 'fade', X),
-      (8.2, 10.6, S+'IMG_5364.MOV', 1.8,  FULLV(560),  M, 0.8, 'fadeblack', 0.5),
-      (10.6,13.0, S+'IMG_4657.MOV', 6.0,  FULLV(300),  M, 1, 'fade', X),
-      (13.0,15.4, RAW,              1236, ACT,    M, 1,    'fade', X),
-      (15.4,17.8, RAW,              None, CELLO, M, 1,    'fade', X),
-      (17.8,20.2, RAW,              None, WIDE,  M, 1,    'fade', X),
-      (20.2,22.4, RAW,              1246, ACT2,   M, 1,    'fade', X),
-      (22.4,24.8, RAW,              None, VIOL,  M, 1,    'fade', X),
-      (24.8,END,  RAW,              None, WIDE,  M, 1,    None,  0)]
+SH = [(0.0,  2.4, RAW,              None, VIOL,  M, 1,    'fade', X),
+      (2.4,  4.4, S+'IMG_3260.MOV', 2.0,  FULLV(700),  M, 1, 'fade', X),
+      (4.4,  6.2, S+'IMG_3367.MOV', 8.6,  FULLV(1300), M, 1, 'fade', X),
+      (6.2,  8.4, S+'IMG_3324.MOV', 3.0,  FULL1080(500), M, 0.8, 'fade', X),
+      (8.4, 10.6, S+'IMG_5361.MOV', 7.0,  FULLV(760),  M, 0.8, 'fade', X),
+      (10.6,13.0, S+'IMG_3377.MOV', 1.6,  FULLV(1100), M, 0.8, 'fadeblack', 0.4),
+      (13.0,14.8, S+'IMG_3322.MOV', 1.0,  FULL1080(400), M, 1, 'fade', X),
+      (14.8,16.4, S+'IMG_3374.MOV', 3.0,  FULLV(1000), M, 1, 'fade', X),
+      (16.4,18.6, RAW,              1236, ACT,   M, 1,    'fade', X),
+      (18.6,21.0, RAW,              None, CELLO, M, 1,    'fade', X),
+      (21.0,23.0, S+'IMG_3375.MOV', 12.0, PIANO, M, 1,    'fade', X),
+      (23.0,25.2, RAW,              None, WIDE,  M, 1,    'fade', X),
+      (25.2,27.4, RAW,              None, VIOL,  M, 1,    'fade', X),
+      (27.4,END,  RAW,              None, WIDE,  M, 1,    None,  0)]
 
 def label():
     im = Image.new('RGBA', (W, H), (0,0,0,0)); d = ImageDraw.Draw(im)
@@ -60,13 +63,14 @@ def end_card():
     d.text((W/2, 870), 'A Strange Land, A Holy Night', font=F(CG_IT, 44), fill=GOLD2, anchor='mm')
     d.line((W/2-40, 940, W/2+40, 940), fill=GOLD, width=2)
     spaced(d, W/2, 1010, '12.12 SAT  ·  7:30 PM', F(CG, 40), IV, 6)
-    spaced(d, W/2, 1075, '뉴욕충신교회  ·  Flushing', F(KR, 34), IV, 3)
-    spaced(d, W/2, 1135, '음악 + 연극  ·  입장 무료', F(KR, 30), GOLD2, 3)
+    spaced(d, W/2, 1075, '뉴욕충신교회', F(KR, 34), IV, 4)
+    d.text((W/2, 1128), 'Choongsyn Korean Church  ·  Flushing', font=F(CG_IT, 34), fill=IV, anchor='mm')
+    spaced(d, W/2, 1190, '음악 + 연극  ·  입장 무료', F(KR, 30), GOLD2, 3)
     return im
 
-CAPS = [(2.8, 10.4, cap('공연 이틀 전, 리허설 가는 길', 'On the way to rehearsal')),
-        (10.8, 15.2, cap('음악에, 이번엔 연극까지', 'Music, and this time, theatre')),
-        (25.3, END, end_card())]
+CAPS = [(2.6, 10.4, cap('공연 이틀 전, 리허설 가는 길', 'On the way to rehearsal')),
+        (13.2, 18.4, cap('음악에, 이번엔 연극까지', 'Music, and this time, theatre')),
+        (27.9, END, end_card())]
 
 ins, fl = [], []
 for i, (a, b, src, ss, crop, g, slow, tr, x) in enumerate(SH):
