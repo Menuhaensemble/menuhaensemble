@@ -23,7 +23,7 @@ ACT = box(0, 0, 1215)
 PIANO = box(0, 900, 1600)
 
 # 대표 피드백 12/11: "노래가 장례식 같다. 캐럴이나 따뜻하고 좋은 걸로. 더 재밌게."
-BGM = '/home/user/newgate/raw/10 christmas medely.mov'; BGM_SS = 252.71   # 메들리 마지막 화음이 안내 화면 시작과 맞도록
+BGM = '/tmp/claude-0/s/967157151719/scratchpad/o1212/yt7/m22src'; BGM_SS = 70.05   # 2022 로즐린 크리스마스 메들리(대표 지정 12/11), 끝 화음이 안내 화면과 맞도록
 # (dur, src, ss, crop, speed, own-audio gain, unused, stamp, caption ko, caption en)
 # 재밌는 컷 (대표 12/11 "컷도 더 재밌는 거"): 셀카 걷기, 37분 연습 빨리감기, 카메라 앞 깜짝 등장, 웃는 얼굴
 SH = [
