@@ -13,34 +13,49 @@ S = '/tmp/claude-0/s/967157151719/scratchpad/o1212/src/'
 WD = '/tmp/claude-0/s/967157151719/scratchpad/o1212/work/'; os.makedirs(WD, exist_ok=True)
 RAW = S + 'IMG_5363.MOV'   # 37분 리허설 전체 (세로 4K)
 A0 = 282.0                 # 오디오 시작 = 가장 센 소리 (4:42)
-END = 28.0
+END = 30.0
+TAG = 'v2'
 
 # crop boxes on the portrait 2160x3840 frame, aspect 1080:1190
 def box(x, y, w): h = int(w*1190/1080)//2*2; return f'crop={w}:{h}:{x}:{y}'
-WIDE  = box(260, 1060, 1720)
+WIDE  = box(260, 880, 1720)
 VIOL  = box(230, 1230, 900)
 CELLO = box(1050, 1290, 900)
-V5361 = box(0, 760, 2160)
-V5364 = box(0, 560, 2160)
+ACT   = box(120, 60, 1200)      # 대사 장면 (12/10 리허설 20:36~20:52, 옆모습)
+ACT2  = box(180, 120, 900)
+FULLV = lambda y: box(0, y, 2160)
+# 컷 1.5~2.6초. 시작(가는 길) → 긴장(조용한 무대, 대사) → 해소(연주) → 안내 → 처음으로 루프
 # (out_start, out_end, src, src_start or None=synced, crop, grade, slow, transition, xdur)
-SH = [(0.0,  3.6, RAW,          None, VIOL,  M, 1,    'fade', 0.5),
-      (3.6,  7.2, RAW,          None, CELLO, M, 1,    'fade', 0.8),
-      (7.2, 11.2, S+'IMG_5361.MOV', 6.6, V5361, M, 0.75, 'fade', 0.8),
-      (11.2,15.4, S+'IMG_5364.MOV', 1.6, V5364, M, 0.8, 'fadeblack', 1.0),
-      (15.4,20.0, RAW,          None, WIDE,  M, 1,    'fade', 0.6),
-      (20.0,23.6, RAW,          None, VIOL,  M, 1,    'fade', 0.6),
-      (23.6,END,  RAW,          None, WIDE,  M, 1,    None,  0)]
+X = 0.2
+SH = [(0.0,  2.6, RAW,              None, VIOL,  M, 1,    'fade', X),
+      (2.6,  4.2, S+'IMG_5359.MOV', 1.0,  FULLV(1460), M, 1, 'fade', X),
+      (4.2,  5.8, S+'IMG_5360.MOV', 11.8, FULLV(1200), M, 1, 'fade', X),
+      (5.8,  8.2, S+'IMG_5361.MOV', 7.0,  FULLV(760),  M, 0.8, 'fade', X),
+      (8.2, 10.6, S+'IMG_5364.MOV', 1.8,  FULLV(560),  M, 0.8, 'fadeblack', 0.5),
+      (10.6,13.0, S+'IMG_4657.MOV', 6.0,  FULLV(300),  M, 1, 'fade', X),
+      (13.0,15.4, RAW,              1236, ACT,    M, 1,    'fade', X),
+      (15.4,17.8, RAW,              None, CELLO, M, 1,    'fade', X),
+      (17.8,20.2, RAW,              None, WIDE,  M, 1,    'fade', X),
+      (20.2,22.4, RAW,              1246, ACT2,   M, 1,    'fade', X),
+      (22.4,24.8, RAW,              None, VIOL,  M, 1,    'fade', X),
+      (24.8,END,  RAW,              None, WIDE,  M, 1,    None,  0)]
 
 def label():
     im = Image.new('RGBA', (W, H), (0,0,0,0)); d = ImageDraw.Draw(im)
     spaced(d, W/2, 258, 'MENUHA ENSEMBLE', F('cormorant-garamond-v21-latin-500.ttf', 34), (226,220,208), 10)
     spaced(d, W/2, 300, 'DEC 12, 2026  ·  FLUSHING, NEW YORK', F('cormorant-garamond-v21-latin-500.ttf', 25), (200,170,112), 4)
+    # 메누하 뉴욕 요소: 하단 띠 위쪽에 뉴욕 라인 드로잉을 좌우 끝까지 (사진 아래 경계에 걸침)
+    from skyline import ny
+    sk = Image.new('RGBA', (W, H), (0,0,0,0))
+    ny(sk, 0, 1452, 540, (236,230,218,235), (203,181,148,255), lw=2.4)
+    ny(sk, 540, 1452, 540, (236,230,218,235), (203,181,148,255), lw=2.4)
+    im.alpha_composite(sk)
     return im
 cinelib.label = label
 
 def end_card():
     im = Image.new('RGBA', (W, H), (8,8,10,215)); d = ImageDraw.Draw(im)
-    spaced(d, W/2, 700, '내일 저녁', F(KR, 34), GOLD2, 8)
+    spaced(d, W/2, 700, '오늘 저녁', F(KR, 34), GOLD2, 8)
     spaced(d, W/2, 790, '낯선 땅, 거룩한 밤', F('noto-serif-kr-v32-korean_latin-500.ttf', 58), IV, 6)
     d.text((W/2, 870), 'A Strange Land, A Holy Night', font=F(CG_IT, 44), fill=GOLD2, anchor='mm')
     d.line((W/2-40, 940, W/2+40, 940), fill=GOLD, width=2)
@@ -49,20 +64,20 @@ def end_card():
     spaced(d, W/2, 1135, '음악 + 연극  ·  입장 무료', F(KR, 30), GOLD2, 3)
     return im
 
-CAPS = [(0.6, 6.6,  cap('공연 이틀 전, 교회에서 리허설', 'Two days before the concert')),
-        (7.8, 14.8, cap('악기 메고, 커피 한 잔 들고', 'Instruments on our backs, coffee in hand')),
-        (16.0, 22.6, cap('이번엔 음악에 연극까지', 'This time, music and theatre')),
-        (23.8, END, end_card())]
+CAPS = [(2.8, 10.4, cap('공연 이틀 전, 리허설 가는 길', 'On the way to rehearsal')),
+        (10.8, 15.2, cap('음악에, 이번엔 연극까지', 'Music, and this time, theatre')),
+        (25.3, END, end_card())]
 
 ins, fl = [], []
 for i, (a, b, src, ss, crop, g, slow, tr, x) in enumerate(SH):
-    L = b - a + x; o = WD + f'hshot{i}.mp4'
+    L = b - a + x; o = WD + f'{TAG}shot{i}.mp4'
     if ss is None:
         vf = f"fps=24,{crop},scale={SW}:{SHH}:flags=lanczos,setsar=1,{g},format=yuv420p"
         cmd = ['ffmpeg','-v','error','-ss',f'{A0+a:.3f}','-t',f'{L:.3f}','-i',src,'-vf',vf]
     else:
         vf = f"setpts=(PTS-STARTPTS)/{slow},fps=24,{crop},scale={SW}:{SHH}:flags=lanczos,setsar=1,{g},format=yuv420p"
         cmd = ['ffmpeg','-v','error','-ss',str(ss),'-t',f'{L*slow+0.3:.3f}','-i',src,'-vf',vf,'-t',f'{L:.3f}']
+        if slow == 1: cmd[cmd.index('-vf')+1] = vf.replace('setpts=(PTS-STARTPTS)/1,', '')
     subprocess.run(cmd + ['-an','-c:v','libx264','-preset','veryfast','-crf','16','-y',o], check=True)
     ins += ['-i', o]; fl.append(f"[{i}:v]setpts=PTS-STARTPTS[k{i}]")
 NS = len(SH); ins += ['-ss', str(A0), '-t', str(END), '-i', RAW]
@@ -74,5 +89,5 @@ fl.append(f"[{lv}]{finish_chain(SC, OW, OH)}[v0]")
 last = overlay_caps(ins, fl, 'v0', CAPS, END, OW, OH, WD, NS+1)
 fl.append(f"[{last}]fade=t=out:st={END-0.6}:d=0.6[vout]")
 fl.append(f"[{NS}:a]asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.05,afade=t=out:st={END-2.2}:d=2.2,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
-out = WD + f'hook_{"preview" if SC < 1 else "1080"}.mp4'
+out = WD + f'hook{TAG}_{"preview" if SC < 1 else "1080"}.mp4'
 encode(ins, fl, '[vout]', '[aout]', out, END, SC)
