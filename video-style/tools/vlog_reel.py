@@ -23,28 +23,30 @@ ACT = box(0, 0, 1215)
 PIANO = box(0, 900, 1600)
 
 # 대표 피드백 12/11: "노래가 장례식 같다. 캐럴이나 따뜻하고 좋은 걸로. 더 재밌게."
-BGM = '/tmp/claude-0/s/967157151719/scratchpad/o1212/yt7/m22src'; BGM_SS = 70.05   # 2022 로즐린 크리스마스 메들리(대표 지정 12/11), 끝 화음이 안내 화면과 맞도록
+BGM = '/tmp/claude-0/s/967157151719/scratchpad/o1212/yt7/m22src'; BGM_SS = 71.65   # 2022 로즐린 크리스마스 메들리(대표 지정 12/11), 끝 화음이 안내 화면과 맞도록
 # (dur, src, ss, crop, speed, own-audio gain, unused, stamp, caption ko, caption en)
 # 재밌는 컷 (대표 12/11 "컷도 더 재밌는 거"): 셀카 걷기, 37분 연습 빨리감기, 카메라 앞 깜짝 등장, 웃는 얼굴
+INTRO = 3.6   # 예상 파트 길이: 이 동안은 리허설 실제 연주 소리, 현실 컷에서 메들리가 들어온다
 SH = [
- (1.6, S+'IMG_3377.MOV', 4.2, FULL4K, 1, 0.3, 0, '', 'POV: 클래식 연주자들이\n연극 배우를 만나면', 'POV: classical musicians meet actors'),
- (2.0, S+'IMG_3260.MOV', 1.5, FULL4K, 1, 0.3, 0, '12.9  ·  1:32 AM', '공연 사흘 전. 일단 잔다', 'Three days to go. Sleep first'),
+ (1.8, RAW, 282.2, VIOL, 1, 0.4, 0, 'EXP', '클래식 연주자의 공연 전날', '(expectation)'),
+ (1.8, RAW, 284.0, CELLO, 1, 0.4, 0, 'EXP', '클래식 연주자의 공연 전날', '(expectation)'),
+ (2.0, S+'IMG_3260.MOV', 1.5, FULL4K, 1, 0.3, 0, '12.9  ·  1:32 AM', '!REAL 공연 사흘 전, 새벽 1시 반 기차', 'Three days to go, 1:32 AM train'),
  (1.2, S+'IMG_3367.MOV', 8.4, FULL4K, 1.25, 0, 0, '12.10  ·  1:25 PM', '리허설 가는 날', 'Rehearsal day'),
  (1.6, S+'IMG_5360.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:47 PM', '출발!', "Let's go"),
- (1.2, S+'IMG_5360.MOV', 11.6, FULL4K, 1, 0.3, 0, '1:48 PM', '일단 크로플부터', 'Croffle first'),
- (1.6, S+'IMG_3374.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:50 PM', '커피 마시며 악보 한 번 더', 'One more look at the score'),
- (1.6, S+'IMG_5361.MOV', 7.0, FULL4K, 1, 0.3, 0, '1:51 PM', '충전 완료', 'Fully charged'),
- (1.6, S+'IMG_3322.MOV', 1.0, FULLHD, 1, 0.3, 0, '2:43 PM', '교회 도착. 오늘의 순서', "Today's run-through"),
+ (1.2, S+'IMG_5360.MOV', 11.6, FULL4K, 1, 0.3, 0, '1:48 PM', '연습보다 크로플 먼저', 'Croffle before practice'),
+ (1.6, S+'IMG_3374.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:50 PM', '악보는 커피랑 봐야 들어온다', 'Scores read better with coffee'),
+ (1.6, S+'IMG_5361.MOV', 7.0, FULL4K, 1, 0.3, 0, '1:51 PM', '(충전 완료)', '(fully charged)'),
+ (1.6, S+'IMG_3322.MOV', 1.0, FULLHD, 1, 0.3, 0, '2:43 PM', '도착. 오늘 할 거: 전부', "Today's list: everything"),
  (2.0, S+'IMG_3375.MOV', 12.0, FULL4K, 1, 0.3, 0, '2:45 PM', '리허설 전, 함께 기도', 'A prayer before we begin'),
- (2.4, RAW, 300.0, WIDE, 375, 0, 0, '3:14 PM', '37분 연습, 빨리 감기', 'Fast-forward'),
- (1.6, RAW, 1298.0, ACT, 1, 0.45, 0, '3:35 PM', '이번 공연엔 연극 배우님이 함께', 'This time, with actors'),
+ (2.4, RAW, 300.0, WIDE, 375, 0, 0, '3:14 PM', '37분 연습을 2초로', '37 minutes in 2 seconds'),
+ (1.6, RAW, 1298.0, ACT, 1, 0.45, 0, '3:35 PM', '그리고 이번엔, 연극 배우님들이 왔다', 'And this time, actors'),
  (1.2, RAW, 1404.0, ACT, 1, 0.5, 0, '3:37 PM', '연주 위에 대사가 얹히는 순간', 'Lines over music'),
  (2.4, RAW, 1441.6, FULL4K, 1, 0.6, 0, '3:38 PM', '(갑자기 등장)', ''),
  (1.2, RAW, 2004.5, ACT, 1, 0.3, 0, '3:47 PM', '(미소 포착)', ''),
  (1.6, RAW, 2160.0, VIOL, 1, 0, 0, '3:50 PM', '', ''),
  (2.0, S+'IMG_3377.MOV', 0.0, FULL4K, 1, 0.3, 0, '4:01 PM', '리허설 끝!', 'Rehearsal done'),
  (1.6, S+'IMG_3324.MOV', 3.0, FULLHD, 1.25, 0, 0, '4:04 PM', '', ''),
- (2.4, S+'IMG_5364.MOV', 1.8, FULL4K, 1, 0.3, 0, '4:28 PM', '이제 진짜 공연만 남았다', 'Now, only the concert is left'),
+ (2.4, S+'IMG_5364.MOV', 1.8, FULL4K, 1, 0.3, 0, '4:28 PM', '우아함은 오늘 저녁, 무대에서', 'The elegant part: tonight, on stage'),
  (4.8, RAW, 284.2, WIDE, 1, 0, 0, 'END', '', ''),
 ]
 END = sum(x[0] for x in SH)
@@ -64,6 +66,15 @@ CAP_Y = 1290   # 자막 박스 중심. 인스타 하단 UI(아래 ~420px)와 오
 def overlay(stamp, ko, en):
     # 브이로그 자막 v9: Pretendard SemiBold, 박스 없이 부드러운 그림자 (스타일북: 굵은 고딕+알약 라벨 비선호)
     im = Image.new('RGBA', (W, H), (0,0,0,0)); d = ImageDraw.Draw(im)
+    if stamp == 'EXP':   # 예상: 우아한 명조
+        shadow_text(im, (W/2, 880), '(예상)', F('noto-serif-kr-v32-korean_latin-600.ttf', 84), IV+(255,), 'mm', sp=6)
+        shadow_text(im, (W/2, 960), en, F(CG_IT, 44), (234,223,196,255), 'mm')
+        shadow_text(im, (W/2, CAP_Y), ko, F('noto-serif-kr-v32-korean_latin-600.ttf', 54), IV+(255,), 'mm', sp=3)
+        return im
+    if ko.startswith('!REAL'):   # 현실: 반전 라벨
+        ko = ko[len('!REAL'):].strip()
+        shadow_text(im, (W/2, 880), '(현실)', F(PB, 84), (255,255,255,255), 'mm')
+        shadow_text(im, (W/2, 960), '(reality)', F(PM, 34), (234,223,196,255), 'mm')
     if stamp:
         shadow_text(im, (64, 260), stamp, F(PM, 32), (255,255,255,255), 'lm')
     if ko:
@@ -108,14 +119,15 @@ for i, (dur, src, ss, crop, slow, ag, bg, stamp, ko, en) in enumerate(SH):
     ins += ['-loop','1','-framerate','30','-t',f'{dur:.3f}','-i', pic]
     a, b = 2*i, 2*i+1
     fade = "fade=t=in:st=0:d=0.5:alpha=1" if stamp == 'END' else "fade=t=in:st=0:d=0.15:alpha=1"
+    if i > 0 and stamp == SH[i-1][7] and ko == SH[i-1][8]: fade = "null"   # 같은 자막이 이어지면 다시 깜빡이지 않게
     fl.append(f"[{b}:v]format=rgba,{fade}[g{i}]")
     fl.append(f"[{a}:v][g{i}]overlay=0:0:shortest=1,setpts=PTS-STARTPTS[v{i}]")
     fl.append(f"[{a}:a]asetpts=PTS-STARTPTS[a{i}]")
     t += dur
 n = len(SH)
 fl.append(''.join(f'[v{i}][a{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=1[vc][ac]')
-bi = 2*n; ins += ['-ss', f'{BGM_SS:.3f}', '-t', f'{END:.3f}', '-i', BGM]
-fl.append(f"[{bi}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.02[bed]")
+bi = 2*n; ins += ['-ss', f'{BGM_SS:.3f}', '-t', f'{END-INTRO:.3f}', '-i', BGM]
+fl.append(f"[{bi}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.02,adelay={int(INTRO*1000)}:all=1[bed]")
 fl.append(f"[ac][bed]amix=inputs=2:normalize=0,afade=t=out:st={END-1.2:.3f}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled[aout]")
 fl.append(f"[vc]fade=t=out:st={END-0.4:.3f}:d=0.4[vout]")
 out = WD + f'vlog_{"preview" if SC < 1 else "1080"}.mp4'
