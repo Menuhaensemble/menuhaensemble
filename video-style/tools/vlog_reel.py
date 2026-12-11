@@ -57,15 +57,29 @@ def shadow_text(im, xy, text, font, fill, anchor, sp=0):
     if sp: spaced(d, xy[0], xy[1], text, font, fill, sp)
     else: d.text(xy, text, font=font, fill=fill, anchor=anchor)
 
+PB, PS, PM = 'Pretendard-Bold.otf', 'Pretendard-SemiBold.otf', 'Pretendard-Medium.otf'
+CAP_Y = 1290   # 자막 박스 중심. 인스타 하단 UI(아래 ~420px)와 오른쪽 버튼 열(140px)을 피함 (디자인·리서치 데스크 12/11)
+
 def overlay(stamp, ko, en):
-    im = Image.new('RGBA', (W, H), (0,0,0,0))
+    # 브이로그 자막: Pretendard + 반투명 둥근 박스 (대표 재검토 12/11, 시안 C)
+    im = Image.new('RGBA', (W, H), (0,0,0,0)); d = ImageDraw.Draw(im)
     if stamp:
-        shadow_text(im, (80, 300), stamp, F(CG_IT, 46), (236,226,206,255), 'lm')
+        f = F(PS, 30); w = d.textlength(stamp, font=f)
+        d.rounded_rectangle((64, 260-21, 64+w+28, 260+21), radius=12, fill=(15,15,20,115))
+        d.text((64+14, 260), stamp, font=f, fill=(255,255,255,255), anchor='lm')
     if ko:
-        size = 50
-        while ImageDraw.Draw(im).textlength(ko, font=F(KR5, size)) > 760 and size > 34: size -= 1
-        shadow_text(im, (W/2, 1320), ko, F(KR5, size), IV+(255,), 'mm')
-        if en: shadow_text(im, (W/2, 1392), en, F(CG_IT, 46), (217,201,163,255), 'mm')
+        size = 52
+        while d.textlength(ko, font=F(PB, size)) > 760 and size > 40: size -= 1
+        fk = F(PB, size); fe = F(PM, 28)
+        wk = d.textlength(ko, font=fk); we = d.textlength(en, font=fe) if en else 0
+        hk = size*1.0; he = 28*1.15 if en else 0; gap = 6 if en else 0
+        bw = max(wk, we) + 52; bh = hk + gap + he + 28
+
+        cx = W/2
+        top = CAP_Y - bh/2
+        d.rounded_rectangle((cx-bw/2, top, cx+bw/2, top+bh), radius=18, fill=(15,15,20,140))
+        d.text((cx, top+14+hk/2), ko, font=fk, fill=(255,255,255,255), anchor='mm')
+        if en: d.text((cx, top+14+hk+gap+he/2), en, font=fe, fill=(234,223,196,230), anchor='mm')
     return im
 
 def end_card():
