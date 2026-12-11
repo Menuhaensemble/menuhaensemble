@@ -83,16 +83,19 @@ def overlay(stamp, ko, en):
     return im
 
 def end_card():
-    im = Image.new('RGBA', (W, H), (8,8,10,200)); d = ImageDraw.Draw(im)
-    spaced(d, W/2, 640, '나머지는 공연장에서', F(KR, 40), GOLD2, 6)
-    spaced(d, W/2, 760, '낯선 땅, 거룩한 밤', F(KR5, 64), IV, 6)
-    d.text((W/2, 845), 'A Strange Land, A Holy Night', font=F(CG_IT, 46), fill=GOLD2, anchor='mm')
-    d.line((W/2-40, 915, W/2+40, 915), fill=GOLD, width=2)
-    spaced(d, W/2, 985, '오늘 저녁  ·  12.12 SAT  ·  7:30 PM', F(KR, 36), IV, 3)
-    spaced(d, W/2, 1050, '뉴욕충신교회', F(KR, 36), IV, 4)
-    d.text((W/2, 1105), 'Choongsyn Korean Church  ·  Flushing', font=F(CG_IT, 36), fill=IV, anchor='mm')
-    spaced(d, W/2, 1170, '음악 + 연극  ·  입장 무료', F(KR, 32), GOLD2, 3)
-    spaced(d, W/2, 1250, 'MENUHA ENSEMBLE', F(CG, 30), IV, 12)
+    # 엔딩도 브이로그 톤 (대표 12/11): 어두운 전체 화면 대신 아래쪽만 그라데이션, 제목 한 줄만 명조, 나머지 Pretendard, 말 거는 문구
+    im = Image.new('RGBA', (W, H), (0,0,0,0)); g = ImageDraw.Draw(im)
+    for y in range(640, H):
+        a = int(min(1, (y-640)/300) * 185); g.line((0, y, W, y), fill=(10,10,14,a))
+    d = ImageDraw.Draw(im)
+    d.text((W/2, 1000), '본 공연은 오늘 저녁, 직접 보러 오세요 :)', font=F(PS, 40), fill=(255,255,255,255), anchor='mm')
+    spaced(d, W/2, 1095, '낯선 땅, 거룩한 밤', F('noto-serif-kr-v32-korean_latin-600.ttf', 68), IV, 4)
+    d.text((W/2, 1162), 'A Strange Land, A Holy Night', font=F(PM, 30), fill=(234,223,196,235), anchor='mm')
+    t = '12.12 SAT  ·  7:30 PM  ·  뉴욕충신교회'; f = F(PS, 34); w = d.textlength(t, font=f)
+    d.rounded_rectangle((W/2-w/2-28, 1240-30, W/2+w/2+28, 1240+30), radius=18, fill=(15,15,20,150))
+    d.text((W/2, 1240), t, font=f, fill=(255,255,255,255), anchor='mm')
+    d.text((W/2, 1305), 'Choongsyn Korean Church, Flushing  ·  음악 + 연극  ·  입장 무료', font=F(PM, 28), fill=(234,223,196,235), anchor='mm')
+    spaced(d, W/2, 1385, 'MENUHA ENSEMBLE', F(PS, 24), (255,255,255,220), 10)
     return im
 
 GRADE = M + ",eq=contrast=1.05:saturation=1.05,vignette=angle=PI/5"
