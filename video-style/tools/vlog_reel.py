@@ -47,7 +47,7 @@ SH = [
  (2.8, RAW, 1998.6, FULL4K, 1, 1.0, 0, '3:47 PM', '집사님! 집사님에게 성탄이란?', 'Deacon, what does Christmas mean to you?'),
  (1.2, PIANO2, 160.0, box(1600, 0, 1215), 1, 0, 0, '3:50 PM', '', ''),
  (2.4, RAW2, 2311.6, box(1500, 100, 1000), 1, 0.6, 0, '3:54 PM', '리허설 끝. 인사 연습까지 완벽', 'Even the bow is rehearsed'),
- (2.4, S+'IMG_5364.MOV', 1.8, FULL4K, 1, 0.3, 0, '4:28 PM', '나머지는 오늘 저녁, 무대에서', 'The rest: tonight, on stage'),
+ (2.4, S+'IMG_5364.MOV', 1.8, FULL4K, 1, 0.3, 0, '4:28 PM', '나머지는 내일 저녁, 무대에서', 'The rest: tomorrow night, on stage'),
  (4.8, RAW, 284.2, WIDE, 1, 0, 0, 'END', '', ''),
 ]
 END = sum(x[0] for x in SH)
@@ -97,7 +97,7 @@ def end_card():
     for y in range(640, H):
         a = int(min(1, (y-640)/300) * 185); g.line((0, y, W, y), fill=(10,10,14,a))
     d = ImageDraw.Draw(im)
-    d.text((W/2, 1000), '본 공연은 오늘 저녁, 직접 보러 오세요 :)', font=F(PS, 40), fill=(255,255,255,255), anchor='mm')
+    d.text((W/2, 1000), '본 공연은 내일 저녁, 직접 보러 오세요 :)', font=F(PS, 40), fill=(255,255,255,255), anchor='mm')
     spaced(d, W/2, 1095, '낯선 땅, 거룩한 밤', F('noto-serif-kr-v32-korean_latin-600.ttf', 68), IV, 4)
     d.text((W/2, 1162), 'A Strange Land, A Holy Night', font=F(PM, 30), fill=(234,223,196,235), anchor='mm')
     t = '12.12 SAT  ·  7:30 PM  ·  뉴욕충신교회'; f = F(PS, 34); w = d.textlength(t, font=f)
