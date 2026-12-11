@@ -27,20 +27,21 @@ BGM = '/tmp/claude-0/s/967157151719/scratchpad/o1212/yt7/m22src'; BGM_SS = 70.05
 # (dur, src, ss, crop, speed, own-audio gain, unused, stamp, caption ko, caption en)
 # 재밌는 컷 (대표 12/11 "컷도 더 재밌는 거"): 셀카 걷기, 37분 연습 빨리감기, 카메라 앞 깜짝 등장, 웃는 얼굴
 SH = [
- (1.6, S+'IMG_3377.MOV', 4.2, FULL4K, 1, 0.3, 0, '', '메누하 리허설 브이로그', 'Rehearsal vlog'),
- (2.0, S+'IMG_3260.MOV', 1.5, FULL4K, 1, 0.3, 0, '12.9  ·  1:32 AM', '새벽 1시 반. 체력 충전 중', 'Charging up'),
+ (1.6, S+'IMG_3377.MOV', 4.2, FULL4K, 1, 0.3, 0, '', 'POV: 클래식 연주자들이\n연극 배우를 만나면', 'POV: classical musicians meet actors'),
+ (2.0, S+'IMG_3260.MOV', 1.5, FULL4K, 1, 0.3, 0, '12.9  ·  1:32 AM', '공연 사흘 전. 일단 잔다', 'Three days to go. Sleep first'),
  (1.2, S+'IMG_3367.MOV', 8.4, FULL4K, 1.25, 0, 0, '12.10  ·  1:25 PM', '리허설 가는 날', 'Rehearsal day'),
  (1.6, S+'IMG_5360.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:47 PM', '출발!', "Let's go"),
- (1.2, S+'IMG_5360.MOV', 11.6, FULL4K, 1, 0.3, 0, '', '일단 크로플부터', 'Croffle first'),
+ (1.2, S+'IMG_5360.MOV', 11.6, FULL4K, 1, 0.3, 0, '1:48 PM', '일단 크로플부터', 'Croffle first'),
  (1.6, S+'IMG_3374.MOV', 2.6, FULL4K, 1, 0.3, 0, '1:50 PM', '커피 마시며 악보 한 번 더', 'One more look at the score'),
  (1.6, S+'IMG_5361.MOV', 7.0, FULL4K, 1, 0.3, 0, '1:51 PM', '충전 완료', 'Fully charged'),
- (1.6, S+'IMG_3322.MOV', 1.0, FULLHD, 1, 0.3, 0, '2:43 PM', '도착. 오늘의 순서', "Today's run-through"),
+ (1.6, S+'IMG_3322.MOV', 1.0, FULLHD, 1, 0.3, 0, '2:43 PM', '교회 도착. 오늘의 순서', "Today's run-through"),
  (2.0, S+'IMG_3375.MOV', 12.0, FULL4K, 1, 0.3, 0, '2:45 PM', '리허설 전, 함께 기도', 'A prayer before we begin'),
  (2.4, RAW, 300.0, WIDE, 375, 0, 0, '3:14 PM', '37분 연습, 빨리 감기', 'Fast-forward'),
- (2.4, RAW, 1236.0, ACT, 1, 0.45, 0, '3:34 PM', '이번엔 대사도 합니다 (진짜로요)', 'Yes, we act this time'),
- (2.4, RAW, 1441.6, FULL4K, 1, 0.6, 0, '', '(갑자기 등장)', ''),
- (1.6, RAW, 300.0, CELLO, 1, 0, 0, '', '', ''),
- (1.6, RAW, 290.0, VIOL, 1, 0, 0, '', '', ''),
+ (1.6, RAW, 1298.0, ACT, 1, 0.45, 0, '3:35 PM', '이번 공연엔 연극 배우님이 함께', 'This time, with actors'),
+ (1.2, RAW, 1404.0, ACT, 1, 0.5, 0, '3:37 PM', '연주 위에 대사가 얹히는 순간', 'Lines over music'),
+ (2.4, RAW, 1441.6, FULL4K, 1, 0.6, 0, '3:38 PM', '(갑자기 등장)', ''),
+ (1.2, RAW, 2004.5, ACT, 1, 0.3, 0, '3:47 PM', '(미소 포착)', ''),
+ (1.6, RAW, 2160.0, VIOL, 1, 0, 0, '3:50 PM', '', ''),
  (2.0, S+'IMG_3377.MOV', 0.0, FULL4K, 1, 0.3, 0, '4:01 PM', '리허설 끝!', 'Rehearsal done'),
  (1.6, S+'IMG_3324.MOV', 3.0, FULLHD, 1.25, 0, 0, '4:04 PM', '', ''),
  (2.4, S+'IMG_5364.MOV', 1.8, FULL4K, 1, 0.3, 0, '4:28 PM', '이제 진짜 공연만 남았다', 'Now, only the concert is left'),
@@ -51,8 +52,8 @@ END = sum(x[0] for x in SH)
 def shadow_text(im, xy, text, font, fill, anchor, sp=0):
     lay = Image.new('RGBA', im.size, (0,0,0,0)); d = ImageDraw.Draw(lay)
     if sp: spaced(d, xy[0], xy[1], text, font, (0,0,0,170), sp)
-    else: d.text(xy, text, font=font, fill=(0,0,0,170), anchor=anchor)
-    lay = lay.filter(ImageFilter.GaussianBlur(6)); im.alpha_composite(lay)
+    else: d.text(xy, text, font=font, fill=(0,0,0,215), anchor=anchor)
+    lay = lay.filter(ImageFilter.GaussianBlur(5)); im.alpha_composite(lay)
     d = ImageDraw.Draw(im)
     if sp: spaced(d, xy[0], xy[1], text, font, fill, sp)
     else: d.text(xy, text, font=font, fill=fill, anchor=anchor)
@@ -61,25 +62,17 @@ PB, PS, PM = 'Pretendard-Bold.otf', 'Pretendard-SemiBold.otf', 'Pretendard-Mediu
 CAP_Y = 1290   # 자막 박스 중심. 인스타 하단 UI(아래 ~420px)와 오른쪽 버튼 열(140px)을 피함 (디자인·리서치 데스크 12/11)
 
 def overlay(stamp, ko, en):
-    # 브이로그 자막: Pretendard + 반투명 둥근 박스 (대표 재검토 12/11, 시안 C)
+    # 브이로그 자막 v9: Pretendard SemiBold, 박스 없이 부드러운 그림자 (스타일북: 굵은 고딕+알약 라벨 비선호)
     im = Image.new('RGBA', (W, H), (0,0,0,0)); d = ImageDraw.Draw(im)
     if stamp:
-        f = F(PS, 30); w = d.textlength(stamp, font=f)
-        d.rounded_rectangle((64, 260-21, 64+w+28, 260+21), radius=12, fill=(15,15,20,115))
-        d.text((64+14, 260), stamp, font=f, fill=(255,255,255,255), anchor='lm')
+        shadow_text(im, (64, 260), stamp, F(PM, 32), (255,255,255,255), 'lm')
     if ko:
-        size = 52
-        while d.textlength(ko, font=F(PB, size)) > 760 and size > 40: size -= 1
-        fk = F(PB, size); fe = F(PM, 28)
-        wk = d.textlength(ko, font=fk); we = d.textlength(en, font=fe) if en else 0
-        hk = size*1.0; he = 28*1.15 if en else 0; gap = 6 if en else 0
-        bw = max(wk, we) + 52; bh = hk + gap + he + 28
-
-        cx = W/2
-        top = CAP_Y - bh/2
-        d.rounded_rectangle((cx-bw/2, top, cx+bw/2, top+bh), radius=18, fill=(15,15,20,140))
-        d.text((cx, top+14+hk/2), ko, font=fk, fill=(255,255,255,255), anchor='mm')
-        if en: d.text((cx, top+14+hk+gap+he/2), en, font=fe, fill=(234,223,196,230), anchor='mm')
+        lines = ko.split('\n'); size = 50
+        while max(d.textlength(l, font=F(PS, size)) for l in lines) > 800 and size > 38: size -= 1
+        y0 = CAP_Y - (len(lines)-1)*size*0.65
+        for i, l in enumerate(lines):
+            shadow_text(im, (W/2, y0 + i*size*1.3), l, F(PS, size), (255,255,255,255), 'mm')
+        if en: shadow_text(im, (W/2, y0 + (len(lines)-1)*size*1.3 + size*0.95), en, F(PM, 30), (234,223,196,255), 'mm')
     return im
 
 def end_card():
