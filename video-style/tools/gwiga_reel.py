@@ -35,7 +35,7 @@ def text_png(name, lines, y, size=72, font=None, color=WHITE, stroke=7, box=Fals
     p = TXT + name + '.png'; im.save(p); return p
 
 
-def render(name, clips, texts):
+def render(name, clips, texts, bgm=None):
     ins, fc = [], []
     for i, c in enumerate(clips):
         d = c['t1'] - c['t0']
@@ -53,7 +53,15 @@ def render(name, clips, texts):
         fc.append(f"[{cur}][t{k}]overlay=0:0:enable='between(t,{t['a']:.2f},{t['b']:.2f})'[o{k}]")
         cur = f'o{k}'; k += 1
     fc.append(f"[{cur}]fade=out:st={tot-0.35:.2f}:d=0.35,format=yuv420p[vo]")
-    fc.append(f"[ac]loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,afade=out:st={tot-0.5:.2f}:d=0.5[ao]")
+    if bgm:
+        ins += ['-ss', f"{bgm['ss']:.3f}", '-t', f'{tot:.3f}', '-i', bgm['src']]
+        st = bgm.get('start', 0.0)
+        fc.append(f"[ac]volume={bgm.get('voice',1.0)},asplit=2[ac1][ac2]")
+        fc.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={bgm.get('vol',0.5)},afade=in:d={bgm.get('fin',0.05)},adelay={int(st*1000)}:all=1[bed]")
+        fc.append("[bed][ac2]sidechaincompress=threshold=0.03:ratio=8:attack=10:release=350[bedd]")
+        fc.append(f"[ac1][bedd]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-2:LRA=11,afade=out:st={tot-0.6:.2f}:d=0.6,alimiter=limit=0.7:level=disabled,volume=0.95[ao]")
+    else:
+        fc.append(f"[ac]loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,afade=out:st={tot-0.5:.2f}:d=0.5[ao]")
     fn = OUT + name + '.mp4'
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fc), '-map', '[vo]', '-map', '[ao]', '-t', f'{tot:.3f}',
                         '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '8M', '-bufsize', '16M', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', fn],
@@ -96,6 +104,39 @@ def ep1_docu():
          dict(png=text_png('d7', ['그들은 집을', '어떻게 갔을까요?'], 1250, **s), a=18.4, b=21.4, fi=0.5, fo=0.4),
          dict(png=text_png('d8', ['다음 편에서.'], 1360, **s), a=21.6, b=24.3, fi=0.5, fo=0.3)]
     render('20261213_메누하_귀갓길 1편_다큐_v1', clips, T)
+
+BGM22 = '/tmp/claude-0/s/967157151719/scratchpad/o1212/yt7/m22src'   # 메누하 2022 크리스마스 메들리(자체 연주)
+
+def sub(n, t, y=1300, size=58):   # 말소리 자막
+    return text_png(n, [t], y, size=size, font=FB, stroke=6)
+
+def ep1_v2():
+    """콜드오픈(셀카 대화) → 30분 전 플래시백 → 걷기 결심 → 2편 예고."""
+    clips = [dict(src='IMG_5406.MOV', t0=0.55, t1=5.25, z=(1.05, 1.12), c=(0.5, 0.35)),
+             dict(src='IMG_5406.MOV', t0=5.25, t1=8.65, z=(1.12, 1.2), c=(0.5, 0.35)),
+             dict(src='IMG_5406.MOV', t0=8.65, t1=10.9, z=(1.25, 1.45), c=(0.45, 0.3)),
+             dict(src='IMG_5400.MOV', t0=1.2, t1=3.4, z=(1.0, 1.35), c=(0.45, 0.3)),
+             dict(src='IMG_5400.MOV', t0=8.6, t1=10.6, z=(1.1, 1.2)),
+             dict(src='IMG_5401.MOV', t0=0.4, t1=2.3),
+             dict(src='IMG_5401.MOV', t0=9.8, t1=11.7, z=(1.0, 1.15), c=(0.5, 0.5)),
+             dict(src='IMG_5403.MOV', t0=2.0, t1=5.0)]
+    e = [0]
+    for c in clips: e.append(e[-1] + c['t1'] - c['t0'])
+    tot = e[-1]
+    T = [dict(png=text_png('v2_hook', ['공연 하루 전 새벽 1시', ('뉴욕에서 기차를 놓쳤다', YEL)], 380, size=76), a=0, b=e[2], fi=0.01),
+         dict(png=label('v2'), a=e[2], b=tot, fi=0.1, fo=0.01),
+         dict(png=sub('v2_s1', '"지금 무슨 상황이죠?"'), a=0.15, b=2.7),
+         dict(png=sub('v2_s2', '"일단… 좋은 상황은 아닙니다"'), a=2.75, b=e[1]),
+         dict(png=sub('v2_s3', '"저희 기차 어디 갔죠?"'), a=e[1] + 0.05, b=e[2]),
+         dict(png=text_png('v2_s4', ['"출발했어요"'], 1250, size=96, color=YEL), a=e[2] + 0.05, b=e[3]),
+         dict(png=text_png('v2_fb', ['(30분 전, 그랜드 센트럴)'], 1520, size=50, font=FM, stroke=5), a=e[3], b=e[4]),
+         dict(png=text_png('v2_f1', ['1시 12분 기차가…', ('없다?!', YEL)], 1250, size=92), a=e[3] + 0.05, b=e[4]),
+         dict(png=text_png('v2_f2', ['우리 기차는 펜스테이션 1시', ('남은 시간 1분', YEL)], 1200, size=72), a=e[4], b=e[5]),
+         dict(png=text_png('v2_f3', ['다음 기차', ('새벽 5시 반', YEL)], 720, size=104), a=e[5], b=e[6]),
+         dict(png=text_png('v2_f4', ['택시 4분', ('40불?!', YEL)], 720, size=112), a=e[6], b=e[7]),
+         dict(png=text_png('v2_f5', ['그래서 걷기로 했다', ('카메라 2대 · 마이크 5개 · 악기 · 캐리어', YEL)], 1150, size=66), a=e[7], b=tot - 1.4),
+         dict(png=text_png('v2_end', ['2편: 짐 들고 맨해튼 횡단', '팔로우하고 이어보기'], 1200, size=60, font=FM, stroke=5), a=tot - 1.4, b=tot)]
+    render('20261213_메누하_귀갓길 1편_v2', clips, T, bgm=dict(src=BGM22, ss=60.0, start=e[3] - 0.05, vol=0.55, voice=1.0))
 
 if __name__ == '__main__':
     globals()[sys.argv[1]]()
