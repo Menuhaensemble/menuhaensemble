@@ -61,7 +61,7 @@ def render(name, clips, texts, bgm=None):
         if r.returncode: print(r.stderr[-1500:]); return
         ins += ['-i', tf]
         fc.append(f"[{i}:v]trim=0:{d:.3f},setpts=PTS-STARTPTS[v{i}]")
-        fc.append(f"[{i}:a]atrim=0:{d:.3f},asetpts=PTS-STARTPTS,afade=in:d=0.06,afade=out:st={d-0.08:.3f}:d=0.08[a{i}]")
+        fc.append(f"[{i}:a]atrim=0:{d:.3f},asetpts=PTS-STARTPTS,volume={c.get('vol', 1.0)},afade=in:d=0.06,afade=out:st={d-0.08:.3f}:d=0.08[a{i}]")
     fc.append(''.join(f'[v{i}][a{i}]' for i in range(len(clips))) + f'concat=n={len(clips)}:v=1:a=1[vc][ac]')
     tot = sum(c['t1'] - c['t0'] for c in clips); cur, k = 'vc', len(clips)
     for t in texts:
@@ -401,6 +401,80 @@ def ep2_v5():
          dict(png=text_png('v5_end', ['귀갓길 끝.', ('다음 이야기도 팔로우하고 보기', YEL)], 1200, size=64), a=e[14], b=tot),
          dict(png=text_png('v5_brand', ['MENUHA ENSEMBLE'], 1420, size=40, font=FM, stroke=4), a=e[14], b=tot)]
     render('20261214_메누하_귀갓길 2편_v5', clips, T, bgm=dict(src=BGM22, ss=58.0, start=e[2] - 0.05, vol=0.55, voice=1.0, mute=(e[11] + 1.0, e[13] - 0.1)))
+
+def nar(n, t, y=1300, size=56):   # 나레이션 자막(대본 그대로)
+    return text_png(n, [t] if isinstance(t, str) else t, y, size=size, font=FB, stroke=6)
+
+EP2_NAR = []   # (시작, 끝, 대본) → 나레이션 대본 파일로도 저장
+
+def ep2_v6():
+    """나레이션판(대표 지시 12/13): 현장 목소리는 '감사하네요/감사하다네요'만, 나머지는 나레이션 대본 + 음악.
+    1편 요약 → 목표·경로 바 → 브라이언트파크 → 타임스퀘어 → 7번가 교대 → 트리 → '그런데…' 감사(실제 목소리, 음악 멈춤) → 기차·칙필레."""
+    BL = (650, 60, 300, 640); M = 0.0
+    clips = [dict(src='IMG_5403.MOV', t0=2.0, t1=6.2, vol=M),                                   # 0
+             dict(src='IMG_5401.MOV', t0=9.8, t1=12.9, vol=M, z=(1.0, 1.12)),                   # 1
+             dict(src='IMG_5404.MOV', t0=0.3, t1=3.3, vol=M),                                   # 2
+             dict(src='IMG_5409.MOV', t0=4.8, t1=7.6, vol=M, z=(1.1, 1.25), c=(0.5, 0.35)),     # 3
+             dict(src='IMG_5407.MOV', t0=1.0, t1=4.0, vol=M),                                   # 4
+             dict(src='IMG_5409.MOV', t0=24.0, t1=27.6, vol=M),                                 # 5
+             dict(src='IMG_5411.MOV', t0=17.3, t1=20.0, vol=M),                                 # 6
+             dict(src='IMG_3404.MOV', t0=2.0, t1=4.6, vol=M),                                   # 7
+             dict(src='IMG_3405.MOV', t0=17.3, t1=21.2, vol=M, z=(1.0, 1.1)),                   # 8
+             dict(src='IMG_3405.MOV', t0=46.0, t1=49.2, vol=M, z=(1.0, 1.1)),                   # 9
+             dict(src='IMG_5408.MOV', t0=12.8, t1=16.5, vol=M, z=(1.0, 1.05), c=(0.4, 0.4)),    # 10
+             dict(src='IMG_5408.MOV', t0=16.5, t1=20.3, z=(1.05, 1.1), c=(0.4, 0.4)),           # 11 실제 목소리
+             dict(src='IMG_5408.MOV', t0=20.3, t1=24.6, z=(1.15, 1.7), c=(0.38, 0.38)),         # 12 실제 목소리
+             dict(src='IMG_3407.MOV', t0=10.0, t1=14.0, vol=M, blur=BL),                        # 13
+             dict(src='IMG_3407.MOV', t0=80.0, t1=83.2, vol=M, blur=(720, 120, 360, 720))]       # 14
+    e = [0]
+    for c in clips: e.append(e[-1] + c['t1'] - c['t0'])
+    tot = e[-1]
+    N = [(0, '지난 이야기. 기차를 놓친 우리는,', '택시 대신 걷기로 했다.'),
+         (1, '짐은 카메라 두 대, 마이크 다섯 개,', '악기, 그리고 캐리어.'),
+         (2, '새벽 1시 11분, 브라이언트 파크.', None),
+         (3, '야경이 예쁘다는데…', '짐 때문에 잘 안 보인다.'),
+         (4, '횡단보도 하나 건너고, 또 하나.', None),
+         (5, '1시 14분, 타임스퀘어.', '이제 겨우 절반쯤.'),
+         (6, '캐리어 바퀴 소리만', '새벽 거리에 울린다.'),
+         (7, '팔이 떨어질 것 같으면, 교대.', None),
+         (8, '1시 27분, 7번가.', '이 짐은 오늘 저녁 공연에 쓸 장비들.'),
+         (9, '크리스마스 트리 앞에서,', '잠깐 숨 고르기.'),
+         (10, '그런데, 그 길 위에서', '이런 말이 나왔다.'),
+         (13, '1시 58분, 집으로 가는 기차.', '고생 끝의 보상은, 칙필레.'),
+         (14, '메누하의 귀갓길, 끝.', None)]
+    T = [dict(png=text_png('n6_hook', ['택시비 40불 아끼려고', ('짐 들고 맨해튼 횡단', YEL)], 380, size=76), a=0, b=e[1], fi=0.01),
+         dict(png=label('n6', 2), a=e[1], b=tot - 3.2, fi=0.1, fo=0.01)]
+    EP2_NAR.clear()
+    for k, (ci, l1, l2) in enumerate(N):
+        a, b = e[ci] + 0.15, e[ci + 1] - 0.1
+        T.append(dict(png=nar(f'n6_n{k}', [l1] + ([l2] if l2 else []), y=1250), a=a, b=b))
+        EP2_NAR.append((a, b, l1 + (' ' + l2 if l2 else '')))
+    R = lambda n, pos, a, b: dict(png=route_png(n, pos), a=a, b=b, fi=0.15, fo=0.1)
+    T += [R('n6_r0', 0.0, e[1], e[2]),
+          R('n6_r1', 1.0, e[2], e[5]),
+          R('n6_r2', 2.0, e[5], e[7]),
+          R('n6_r3', 2.5, e[7], e[10]),
+          R('n6_r4', 3.0, e[13], e[14]),
+          dict(png=text_png('n6_goal', ['목표: 펜스테이션'], 1520, size=50, font=FM, stroke=5, color=YEL), a=e[1] + 0.3, b=e[2]),
+          dict(png=stamp_png('n6_t1', '새벽 1:11 · 브라이언트파크'), a=e[2], b=e[4]),
+          dict(png=stamp_png('n6_t2', '새벽 1:14 · 타임스퀘어'), a=e[5], b=e[6]),
+          dict(png=stamp_png('n6_t3', '새벽 1:27 · 7번가'), a=e[8], b=e[9]),
+          dict(png=stamp_png('n6_t4', '새벽 1:58 · 집 가는 기차'), a=e[13], b=e[14]),
+          dict(png=text_png('n6_p1', ['(짐 때문에 안 보임)'], 760, size=76, color=YEL), a=e[3] + 1.0, b=e[4]),
+          dict(png=text_png('n6_p2', ['교대!'], 760, size=120, color=YEL), a=e[7] + 0.6, b=e[8]),
+          dict(png=sub('n6_s8', '"뉴욕 야경도 보면서 걸어가고…"'), a=e[11] + 0.05, b=e[12]),
+          dict(png=text_png('n6_s9', ['"감사하네요"'], 1250, size=96), a=e[12] + 0.05, b=e[12] + 1.85),
+          dict(png=text_png('n6_s10', ['"감사하다네요"'], 1250, size=128, color=YEL), a=e[12] + 1.85, b=e[13]),
+          dict(png=text_png('n6_end', [('다음 이야기도 팔로우하고 보기', YEL)], 1400, size=56), a=e[14] + 0.6, b=tot),
+          dict(png=text_png('n6_brand', ['MENUHA ENSEMBLE'], 1500, size=40, font=FM, stroke=4), a=e[14] + 0.6, b=tot)]
+    render('20261214_메누하_귀갓길 2편_v6_나레이션판', clips, T,
+           bgm=dict(src=BGM22, ss=58.0, start=0.0, vol=0.5, voice=1.0, mute=(e[11] - 0.2, e[13] - 0.1)))
+    with open(OUT + '20261214_메누하_귀갓길 2편_나레이션 대본.txt', 'w') as f:
+        f.write('메누하 「귀갓길」 2편 나레이션 대본 (영상 v6 기준 타임코드)\n')
+        f.write('톤: 차분하고 따뜻하게, 살짝 유머. 한 줄씩 끊어서. 감사 장면(실제 목소리)은 비워 둠.\n\n')
+        for a, b, t in EP2_NAR:
+            f.write(f'{a:5.1f}s ~ {b:5.1f}s  {t}\n')
+        f.write(f'\n{e[11]:5.1f}s ~ {e[13]:5.1f}s  [나레이션 없음 · 현장 목소리] "뉴욕 야경도 보면서 걸어가고… 감사하네요 / 감사하다네요"\n')
 
 if __name__ == '__main__':
     globals()[sys.argv[1]]()
