@@ -774,7 +774,7 @@ def ep2_v11():
              dict(src='/tmp/claude-0/s/967157151719/scratchpad/gw3/src/IMG_3416.MOV', t0=1.0, t1=1.9, vol=M, z=(1.05, 1.15)),                # 19 3편 예고: 낮 연습
              dict(src='/tmp/claude-0/s/967157151719/scratchpad/gw3/src/IMG_3427.MOV', t0=6.8, t1=7.7, vol=M, z=(1.15, 1.25), c=(0.6, 0.6)),   # 20 리허설
              dict(src='/tmp/claude-0/s/967157151719/scratchpad/gw3/src/IMG_8599.MOV', t0=2.5, t1=3.9, vol=M, z=(1.0, 1.08)),                  # 21 만석 객석
-             dict(src='/tmp/claude-0/s/967157151719/scratchpad/gw3/src/IMG_8600.MOV', t0=7.9, t1=10.1, vol=M)]                                  # 22 배우 렌즈 미소
+             dict(src='/tmp/claude-0/s/967157151719/scratchpad/gw3/src/IMG_8600.MOV', t0=7.7, t1=9.5, vol=M)]                                  # 22 배우 렌즈 미소
     e = [0]
     for c in clips: e.append(e[-1] + (c['t1'] - c['t0']) / c.get('rev', 1))
     tot = e[-1]
