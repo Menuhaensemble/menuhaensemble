@@ -1087,7 +1087,7 @@ def ep2_v14():
           dict(png=text_png('n14_s9', ['지혜: "감사하네요"'], 1250, size=92), a=e[11] + 0.05, b=e[11] + 2.5),
           dict(png=text_png('n14_s9b', ['(진심)'], 1370, size=60, font=FM, stroke=5), a=e[11] + 0.5, b=e[11] + 2.5),
           dict(png=text_png('n14_s10', ['"감사하다네요~"'], 1250, size=116, color=YEL), a=e[11] + 2.5, b=e[12]),
-          dict(png=text_png('n14_s10b', ['(…진짜요? ㅋㅋ)'], 1400, size=64, font=FM, stroke=5), a=e[11] + 2.9, b=e[12]),
+          dict(png=text_png('n14_s10b', ['(안 믿음ㅋㅋ)'], 1400, size=64, font=FM, stroke=5), a=e[11] + 2.9, b=e[12]),
           dict(png=text_png('n14_nx', [('3편 · 공연 당일', YEL)], 290, size=60, box=True), a=e[19], b=tot, fi=0.08),
           dict(png=stamp_png('n14_t5', '그날 낮 12:39'), a=e[19], b=e[20]),
           dict(png=stamp_png('n14_t6', '그날 밤 · 공연장'), a=e[21], b=e[22]),
