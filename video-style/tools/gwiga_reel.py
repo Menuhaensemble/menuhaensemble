@@ -320,5 +320,87 @@ def ep2_v4():
          dict(png=text_png('z2_brand', ['MENUHA ENSEMBLE'], 1420, size=40, font=FM, stroke=4), a=e[15], b=tot)]
     render('20261214_메누하_귀갓길 2편_v4', clips, T, bgm=dict(src=BGM22, ss=58.0, start=e[3] - 0.05, vol=0.55, voice=1.0, mute=(e[12] + 1.0, e[14] - 0.1)))
 
+STOPS = ['그랜드센트럴', '브라이언트파크', '타임스퀘어', '펜스테이션']
+
+def route_png(name, pos, y=400):
+    """경로 진행 바. pos: 0~3 (소수 = 구간 사이)."""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    x0, x1 = 120, 860; xs = [x0 + (x1 - x0) * i / 3 for i in range(4)]
+    d.rounded_rectangle([x0 - 70, y - 34, x1 + 70, y + 92], radius=24, fill=(0, 0, 0, 140))
+    d.line([x0, y, x1, y], fill=(255, 255, 255, 110), width=6)
+    px = x0 + (x1 - x0) * pos / 3
+    d.line([x0, y, px, y], fill=YEL + (255,), width=8)
+    f = ImageFont.truetype(FM, 28)
+    for i, (x, n) in enumerate(zip(xs, STOPS)):
+        done = i <= pos + 1e-6
+        r = 11
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(YEL + (255,)) if done else (255, 255, 255, 160))
+        d.text((x, y + 30), n, font=f, fill=(255, 255, 255, 255) if done else (255, 255, 255, 150), anchor='mt')
+    d.ellipse([px - 19, y - 19, px + 19, y + 19], outline=YEL + (255,), width=5)
+    p = TXT + name + '.png'; im.save(p); return p
+
+def stamp_png(name, t):
+    return text_png(name, [t], 560, size=44, font=FM, stroke=4)
+
+def ep2_v5():
+    """스토리텔링판: 대표 셀카 설명으로 1편 요약 → 경로 바(그랜드센트럴→브라이언트파크→타임스퀘어→펜스테이션)
+    + 시각 스탬프로 여정 진행 → '그래도…' 감사(음악 멈춤) → 도착·칙필레."""
+    BL = (650, 60, 300, 640)
+    clips = [dict(src='IMG_5408.MOV', t0=6.9, t1=10.9, z=(1.05, 1.1), c=(0.4, 0.4)),      # 0 그랜드센트럴로 왔다가 기차가 사라져서
+             dict(src='IMG_5408.MOV', t0=10.9, t1=15.0, z=(1.1, 1.15), c=(0.4, 0.4)),     # 1 이 짐을 들고 펜스테이션까지 걸어가는 중
+             dict(src='IMG_5409.MOV', t0=1.2, t1=4.1, z=(1.05, 1.1), c=(0.5, 0.35)),      # 2 브라이언트 파크가 있네요
+             dict(src='IMG_5409.MOV', t0=5.0, t1=7.4, z=(1.1, 1.3), c=(0.5, 0.35)),       # 3 안 보이시나요
+             dict(src='IMG_5407.MOV', t0=2.0, t1=4.5),                                    # 4 횡단보도
+             dict(src='IMG_5409.MOV', t0=24.2, t1=27.6),                                  # 5 타임스퀘어
+             dict(src='IMG_5411.MOV', t0=17.5, t1=19.8),                                  # 6 1:16 아직 걷는 중
+             dict(src='IMG_3404.MOV', t0=2.0, t1=4.5),                                    # 7 교대
+             dict(src='IMG_3405.MOV', t0=17.3, t1=19.4, z=(1.05, 1.12)),                  # 8 이 짐들은 다 뭔가요
+             dict(src='IMG_3405.MOV', t0=21.4, t1=25.0, z=(1.12, 1.2)),                   # 9 카메라랑 마이크 장비예요
+             dict(src='IMG_3405.MOV', t0=50.6, t1=53.4, z=(1.0, 1.08)),                   # 10 쉬었다 갈까요 트리
+             dict(src='IMG_5408.MOV', t0=16.5, t1=20.3, z=(1.05, 1.1), c=(0.4, 0.4)),     # 11 뉴욕 야경도 보면서
+             dict(src='IMG_5408.MOV', t0=20.3, t1=24.6, z=(1.15, 1.7), c=(0.38, 0.38)),   # 12 감사하네요/감사하다네요
+             dict(src='IMG_3407.MOV', t0=10.0, t1=13.6, blur=BL),                         # 13 칙필레
+             dict(src='IMG_3407.MOV', t0=80.0, t1=83.0, blur=(720, 120, 360, 720))]        # 14 엔딩
+    e = [0]
+    for c in clips: e.append(e[-1] + c['t1'] - c['t0'])
+    tot = e[-1]
+    R = lambda n, pos, a, b: dict(png=route_png(n, pos), a=a, b=b, fi=0.15, fo=0.1)
+    T = [dict(png=text_png('v5_hook', ['지난 1편: 기차 놓치고, 택시 40불', ('결국 짐 들고 걷기로 했다', YEL)], 380, size=66), a=0, b=e[1], fi=0.01),
+         dict(png=label('v5', 2), a=e[1], b=tot - 3.0, fi=0.1, fo=0.01),
+         dict(png=sub('v5_s0', '"그랜드센트럴로 왔다가 기차가 사라져서"', size=54), a=0.1, b=e[1]),
+         dict(png=sub('v5_s1', '"이 짐을 들고 펜스테이션까지 걸어가는 중입니다"', size=50), a=e[1] + 0.05, b=e[2]),
+         R('v5_r0', 0.0, e[1], e[2]),
+         dict(png=text_png('v5_goal', ['목표: 펜스테이션까지 걸어서'], 1500, size=50, font=FM, stroke=5, color=YEL), a=e[1] + 0.3, b=e[2]),
+         # 브라이언트파크
+         R('v5_r1', 1.0, e[2], e[5]), dict(png=stamp_png('v5_t1', '새벽 1:11 · 브라이언트파크'), a=e[2], b=e[4]),
+         dict(png=sub('v5_s2', '"지나가는 길에 브라이언트 파크가 있네요"', size=52), a=e[2] + 0.05, b=e[3]),
+         dict(png=sub('v5_s3', '"너무 예쁘죠? 안 보이시나요?"'), a=e[3] + 0.05, b=e[4]),
+         dict(png=text_png('v5_p1', ['(짐 때문에 안 보임)'], 760, size=80, color=YEL), a=e[3] + 0.9, b=e[4]),
+         dict(png=text_png('v5_f1', ['횡단보도 하나 건너고'], 1250, size=76), a=e[4], b=e[5]),
+         # 타임스퀘어
+         R('v5_r2', 2.0, e[5], e[7]), dict(png=stamp_png('v5_t2', '새벽 1:14 · 타임스퀘어'), a=e[5], b=e[6]),
+         dict(png=sub('v5_s4', '"저 앞에 보이는 곳이 타임스퀘어입니다"', size=52), a=e[5] + 0.05, b=e[6]),
+         dict(png=text_png('v5_p2', ['아직 반 조금 넘음'], 760, size=88, color=YEL), a=e[5] + 1.2, b=e[6]),
+         dict(png=stamp_png('v5_t3', '새벽 1:16'), a=e[6], b=e[7]),
+         dict(png=text_png('v5_f2', ['계속 걷는 중'], 1250, size=80), a=e[6], b=e[7]),
+         # 7번가
+         R('v5_r3', 2.5, e[7], e[11]), dict(png=stamp_png('v5_t4', '새벽 1:26 · 7번가'), a=e[7], b=e[8]),
+         dict(png=text_png('v5_f3', ['교대!', ('이번엔 악기 + 캐리어', YEL)], 1150, size=90), a=e[7], b=e[8]),
+         dict(png=stamp_png('v5_t5', '새벽 1:27'), a=e[8], b=e[10]),
+         dict(png=sub('v5_s5', '"이 짐들은 다 뭔가요?"'), a=e[8] + 0.05, b=e[9]),
+         dict(png=text_png('v5_s6', ['"카메라랑', '마이크 장비예요"'], 1250, size=84, color=YEL), a=e[9] + 0.05, b=e[10]),
+         dict(png=sub('v5_s7', '"쉬었다 갈까요? 이 트리도 예쁜데?"', size=54), a=e[10] + 0.05, b=e[11]),
+         # 감사
+         dict(png=text_png('v5_g0', ['그래도…'], 760, size=80, font=FM, stroke=5), a=e[11], b=e[11] + 1.6, fi=0.4, fo=0.3),
+         dict(png=sub('v5_s8', '"뉴욕 야경도 보면서 걸어가고…"'), a=e[11] + 0.05, b=e[12]),
+         dict(png=text_png('v5_s9', ['"감사하네요"'], 1250, size=96), a=e[12] + 0.05, b=e[12] + 1.85),
+         dict(png=text_png('v5_s10', ['"감사하다네요"'], 1250, size=128, color=YEL), a=e[12] + 1.85, b=e[13]),
+         # 도착
+         R('v5_r4', 3.0, e[13], e[14]), dict(png=stamp_png('v5_t6', '새벽 1:58 · 집 가는 기차 안'), a=e[13], b=e[14]),
+         dict(png=text_png('v5_r', ['펜스테이션 도착!', ('보상은 칙필레', YEL)], 1250, size=80), a=e[13], b=e[14]),
+         dict(png=text_png('v5_end', ['귀갓길 끝.', ('다음 이야기도 팔로우하고 보기', YEL)], 1200, size=64), a=e[14], b=tot),
+         dict(png=text_png('v5_brand', ['MENUHA ENSEMBLE'], 1420, size=40, font=FM, stroke=4), a=e[14], b=tot)]
+    render('20261214_메누하_귀갓길 2편_v5', clips, T, bgm=dict(src=BGM22, ss=58.0, start=e[2] - 0.05, vol=0.55, voice=1.0, mute=(e[11] + 1.0, e[13] - 0.1)))
+
 if __name__ == '__main__':
     globals()[sys.argv[1]]()
