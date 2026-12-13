@@ -35,6 +35,14 @@ def text_png(name, lines, y, size=72, font=None, color=WHITE, stroke=7, box=Fals
     p = TXT + name + '.png'; im.save(p); return p
 
 
+def mute_expr(m):
+    """m=(A,B): A~B 동안 음악을 거의 끄고(0.6초 페이드), B 뒤 0.8초에 걸쳐 복귀."""
+    if not m: return ''
+    A, B = m
+    return (f",volume='if(between(t,{A},{B}),0.04,if(between(t,{A-0.6},{A}),1-(t-{A-0.6})/0.6*0.96,"
+            f"if(between(t,{B},{B+0.8}),0.04+(t-{B})/0.8*0.96,1)))':eval=frame")
+
+
 def render(name, clips, texts, bgm=None):
     ins, fc = [], []
     tmpd = SC + 'clips/'; os.makedirs(tmpd, exist_ok=True)
@@ -67,7 +75,7 @@ def render(name, clips, texts, bgm=None):
         ins += ['-ss', f"{bgm['ss']:.3f}", '-t', f'{tot:.3f}', '-i', bgm['src']]
         st = bgm.get('start', 0.0)
         fc.append(f"[ac]volume={bgm.get('voice',1.0)},asplit=2[ac1][ac2]")
-        fc.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={bgm.get('vol',0.5)},afade=in:d={bgm.get('fin',0.05)},adelay={int(st*1000)}:all=1[bed]")
+        fc.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={bgm.get('vol',0.5)},afade=in:d={bgm.get('fin',0.05)},adelay={int(st*1000)}:all=1" + mute_expr(bgm.get('mute')) + "[bed]")
         fc.append("[bed][ac2]sidechaincompress=threshold=0.03:ratio=8:attack=10:release=350[bedd]")
         fc.append(f"[ac1][bedd]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-2:LRA=11,afade=out:st={tot-0.6:.2f}:d=0.6,alimiter=limit=0.7:level=disabled,volume=0.95[ao]")
     else:
@@ -263,6 +271,54 @@ def ep2_v3():
          dict(png=text_png('y2_end', ['귀갓길 끝.', ('다음 이야기도 팔로우하고 보기', YEL)], 1200, size=64), a=e[15], b=tot),
          dict(png=text_png('y2_brand', ['MENUHA ENSEMBLE'], 1420, size=40, font=FM, stroke=4), a=e[15], b=tot)]
     render('20261214_메누하_귀갓길 2편_v3', clips, T, bgm=dict(src=BGM22, ss=58.0, start=e[3] - 0.05, vol=0.55, voice=1.0))
+
+def ep2_v4():
+    """2편 완결: 남은 이야기 전부(브라이언트 파크 → 횡단보도 → 타임스퀘어 → 교대 → 트리 → 감사 → 칙필레)."""
+    BL = (650, 60, 300, 640)
+    clips = [dict(src='IMG_3405.MOV', t0=5.5, t1=7.5, z=(1.0, 1.08)),
+             dict(src='IMG_3405.MOV', t0=17.3, t1=19.4, z=(1.05, 1.12)),
+             dict(src='IMG_3405.MOV', t0=21.4, t1=25.0, z=(1.12, 1.2)),
+             dict(src='IMG_5404.MOV', t0=0.3, t1=2.1),
+             dict(src='IMG_5409.MOV', t0=1.2, t1=4.1, z=(1.05, 1.1), c=(0.5, 0.35)),
+             dict(src='IMG_5409.MOV', t0=5.0, t1=7.4, z=(1.1, 1.3), c=(0.5, 0.35)),
+             dict(src='IMG_5408.MOV', t0=10.9, t1=15.0, z=(1.05, 1.1), c=(0.4, 0.4)),
+             dict(src='IMG_5407.MOV', t0=2.0, t1=4.5),
+             dict(src='IMG_5409.MOV', t0=24.2, t1=27.6),
+             dict(src='IMG_5411.MOV', t0=17.5, t1=19.8),
+             dict(src='IMG_3404.MOV', t0=2.0, t1=4.5),
+             dict(src='IMG_3405.MOV', t0=50.6, t1=53.4, z=(1.0, 1.08)),
+             dict(src='IMG_5408.MOV', t0=16.5, t1=20.3, z=(1.05, 1.1), c=(0.4, 0.4)),
+             dict(src='IMG_5408.MOV', t0=20.3, t1=24.6, z=(1.15, 1.7), c=(0.38, 0.38)),
+             dict(src='IMG_3407.MOV', t0=10.0, t1=13.6, blur=BL),
+             dict(src='IMG_3407.MOV', t0=80.0, t1=83.0, blur=(720, 120, 360, 720))]
+    e = [0]
+    for c in clips: e.append(e[-1] + c['t1'] - c['t0'])
+    tot = e[-1]
+    T = [dict(png=text_png('z2_hook', ['택시비 40불 아끼려고', ('짐 들고 맨해튼 횡단 중', YEL)], 380, size=76), a=0, b=e[3], fi=0.01),
+         dict(png=label('y2', 2), a=e[3], b=tot - 3.0, fi=0.1, fo=0.01),
+         dict(png=sub('z2_s1', '"지금 새벽 1시 반이에요"'), a=0.1, b=e[1]),
+         dict(png=sub('z2_s2', '"이 짐들은 다 뭔가요?"'), a=e[1] + 0.05, b=e[2]),
+         dict(png=text_png('z2_s3', ['"카메라랑', '마이크 장비예요"'], 1250, size=84, color=YEL), a=e[2] + 0.05, b=e[3]),
+         dict(png=text_png('z2_fb', ['(15분 전, 브라이언트 파크)'], 1520, size=50, font=FM, stroke=5), a=e[3], b=e[4]),
+         dict(png=text_png('z2_f1', ['출발!', ('펜스테이션까지 걸어서', YEL)], 1200, size=80), a=e[3] + 0.05, b=e[4]),
+         dict(png=sub('z2_s4', '"지나가는 길에 브라이언트 파크가 있네요"', size=52), a=e[4] + 0.05, b=e[5]),
+         dict(png=sub('z2_s5', '"너무 예쁘죠? 안 보이시나요?"'), a=e[5] + 0.05, b=e[6]),
+         dict(png=text_png('z2_p1', ['(짐 때문에 안 보임)'], 720, size=80, color=YEL), a=e[5] + 0.9, b=e[6]),
+         dict(png=sub('z2_s6', '"이 짐을 들고 펜스테이션까지', size=56), a=e[6] + 0.05, b=e[6] + 2.0),
+         dict(png=sub('z2_s6b', '걸어가는 중입니다"', size=56), a=e[6] + 2.0, b=e[7]),
+         dict(png=text_png('z2_f3', ['횡단보도 하나 건너고'], 1250, size=76), a=e[7], b=e[8]),
+         dict(png=sub('z2_s7', '"저 앞에 보이는 곳이 타임스퀘어입니다"', size=52), a=e[8] + 0.05, b=e[9]),
+         dict(png=text_png('z2_p2', ['펜스테이션은 아직…'], 720, size=92, color=YEL), a=e[8] + 1.2, b=e[9]),
+         dict(png=text_png('z2_f4', ['새벽 1시 16분', ('아직 걷는 중', YEL)], 1200, size=80), a=e[9], b=e[10]),
+         dict(png=text_png('z2_f5', ['교대!', ('이번엔 악기 + 캐리어', YEL)], 720, size=96), a=e[10], b=e[11]),
+         dict(png=sub('z2_s8', '"쉬었다 갈까요? 이 트리도 예쁜데?"', size=54), a=e[11] + 0.05, b=e[12]),
+         dict(png=sub('z2_s9', '"뉴욕 야경도 보면서 걸어가고…"'), a=e[12] + 0.05, b=e[13]),
+         dict(png=text_png('z2_s10', ['"감사하네요"'], 1250, size=96), a=e[13] + 0.05, b=e[13] + 1.85),
+         dict(png=text_png('z2_s11', ['"감사하다네요"'], 1250, size=128, color=YEL), a=e[13] + 1.9, b=e[14]),
+         dict(png=text_png('z2_r', ['펜스테이션 도착, 기차 탑승', ('보상은 칙필레', YEL)], 1250, size=76), a=e[14], b=e[15]),
+         dict(png=text_png('z2_end', ['귀갓길 끝.', ('다음 이야기도 팔로우하고 보기', YEL)], 1200, size=64), a=e[15], b=tot),
+         dict(png=text_png('z2_brand', ['MENUHA ENSEMBLE'], 1420, size=40, font=FM, stroke=4), a=e[15], b=tot)]
+    render('20261214_메누하_귀갓길 2편_v4', clips, T, bgm=dict(src=BGM22, ss=58.0, start=e[3] - 0.05, vol=0.55, voice=1.0, mute=(e[12] + 1.0, e[14] - 0.1)))
 
 if __name__ == '__main__':
     globals()[sys.argv[1]]()
