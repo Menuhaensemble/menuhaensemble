@@ -904,9 +904,9 @@ def mix_narration(src, narpos, dst):
     fc = []
     for k, (_, st) in enumerate(narpos):
         fc.append(f"[{k+1}:a]loudnorm=I=-16:TP=-2,aformat=sample_rates=48000:channel_layouts=stereo,adelay={int(st*1000)}:all=1[n{k}]")
-    fc.append(''.join(f'[n{k}]' for k in range(len(narpos))) + f"amix=inputs={len(narpos)}:normalize=0,asplit=2[nv][nk]")
+    fc.append(''.join(f'[n{k}]' for k in range(len(narpos))) + f"amix=inputs={len(narpos)}:normalize=0,apad,asplit=2[nv][nk]")
     fc.append("[0:a]aformat=sample_rates=48000:channel_layouts=stereo[base];[base][nk]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[duck]")
-    fc.append("[duck][nv]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled[ao]")
+    fc.append("[duck][nv]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled[ao]")
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[ao]',
                         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', dst], capture_output=True, text=True)
     print('mix', 'OK' if r.returncode == 0 else r.stderr[-1500:])
