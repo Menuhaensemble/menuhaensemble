@@ -1104,5 +1104,108 @@ def ep2_v14():
     mix_narration(OUT + '20261214_메누하_귀갓길 2편_v14_나레이션판.mp4', NARPOS, OUT + '20261214_메누하_귀갓길 2편_v14_완성.mp4')
 
 
+def ep2_v15():
+    """v9 = v8 + 마케팅 데스크 의견(12/13): 첫 3초에 '감사하다네요' 1초 미리보기 → 되감기, '40불' 노랑, 약 35~37초."""
+    BL = (650, 60, 300, 640); M = 0.0
+    clips = [dict(src='IMG_5408.MOV', t0=22.85, t1=24.1, z=(1.45, 1.6), c=(0.38, 0.38)),      # 0 미리보기(실제 목소리)
+             dict(src='IMG_5408.MOV', t0=13.0, t1=23.2, vol=M, rev=12.0, sfx=SC + 'sfx/rewind.wav', z=(1.2, 1.2), c=(0.38, 0.38)),  # 1 되감기
+             dict(src='IMG_5401.MOV', t0=4.8, t1=7.4, vol=M, z=(1.0, 1.1), c=(0.5, 0.3)),       # 2 그랜드센트럴+크라이슬러
+             dict(src='IMG_5401.MOV', t0=10.3, t1=12.3, vol=M, z=(1.05, 1.15)),                 # 3 짐
+             dict(src='IMG_5402.MOV', t0=1.0, t1=1.8, vol=M),                                   # 4 몽타주1
+             dict(src='IMG_5403.MOV', t0=3.0, t1=3.8, vol=M),                                   # 5
+             dict(src='IMG_5404.MOV', t0=0.5, t1=1.3, vol=M),                                   # 6
+             dict(src='IMG_5407.MOV', t0=2.0, t1=2.8, vol=M),                                   # 7
+             dict(src='IMG_5409.MOV', t0=4.9, t1=7.3, vol=M, z=(1.1, 1.25), c=(0.5, 0.35)),     # 8 브라이언트파크 셀카
+             dict(src='IMG_5408.MOV', t0=14.0, t1=16.5, vol=M, z=(1.0, 1.05), c=(0.4, 0.4)),    # 9 리드
+             dict(src='IMG_5408.MOV', t0=16.5, t1=20.3, z=(1.05, 1.12), c=(0.4, 0.4)),          # 10 실제 목소리
+             dict(src='IMG_5408.MOV', t0=20.3, t1=24.3, z=(1.15, 1.6), c=(0.38, 0.38)),         # 11 실제 목소리
+             dict(src='IMG_5409.MOV', t0=24.2, t1=25.2, vol=M),                                 # 12 몽타주2
+             dict(src='IMG_5410.MOV', t0=2.0, t1=3.0, vol=M),                                   # 13
+             dict(src='IMG_5411.MOV', t0=17.5, t1=18.5, vol=M),                                 # 14
+             dict(src='IMG_3405.MOV', t0=9.0, t1=10.0, vol=M),                                  # 15
+             dict(src='IMG_3404.MOV', t0=2.0, t1=4.2, vol=M),                                   # 16 교대
+             dict(src='IMG_3405.MOV', t0=46.0, t1=48.4, vol=M, z=(1.0, 1.1)),                   # 17 트리
+             dict(src='IMG_3407.MOV', t0=10.0, t1=13.6, vol=M, blur=BL),                        # 18 칙필레
+             dict(src='/tmp/claude-0/s/967157151719/scratchpad/gw3/src/IMG_3416.MOV', t0=1.0, t1=1.9, vol=M, z=(1.05, 1.15)),                # 19 3편 예고: 낮 연습
+             dict(src='/tmp/claude-0/s/967157151719/scratchpad/gw3/src/IMG_3427.MOV', t0=6.8, t1=7.7, vol=M, z=(1.15, 1.25), c=(0.6, 0.6)),   # 20 리허설
+             dict(src='/tmp/claude-0/s/967157151719/scratchpad/gw3/src/IMG_8599.MOV', t0=2.5, t1=3.9, vol=M, z=(1.0, 1.08)),                  # 21 만석 객석
+             dict(src='/tmp/claude-0/s/967157151719/scratchpad/gw3/src/IMG_8600.MOV', t0=7.7, t1=9.5, vol=M)]                                  # 22 배우 렌즈 미소
+    # v13: 대표 나레이션 녹음(1.12배속)에 맞춰 각 장면 길이를 늘림
+    import json
+    NARW = SC + 'nar15/'
+    LD = [float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', NARW + f'L{k}.wav'],
+                               capture_output=True, text=True).stdout) for k in range(9)]
+    SLOTS = [(2, 2), (3, 3), (4, 7), (8, 9), (12, 15), (16, 16), (17, 17), (18, 18), (19, 21)]
+    def srclen(c):
+        return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(RAW, c['src'])],
+                                    capture_output=True, text=True).stdout)
+    for k, (c0, c1) in enumerate(SLOTS):
+        cur = sum(clips[j]['t1'] - clips[j]['t0'] for j in range(c0, c1 + 1))
+        need = LD[k] + 0.3 - cur
+        if need < 0:   # v15: 나레이션보다 긴 장면은 줄임(컷당 최소 0.7초)
+            for j in range(c0, c1 + 1):
+                c = clips[j]; L = c['t1'] - c['t0']; nl = max(0.7, L + need * L / cur)
+                nxt = clips[j + 1] if j + 1 < len(clips) else None
+                contiguous = nxt is not None and nxt['src'] == c['src'] and abs(nxt['t0'] - c['t1']) < 0.05
+                if contiguous: c['t0'] = c['t1'] - nl
+                else: c['t1'] = c['t0'] + nl
+            continue
+        for j in range(c0, c1 + 1):
+            c = clips[j]; L = c['t1'] - c['t0']; nl = L + need * L / cur
+            nxt = clips[j + 1] if j + 1 < len(clips) else None
+            contiguous = nxt is not None and nxt['src'] == c['src'] and abs(nxt['t0'] - c['t1']) < 0.05
+            if not contiguous and c['t0'] + nl <= srclen(c) - 0.05: c['t1'] = c['t0'] + nl
+            else: c['t0'] = max(0.0, c['t1'] - nl)
+    e = [0]
+    for c in clips: e.append(e[-1] + (c['t1'] - c['t0']) / c.get('rev', 1))
+    tot = e[-1]
+    N = [((2, 2), '택시비 40불 앞에서,', '이들은 걷기를 택했다.'),
+         ((3, 3), '카메라 두 대, 마이크 다섯 개, 악기, 캐리어.', '…이사 가는 걸까?'),
+         ((4, 7), '새벽 1시의 뉴욕. 이 시간에 이 짐을 끄는 건,', '이들뿐이다.'),
+         ((8, 9), '브라이언트 파크. 그런데 놀랍게도,', '이 상황에서 감사가 나온다.'),
+         ((12, 15), '타임스퀘어를 지나 7번가.', '아직도 걷는 중이다.'),
+         ((16, 16), '팔이 한계에 다다르면… 교대.', None),
+         ((17, 17), '트리 앞에서 잠시 휴식.', None),
+         ((18, 18), '1시 58분, 마침내 기차.', '고생 끝의 보상은… 칙필레.'),
+         ((19, 21), '그런데 이 사람들,', '오늘 밤이 공연이다.')]
+    T = [dict(png=text_png('n15_tease', ['"감사하다네요~"'], 1250, size=116, color=YEL), a=0.0, b=e[1], fi=0.01, fo=0.01),
+         dict(png=text_png('n15_rw', ['◀◀  15분 전'], 760, size=84, font=FM, stroke=6), a=e[1], b=e[2], fi=0.01, fo=0.01),
+         dict(png=text_png('n15_hook', [('택시비 40불', YEL), '아끼려고 짐 들고 맨해튼 횡단'], 380, size=72), a=e[2], b=e[3]),
+         dict(png=label('n15', 2), a=e[3], b=e[19], fi=0.1, fo=0.01)]
+    EP2_NAR.clear(); NARPOS = []
+    for k, ((c0, c1), l1, l2) in enumerate(N):
+        a, b = e[c0] + 0.1, e[c1 + 1] - 0.08
+        NARPOS.append((NARW + f'L{k}.wav', a + 0.02))
+        T.append(dict(png=nar(f'n15_n{k}', [l1] + ([l2] if l2 else []), y=1250), a=a, b=b))
+        EP2_NAR.append((a, b, l1 + (' ' + l2 if l2 else '')))
+    R = lambda n, pos, a, b: dict(png=route_png(n, pos), a=a, b=b, fi=0.15, fo=0.1)
+    T += [R('n15_r0', 0.0, e[3], e[4]), R('n15_r05', 0.6, e[4], e[8]), R('n15_r1', 1.0, e[8], e[10]),
+          R('n15_r2', 2.0, e[12], e[14]), R('n15_r25', 2.5, e[14], e[18]), R('n15_r3', 3.0, e[18], e[19]),
+          dict(png=stamp_png('n15_t1', '새벽 1:11 · 브라이언트파크'), a=e[8], b=e[9]),
+          dict(png=stamp_png('n15_t2', '새벽 1:14 · 타임스퀘어'), a=e[12], b=e[13]),
+          dict(png=stamp_png('n15_t3', '새벽 1:27 · 7번가'), a=e[15], b=e[16]),
+          dict(png=stamp_png('n15_t4', '새벽 1:58 · 집 가는 기차'), a=e[18], b=e[19]),
+          dict(png=text_png('n15_p2', ['교대!'], 760, size=120, color=YEL), a=e[16] + 0.5, b=e[17]),
+          dict(png=sub('n15_s8', '"뉴욕 야경도 보면서 걸어가고…"'), a=e[10] + 0.05, b=e[11]),
+          dict(png=text_png('n15_s9', ['지혜: "감사하네요"'], 1250, size=92), a=e[11] + 0.05, b=e[11] + 2.5),
+          dict(png=text_png('n15_s9b', ['(진심)'], 1370, size=60, font=FM, stroke=5), a=e[11] + 0.5, b=e[11] + 2.5),
+          dict(png=text_png('n15_s10', ['"감사하다네요~"'], 1250, size=116, color=YEL), a=e[11] + 2.5, b=e[12]),
+          dict(png=text_png('n15_s10b', ['(안 믿음ㅋㅋ)'], 1400, size=64, font=FM, stroke=5), a=e[11] + 2.9, b=e[12]),
+          dict(png=text_png('n15_nx', [('3편 · 공연 당일', YEL)], 290, size=60, box=True), a=e[19], b=tot, fi=0.08),
+          dict(png=stamp_png('n15_t5', '그날 낮 12:39'), a=e[19], b=e[20]),
+          dict(png=stamp_png('n15_t6', '그날 밤 · 공연장'), a=e[21], b=e[22]),
+          dict(png=text_png('n15_end', [('팔로우하고 3편 보기', YEL)], 1080, size=84), a=e[19] + 0.15, b=tot, fi=0.1),
+          dict(png=text_png('n15_brand', ['MENUHA ENSEMBLE'], 1450, size=40, font=FM, stroke=4), a=e[22] + 0.3, b=tot)]
+    render('20261214_메누하_귀갓길 2편_v15_나레이션판', clips, T,
+           bgm=dict(src=BGM22, ss=58.0, start=e[2] - 0.05, vol=0.5, voice=1.0, mute=(e[10] - 0.2, e[12] - 0.1)))
+    with open(OUT + '20261214_메누하_귀갓길 2편_나레이션 대본_v15_복사용.txt', 'w') as f:
+        f.write('\n'.join(t for _, _, t in EP2_NAR) + '\n')
+    with open(OUT + '20261214_메누하_귀갓길 2편_나레이션 타임코드_v15.txt', 'w') as f:
+        for a, b, t in EP2_NAR: f.write(f'{a:5.1f}s ~ {b:5.1f}s  {t}\n')
+        f.write(f'{e[10]:5.1f}s ~ {e[12]:5.1f}s  [현장 목소리]\n')
+    with open(OUT + 'v14_narpos.json', 'w') as f: json.dump(NARPOS, f)
+    mix_narration(OUT + '20261214_메누하_귀갓길 2편_v15_나레이션판.mp4', NARPOS, OUT + '20261214_메누하_귀갓길 2편_v15_완성.mp4')
+
+
 if __name__ == '__main__':
     globals()[sys.argv[1]]()
