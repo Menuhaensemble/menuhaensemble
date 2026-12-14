@@ -1668,5 +1668,60 @@ def ep3_v1():
         f.write(f'{e[8]:5.1f}s ~ {e[9]:5.1f}s  [현장 목소리]\n')
 
 
+def ep3_v2():
+    """3편 v2(12/14): 대표가 알려준 실제 타임라인 반영(트리오 집 10:30 리허설, 새벽 4시 취침→12시 시작, 은애·찬희 맨해튼에서 공연장으로, 4:30부터 공연장 세팅·리허설). 이하 v1:: 공연 당일 낮~대기실. 첫 1초 현장 대사 '지금 시간이 몇 시지?' → 되감기, 리허설 10:30 예정→12:00 시작,
+    첼리스트 진은애 맨해튼에서 오는 길, 캐리어 재등장, '지혜에게 성탄이란… 기쁨'(현장 목소리), 정장 대기실, 4편(공연) 예고. 약 27초.
+    마케팅(대기실에서 끊기, 시각 스탬프, 끝 문구 2초+ 아래 20% 밖) + 리서치(25~30초, 미리보기 1초 이하) 반영."""
+    M = 0.0
+    clips = [dict(src=G3 + 'IMG_3428.MOV', t0=22.2, t1=23.45, z=(1.3, 1.4), c=(0.15, 0.85)),                      # 0 미리보기(현장 목소리)
+             dict(src=G3 + 'IMG_3428.MOV', t0=8.0, t1=20.0, vol=M, rev=12.0, sfx=SC + 'sfx/rewind.wav', z=(1.3, 1.3), c=(0.15, 0.85)),  # 1 되감기
+             dict(src=G3 + 'IMG_3416.MOV', t0=0.4, t1=4.4, vol=M, z=(1.0, 1.12), c=(0.45, 0.35)),                   # 2 12:39 연습
+             dict(src=G3 + 'IMG_3417.MOV', t0=4.3, t1=6.4, vol=M, z=(1.05, 1.15)),                                  # 3 악보
+             dict(src=G3N + 'IMG_3415.MOV', t0=1.0, t1=2.7, vol=M, z=(1.0, 1.08)),                                  # 4 록펠러 트리
+             dict(src=G3N + 'IMG_3416b.MOV', t0=10.6, t1=12.6, vol=M, z=(1.05, 1.1)),                               # 5 버스 창밖
+             dict(src=G3 + 'IMG_3427.MOV', t0=1.0, t1=2.6, vol=M, z=(1.0, 1.1)),                                    # 6 공연장 세팅
+             dict(src=G3 + 'IMG_3427.MOV', t0=6.2, t1=8.2, vol=M, z=(1.15, 1.25), c=(0.6, 0.6)),                    # 7 배우 합류
+             dict(src=G3 + 'IMG_3428.MOV', t0=262.0, t1=266.4, z=(1.1, 1.35), c=(0.3, 0.35)),                       # 8 현장 목소리: 성탄이란… 기쁨
+             dict(src=G3 + 'IMG_3438.MOV', t0=3.0, t1=4.8, vol=M, z=(1.0, 1.08)),                                   # 9 무대
+             dict(src=G3 + 'IMG_5420.MOV', t0=8.0, t1=10.6, vol=M, z=(1.0, 1.1)),                                   # 10 정장 대기실
+             dict(src=G3 + 'IMG_8590.MOV', t0=5.0, t1=6.0, vol=M, z=(1.1, 1.15)),                                   # 11 4편 예고: 공연
+             dict(src=G3 + 'IMG_8599.MOV', t0=2.3, t1=4.8, vol=M, z=(1.0, 1.08))]                                   # 12 만석 객석 + 끝 문구
+    e = [0]
+    for c in clips: e.append(e[-1] + (c['t1'] - c['t0']) / c.get('rev', 1))
+    tot = e[-1]
+    N = [((2, 2), '새벽 4시에 잠든 트리오.', '집에서 10시 반 리허설 예정.'),
+         ((3, 3), '결국… 12시에', '허겁지겁 시작.'),
+         ((4, 5), '오후, 첼리스트 은애는', '맨해튼 일정을 마치고 찬희와 공연장으로.'),
+         ((6, 7), '4시 반, 공연장에선', '세팅과 리허설이 한창.'),
+         ((9, 9), '저녁, 무대가 채워진다.', None),
+         ((10, 10), '그리고,', '정장을 입는다.')]
+    T = [dict(png=text_png('e3b_tease', ['"지금 시간이 몇 시지?"'], 1250, size=96, color=YEL), a=0.0, b=e[1], fi=0.01, fo=0.01),
+         dict(png=text_png('e3b_rw', ['◀◀  그날 낮'], 760, size=84, font=FM, stroke=6), a=e[1], b=e[2], fi=0.01, fo=0.01),
+         dict(png=text_png('e3b_hook', ['새벽 4시에 잠든 트리오의', ('10시 반 리허설', YEL)], 380, size=72), a=0.0, b=e[3], fi=0.01),
+         dict(png=label('e3', 3), a=e[3], b=e[11], fi=0.1, fo=0.01)]
+    NAR = []
+    for k, ((c0, c1), l1, l2) in enumerate(N):
+        a, b = e[c0] + 0.1, e[c1 + 1] - 0.08
+        T.append(dict(png=nar(f'e3b_n{k}', [l1] + ([l2] if l2 else []), y=1250), a=a, b=b))
+        NAR.append((a, b, l1 + (' ' + l2 if l2 else '')))
+    T += [dict(png=stamp_png('e3b_t1', '낮 12:39 · 집'), a=e[2], b=e[4]),
+          dict(png=stamp_png('e3b_t2', '오후 2:55 · 맨해튼'), a=e[4], b=e[6]),
+          dict(png=stamp_png('e3b_t3', '오후 4:25 · 공연장'), a=e[6], b=e[8]),
+          dict(png=stamp_png('e3b_t4', '오후 4:36 · 리허설'), a=e[8], b=e[9]),
+          dict(png=stamp_png('e3b_t5', '저녁 7:13'), a=e[9], b=e[10]),
+          dict(png=stamp_png('e3b_t6', '저녁 7:43 · 대기실'), a=e[10], b=e[11]),
+          dict(png=stamp_png('e3b_t7', '그날 밤'), a=e[11], b=tot),
+          dict(png=text_png('e3b_s1', ['"지혜에게 성탄이란?"'], 1250, size=88), a=e[8] + 0.3, b=e[8] + 3.0),
+          dict(png=text_png('e3b_s2', ['"기쁨"'], 1230, size=140, color=YEL), a=e[8] + 3.0, b=e[9]),
+          dict(png=text_png('e3b_end', ['4편: 공연', '팔로우하고 이어보기'], 1200, size=60, font=FM, stroke=5), a=tot - 2.5, b=tot)]
+    render('20261215_메누하_귀갓길 3편_v2_자막판', clips, T,
+           bgm=dict(src=BGM22, ss=58.0, start=e[2] - 0.05, vol=0.5, voice=1.0, mute=(e[8] - 0.2, e[9] - 0.1)))
+    with open(OUT + '20261215_메누하_귀갓길 3편_나레이션 대본_v2_복사용.txt', 'w') as f:
+        f.write('\n'.join(t for _, _, t in NAR) + '\n')
+    with open(OUT + '20261215_메누하_귀갓길 3편_나레이션 타임코드_v2.txt', 'w') as f:
+        for a, b, t in NAR: f.write(f'{a:5.1f}s ~ {b:5.1f}s  {t}\n')
+        f.write(f'{e[8]:5.1f}s ~ {e[9]:5.1f}s  [현장 목소리]\n')
+
+
 if __name__ == '__main__':
     globals()[sys.argv[1]]()
