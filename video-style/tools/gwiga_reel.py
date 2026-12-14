@@ -48,9 +48,13 @@ def render(name, clips, texts, bgm=None):
     tmpd = SC + 'clips/'; os.makedirs(tmpd, exist_ok=True)
     for i, c in enumerate(clips):   # 클립을 하나씩 1080x1920으로 먼저 렌더 (4K 동시 디코딩 → 메모리 부족 방지)
         d = c['t1'] - c['t0']
-        z0, z1 = c.get('z', (1.0, 1.0)); cx, cy = c.get('c', (0.5, 0.5)); n = int(round(d * 30))
-        vf = (f"fps=30,scale=1620:2880,zoompan=z='{z0}+({z1}-{z0})*on/{max(n-1,1)}':x='(iw-iw/zoom)*{cx}':y='(ih-ih/zoom)*{cy}':d=1:s={W}x{H}:fps=30,"
+        z0, z1 = c.get('z', (1.0, 1.0)); cx, cy = c.get('c', (0.5, 0.5)); cx2, cy2 = c.get('c2', (cx, cy)); n = int(round(d * 30))
+        N1 = max(n - 1, 1)
+        vf = (f"fps=30,scale=1620:2880,zoompan=z='{z0}+({z1}-{z0})*on/{N1}':x='(iw-iw/zoom)*({cx}+({cx2}-{cx})*on/{N1})':y='(ih-ih/zoom)*({cy}+({cy2}-{cy})*on/{N1})':d=1:s={W}x{H}:fps=30,"
               f"eq=contrast=1.04:saturation=1.05,setsar=1")
+        if c.get('spd'):   # 빨리 감기
+            vf += f",setpts=PTS/{c['spd']}"
+            c['_d'] = d / c['spd']
         if c.get('rev'):   # 되감기 효과: 거꾸로 + 빠르게 + 살짝 흐림
             vf += f",reverse,setpts=PTS/{c['rev']},boxblur=2:1,eq=saturation=0.6"
         if c.get('blur'):
@@ -65,6 +69,17 @@ def render(name, clips, texts, bgm=None):
                                 '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-c:a', 'pcm_s16le', tf], capture_output=True, text=True)
             if r.returncode: print(r.stderr[-1500:]); return
             c['_d'] = od
+            ins += ['-i', tf]
+            fc.append(f"[{i}:v]trim=0:{od:.3f},setpts=PTS-STARTPTS[v{i}]")
+            fc.append(f"[{i}:a]atrim=0:{od:.3f},asetpts=PTS-STARTPTS[a{i}]")
+            continue
+        od = c.get('_d', d)
+        if c.get('spd'):
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-ss', str(c['t0']), '-t', f'{d:.3f}', '-i', os.path.join(RAW, c['src']),
+                                '-f', 'lavfi', '-t', f'{od:.3f}', '-i', 'anullsrc=r=48000:cl=stereo',
+                                '-filter_complex', f"[0:v]{vf}[vo]", '-map', '[vo]', '-map', '1:a', '-t', f'{od:.3f}',
+                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-c:a', 'pcm_s16le', tf], capture_output=True, text=True)
+            if r.returncode: print(r.stderr[-1500:]); return
             ins += ['-i', tf]
             fc.append(f"[{i}:v]trim=0:{od:.3f},setpts=PTS-STARTPTS[v{i}]")
             fc.append(f"[{i}:a]atrim=0:{od:.3f},asetpts=PTS-STARTPTS[a{i}]")
@@ -1721,6 +1736,65 @@ def ep3_v2():
     with open(OUT + '20261215_메누하_귀갓길 3편_나레이션 타임코드_v2.txt', 'w') as f:
         for a, b, t in NAR: f.write(f'{a:5.1f}s ~ {b:5.1f}s  {t}\n')
         f.write(f'{e[8]:5.1f}s ~ {e[9]:5.1f}s  [현장 목소리]\n')
+
+
+def ep3_v3():
+    """3편 v3(12/14): 대표 피드백 '컷이 차분하다, 브이로그형 릴스니까 더 재밌게, 화면 무빙 더 액티브하게'.
+    컷 1~2초로 쪼갬, 펀치인 줌·패닝, 맨해튼 몽타주 5컷, 피아노 빨리 감기, '12:00' 팝. 타임라인은 v2와 같음."""
+    M = 0.0
+    clips = [dict(src=G3 + 'IMG_3428.MOV', t0=22.2, t1=23.45, z=(1.3, 1.55), c=(0.15, 0.85)),                       # 0 미리보기(현장 목소리)
+             dict(src=G3 + 'IMG_3428.MOV', t0=8.0, t1=20.0, vol=M, rev=12.0, sfx=SC + 'sfx/rewind.wav', z=(1.3, 1.3), c=(0.15, 0.85)),  # 1 되감기
+             dict(src=G3 + 'IMG_3416.MOV', t0=0.3, t1=2.0, vol=M, z=(1.0, 1.28), c=(0.45, 0.3)),                     # 2 연습 펀치인
+             dict(src=G3 + 'IMG_3416.MOV', t0=2.8, t1=4.6, vol=M, z=(1.3, 1.1), c=(0.2, 0.3), c2=(0.7, 0.4)),       # 3 패닝
+             dict(src=G3 + 'IMG_3417.MOV', t0=4.3, t1=5.3, vol=M, z=(1.0, 1.4), c=(0.5, 0.4)),                      # 4 악보 줌
+             dict(src=G3 + 'IMG_3417.MOV', t0=9.5, t1=11.0, vol=M, z=(1.25, 1.05), c=(0.3, 0.5), c2=(0.6, 0.6)),    # 5 키보드·첼로
+             dict(src=G3N + 'IMG_3410.MOV', t0=3.0, t1=3.8, vol=M, z=(1.1, 1.25)),                                  # 6 맨해튼 인파
+             dict(src=G3N + 'IMG_3411.MOV', t0=1.0, t1=1.8, vol=M, z=(1.25, 1.05), c=(0.5, 0.2), c2=(0.5, 0.6)),    # 7 깃발 거리
+             dict(src=G3N + 'IMG_3415.MOV', t0=1.0, t1=1.9, vol=M, z=(1.0, 1.2), c=(0.5, 0.6)),                     # 8 록펠러 트리
+             dict(src=G3N + 'IMG_3418.MOV', t0=2.0, t1=3.8, vol=M, spd=2.0, z=(1.05, 1.05)),                        # 9 버스 창밖 빨리
+             dict(src=G3N + 'IMG_3416b.MOV', t0=10.8, t1=12.2, vol=M, z=(1.0, 1.2)),                                # 10 투나잇쇼 앞
+             dict(src=G3 + 'IMG_3427.MOV', t0=1.0, t1=2.2, vol=M, z=(1.0, 1.15), c=(0.3, 0.6), c2=(0.6, 0.6)),      # 11 공연장 세팅
+             dict(src=G3 + 'IMG_3427.MOV', t0=6.2, t1=7.9, vol=M, z=(1.15, 1.4), c=(0.6, 0.6)),                     # 12 배우 장난
+             dict(src=G3 + 'IMG_3428.MOV', t0=262.0, t1=266.4, z=(1.05, 1.5), c=(0.3, 0.35)),                       # 13 현장 목소리: 성탄이란… 기쁨
+             dict(src=G3 + 'IMG_3440.MOV', t0=100.0, t1=130.0, vol=M, spd=15.0, z=(1.0, 1.15)),                     # 14 피아노 빨리 감기
+             dict(src=G3 + 'IMG_3438.MOV', t0=3.0, t1=4.2, vol=M, z=(1.2, 1.0)),                                    # 15 무대 줌아웃
+             dict(src=G3 + 'IMG_5420.MOV', t0=8.0, t1=10.4, vol=M, z=(1.0, 1.3), c=(0.5, 0.4)),                     # 16 정장 대기실 펀치인
+             dict(src=G3 + 'IMG_8590.MOV', t0=5.0, t1=6.0, vol=M, z=(1.15, 1.25)),                                  # 17 4편 예고: 공연
+             dict(src=G3 + 'IMG_8599.MOV', t0=2.3, t1=4.8, vol=M, z=(1.0, 1.1))]                                    # 18 만석 객석 + 끝 문구
+    e = [0]
+    for c in clips: e.append(e[-1] + (c['t1'] - c['t0']) / c.get('rev', c.get('spd', 1)))
+    tot = e[-1]
+    N = [((2, 3), '새벽 4시에 잠든 트리오.', '집에서 10시 반 리허설 예정.'),
+         ((4, 5), '결국… 12시에', '허겁지겁 시작.'),
+         ((6, 10), '오후, 첼리스트 은애는', '맨해튼 일정을 마치고 찬희와 공연장으로.'),
+         ((11, 12), '4시 반, 공연장에선', '세팅과 리허설이 한창.'),
+         ((14, 15), '저녁, 무대가 채워진다.', None),
+         ((16, 16), '그리고,', '정장을 입는다.')]
+    T = [dict(png=text_png('e3c_tease', ['"지금 시간이 몇 시지?"'], 1250, size=96, color=YEL), a=0.0, b=e[1], fi=0.01, fo=0.01),
+         dict(png=text_png('e3c_rw', ['◀◀  그날 낮'], 760, size=84, font=FM, stroke=6), a=e[1], b=e[2], fi=0.01, fo=0.01),
+         dict(png=text_png('e3c_hook', ['새벽 4시에 잠든 트리오의', ('10시 반 리허설', YEL)], 380, size=72), a=0.0, b=e[4], fi=0.01),
+         dict(png=label('e3c', 3), a=e[4], b=e[17], fi=0.1, fo=0.01)]
+    NAR = []
+    for k, ((c0, c1), l1, l2) in enumerate(N):
+        a, b = e[c0] + 0.1, e[c1 + 1] - 0.08
+        T.append(dict(png=nar(f'e3c_n{k}', [l1] + ([l2] if l2 else []), y=1250), a=a, b=b))
+        NAR.append((a, b, l1 + (' ' + l2 if l2 else '')))
+    T += [dict(png=stamp_png('e3c_t1', '낮 12:39 · 집'), a=e[2], b=e[4]),
+          dict(png=text_png('e3c_pop', ['12:00'], 700, size=150, color=YEL), a=e[4] + 0.15, b=e[5], fi=0.04),
+          dict(png=stamp_png('e3c_t2', '오후 2:55 · 맨해튼'), a=e[6], b=e[11]),
+          dict(png=stamp_png('e3c_t3', '오후 4:25 · 공연장'), a=e[11], b=e[13]),
+          dict(png=stamp_png('e3c_t4', '오후 4:36 · 리허설'), a=e[13], b=e[14]),
+          dict(png=stamp_png('e3c_t5', '저녁 7:13'), a=e[14], b=e[16]),
+          dict(png=stamp_png('e3c_t6', '저녁 7:43 · 대기실'), a=e[16], b=e[17]),
+          dict(png=stamp_png('e3c_t7', '그날 밤'), a=e[17], b=tot),
+          dict(png=text_png('e3c_ff', ['▶▶ x15'], 760, size=70, font=FM, stroke=6), a=e[14], b=e[15], fi=0.03),
+          dict(png=text_png('e3c_s1', ['"지혜에게 성탄이란?"'], 1250, size=88), a=e[13] + 0.3, b=e[13] + 3.0),
+          dict(png=text_png('e3c_s2', ['"기쁨"'], 1230, size=140, color=YEL), a=e[13] + 3.0, b=e[14], fi=0.04),
+          dict(png=text_png('e3c_end', ['4편: 공연', '팔로우하고 이어보기'], 1200, size=60, font=FM, stroke=5), a=tot - 2.5, b=tot)]
+    render('20261215_메누하_귀갓길 3편_v3_자막판', clips, T,
+           bgm=dict(src=BGM22, ss=58.0, start=e[2] - 0.05, vol=0.5, voice=1.0, mute=(e[13] - 0.2, e[14] - 0.1)))
+    with open(OUT + '20261215_메누하_귀갓길 3편_나레이션 대본_v3_복사용.txt', 'w') as f:
+        f.write('\n'.join(t for _, _, t in NAR) + '\n')
 
 
 if __name__ == '__main__':
