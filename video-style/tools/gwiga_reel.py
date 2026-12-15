@@ -2030,7 +2030,7 @@ def ep3_v9():
            (st[6], st[6] + LEN[6], '그리고, 정장을 입는다.')]
     T = [dict(png=text_png('e3i_tease', ['"지금 시간이 몇 시지?"'], 1250, size=96, color=YEL), a=0.0, b=e[1], fi=0.01, fo=0.01),
          dict(png=text_png('e3i_rw', ['◀◀  그날 아침'], 760, size=84, font=FM, stroke=6), a=e[1], b=e[2], fi=0.01, fo=0.01),
-         dict(png=text_png('e3i_hook', ['귀갓길 다음 날,', ('공연 당일 아침', YEL)], 380, size=76), a=e[2], b=e[4], fi=0.1),
+         dict(png=text_png('e3i_hook', ['귀갓길 다음 날,', ('공연 당일 아침', YEL)], 380, size=76), a=e[2], b=e[3], fi=0.1, fo=0.08),
          dict(png=label('e3c', 3), a=e[2], b=e[17], fi=0.1, fo=0.01)]
     for k, (a, b, t) in enumerate(CAP):
         T.append(dict(png=nar(f'e3i_n{k}', [t], y=1250), a=a, b=min(b + 0.25, CAP[k + 1][0] if k + 1 < len(CAP) else b + 0.25)))
