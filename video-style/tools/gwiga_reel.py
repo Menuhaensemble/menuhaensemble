@@ -111,7 +111,7 @@ def render(name, clips, texts, bgm=None):
         fc.append(f"[ac]loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,afade=out:st={tot-0.5:.2f}:d=0.5[ao]")
     fn = OUT + name + '.mp4'
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fc), '-map', '[vo]', '-map', '[ao]', '-t', f'{tot:.3f}',
-                        '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '8M', '-bufsize', '16M', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', fn],
+                        '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '8M', '-bufsize', '16M', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', fn],
                        capture_output=True, text=True)
     print(name, 'OK' if r.returncode == 0 else r.stderr[-2500:], round(tot, 2), 's')
 
@@ -923,7 +923,7 @@ def mix_narration(src, narpos, dst):
     fc.append("[0:a]aformat=sample_rates=48000:channel_layouts=stereo[base];[base][nk]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[duck]")
     fc.append("[duck][nv]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled[ao]")
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[ao]',
-                        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', dst], capture_output=True, text=True)
+                        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', dst], capture_output=True, text=True)
     print('mix', 'OK' if r.returncode == 0 else r.stderr[-1500:])
 
 def ep2_v13():
