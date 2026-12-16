@@ -2497,7 +2497,7 @@ def ep3_v17():
     T += [dict(png=text_png('e3s_pop', ['12:00'], 700, size=150, color=YEL), a=E('cello') + 0.15, b=E('nyc1'), fi=0.04),
           dict(png=text_png('e3s_chaos', [('리허설 대혼란', YEL)], 700, size=110), a=E('nuna'), b=E('nuna') + 0.9, fi=0.04, fo=0.08),
           dict(png=text_png('e3s_ff', ['▶▶ x15'], 760, size=70, font=FM, stroke=6), a=E('piano'), b=E('stage'), fi=0.03),
-          dict(png=nar('e3s_meal', ['찬희 도착, 일단 밥부터.'], y=1250), a=E('meal') + 0.1, b=E('block')),
+          dict(png=nar('e3s_meal', ['도착하자마자, 일단 밥부터.'], y=1250), a=E('meal') + 0.1, b=E('block')),
           dict(png=text_png('e3s_all', [('전원 집합', YEL)], 700, size=120), a=E('suit') + 0.3, b=E('teaser'), fi=0.05),
           dict(png=text_png('e3s_end', ['4편: 공연', '팔로우하고 이어보기'], 1200, size=60, font=FM, stroke=5), a=tot - 2.5, b=tot)]
     render('20261216_메누하_귀갓길 3편_v17_음악', C, T,
