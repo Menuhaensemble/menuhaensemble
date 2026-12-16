@@ -3165,5 +3165,39 @@ def ep3_v14():
     print('tot', round(tot, 2), {k: round(e[v], 2) for k, v in I.items()})
 
 
+def ep4_v1():
+    """4편 v1(12/16): 회사 결정안. 20초 안팎, 앞 편 몰라도 이해되게 + 12/20 로즐린 공연 홍보 겸용.
+    0-3초 귀갓길 3장면 몽타주(기차 없음 → 새벽 짐 → 줄리어드) → 가득 찬 객석 → 배우 노래(현장 소리) → 트리오 → 끝: 귀갓길 끝·1편부터 보기 + 12/20."""
+    M = 0.0
+    S, N_ = G3, G3N
+    C = []; I = {}
+    def add(key, **kw): I[key] = len(C); C.append(kw)
+    add('m1', src=RAW + 'IMG_5401.MOV', t0=0.4, t1=1.4, vol=M, z=(1.1, 1.25), c=(0.5, 0.4))
+    add('m2', src=RAW + 'IMG_5409.MOV', t0=1.2, t1=2.2, vol=M, z=(1.05, 1.2), c=(0.5, 0.35))
+    add('m3', src=N_ + 'chanhee2.MOV', t0=60.0, t1=61.0, vol=M, z=(1.6, 1.9), c=(0.4, 0.78))
+    add('aud1', src=S + 'IMG_8597.MOV', t0=1.0, t1=3.0, vol=M, z=(1.0, 1.1), c=(0.5, 0.6))
+    add('aud2', src=S + 'IMG_8602.MOV', t0=1.0, t1=2.2, vol=M, z=(1.1, 1.15), c=(0.4, 0.75), c2=(0.6, 0.75))
+    add('song', src=S + 'IMG_8591.MOV', t0=8.0, t1=13.5, z=(1.25, 1.45), c=(0.5, 0.45))
+    add('trio', src=S + 'IMG_8596.MOV', t0=2.0, t1=5.3, vol=M, z=(1.5, 1.7), c=(0.5, 0.7))
+    add('end', src=S + 'IMG_8599.MOV', t0=1.0, t1=4.0, vol=M, z=(1.0, 1.08), c=(0.5, 0.7))
+    e = [0]
+    for c in C: e.append(e[-1] + (c['t1'] - c['t0']) / c.get('rev', c.get('spd', 1)))
+    tot = e[-1]
+    E = lambda k, end=False: e[I[k] + (1 if end else 0)]
+    T = [dict(png=label('e4a', 4), a=0.0, b=tot - 2.5, fi=0.05, fo=0.05),
+         dict(png=text_png('e4a_c1', [('기차 없음', YEL)], 700, size=110), a=E('m1') + 0.05, b=E('m2'), fi=0.02, fo=0.02),
+         dict(png=text_png('e4a_c2', [('새벽 짐 끌기', YEL)], 700, size=110), a=E('m2'), b=E('m3'), fi=0.02, fo=0.02),
+         dict(png=text_png('e4a_c3', [('공연 3시간 전', YEL)], 700, size=110), a=E('m3'), b=E('aud1'), fi=0.02, fo=0.02),
+         dict(png=nar('e4a_n1', ['기차 놓치고, 새벽 4시에 자고, 그날 밤.']), a=0.1, b=E('aud1')),
+         dict(png=stamp_png('e4a_night', '그날 밤 · 공연장'), a=E('aud1'), b=E('song')),
+         dict(png=nar('e4a_n2', ['예배당이 가득 찼다.']), a=E('aud1') + 0.1, b=E('song')),
+         dict(png=nar('e4a_n3', ['기차는 놓쳤지만, 무대는 놓치지 않았다.']), a=E('trio') + 0.1, b=E('end')),
+         dict(png=nar('e4a_n4', ['메누하의 귀갓길, 끝.']), a=E('end') + 0.1, b=tot - 2.4),
+         dict(png=text_png('e4a_end', ['귀갓길 끝 · 1편부터 보기', ('12.20(일) 6:30 로즐린한인교회', YEL), '다음 무대에서 만나요'], 1150, size=58, font=FM, stroke=5), a=tot - 2.4, b=tot)]
+    render('20261216_메누하_귀갓길 4편_v1_음악', C, T,
+           bgm=dict(src=BGM22, ss=58.0, start=0.0, vol=0.5, voice=1.0, mute=(E('song') - 0.15, E('trio'))))
+    print('tot', round(tot, 2), {k: round(e[v], 2) for k, v in I.items()})
+
+
 if __name__ == '__main__':
     globals()[sys.argv[1]]()
