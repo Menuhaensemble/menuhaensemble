@@ -37,3 +37,10 @@
 - 유튜브: Windsor upload_video의 publish_at으로 예약 공개(클라우드에서 바로 가능, 무료 플랜 하루 1회).
 - 인스타: API에 예약이 없으므로, 맥 Claude 앱의 로컬 세션에서 1회 실행 예약 작업을 만든다(start_session target=local 카드로 넘김). 실행 시각에 맥이 켜져 있어야 한다.
 - 파일은 대표가 Drive에 올리고 "링크가 있는 모든 사용자"로 공유한 링크를 쓴다.
+
+## 영상 주문서 운영 (대표 지시 2026-12-16)
+- 영상 제작은 영상 데스크 한 창에서만 한다.
+- 일은 Drive 회사/00_운영「영상 주문서」시트(1PGBE4HajuiwJTk7D1WZORCnR1NDDB4IDs7pAdqwlyS0)로 들어온다. 대표가 말을 걸 때마다 먼저 '대기' 줄을 확인한다.
+- 완성본은 Drive 회사/<단체>/완성본에 올리고, 주문서 상태를 '완료'로 바꾸고 결과 파일을 적는다.
+- 끝나면 마케팅 데스크(session_01JroDVzkqBpjMkPHjDNQdDY)와 총괄 기획실(session_01JroDVywkzJSaAFASRtHv4X)에 한 줄씩 알린다.
+- 편집 규칙은 00_운영「영상 제작 표준」(1ba23Q4ckim6ncqEovuiymXHxiqQfF8C6mOedb4W3O1I). 완성 전까지는 귀갓길 스타일.
