@@ -2428,6 +2428,72 @@ def ep3_v10():
     print('tot', round(tot, 2), [round(x, 2) for x in e])
 
 
+def ep3_v21():
+    """3편 v21(12/16): 훅 나레이션 녹음(nar3f/H.wav, 쉼 줄여 3.7초) 넣고 훅 장면 3.7초로. 은애 자막이 프로그램 장면으로 넘어가지 않게. 이하 v20: 대표 "만족스럽지 못함, 2편 조회수 덜 나옴" → 데이터(2편 완주 47% vs 1편 85%) 보고 25초로 압축, 줄기를 찬희 하나로.
+    훅: 줄리어드 무대 찬희 + '공연 3시간 전, 이 사람은 다른 무대에 있었다' → ◀◀ 그날 아침 → 트리오 12시 → 은애 맨해튼 → 찬희 리사이틀 끝나자마자 기차 → 리허설(누나 먼저) → 기쁨 → 밥 → 정장 → 공연 시작 → 얼굴 + 끝 문구."""
+    M = 0.0
+    S, N_ = G3, G3N
+    C = []; I = {}
+    def add(key, **kw): I[key] = len(C); C.append(kw)
+    add('hook', src=N_ + 'chanhee2.MOV', t0=60.0, t1=63.75, vol=M, z=(1.5, 2.0), c=(0.4, 0.78))
+    add('rw', src=S + 'IMG_3428.MOV', t0=8.0, t1=14.0, vol=M, rev=12.0, sfx=SC + 'sfx/rewind.wav', z=(1.3, 1.3), c=(0.15, 0.85))
+    add('vio2', src=S + 'IMG_3416.MOV', t0=2.0, t1=4.0, vol=M, z=(1.35, 1.15), c=(0.2, 0.3), c2=(0.7, 0.4))
+    add('cello', src=S + 'IMG_3417.MOV', t0=12.2, t1=14.7, vol=M, z=(1.0, 1.3), c=(0.5, 0.25))
+    add('nyc1', src=N_ + 'IMG_3410.MOV', t0=3.0, t1=4.4, vol=M, z=(1.0, 1.1), c=(0.5, 0.5), c2=(0.5, 0.35))
+    add('nyc3', src=N_ + 'IMG_3418.MOV', t0=1.6, t1=3.3, vol=M, z=(1.05, 1.05), c=(0.3, 0.5), c2=(0.7, 0.5))
+    add('prog', src=N_ + 'chanhee.MOV', t0=0.3, t1=1.1, vol=M, z=(1.0, 1.2), c=(0.5, 0.55))
+    add('lobby', src='/tmp/claude-0/s/967157151719/scratchpad/gw3/new2/IMG_3442.MOV', t0=12.8, t1=13.9, vol=M, z=(1.0, 1.15), c=(0.5, 0.45))
+    add('train', src=N_ + 'IMG_4686.MOV', t0=1.0, t1=2.1, vol=M, z=(1.05, 1.15), c=(0.5, 0.5), c2=(0.6, 0.5))
+    add('nuna', src=S + 'IMG_3428.MOV', t0=3.95, t1=5.25, z=(1.2, 1.35), c=(0.4, 0.5))
+    add('joy', src=S + 'IMG_3428.MOV', t0=262.85, t1=266.0, z=(1.05, 1.5), c=(0.3, 0.35))
+    add('meal', src='/tmp/claude-0/s/967157151719/scratchpad/gw3/new3/m1.mp4', t0=3.0, t1=5.6, vol=M, land=0.25, z=(1.0, 1.15), c=(0.5, 0.45))
+    add('suit', src=S + 'IMG_5420.MOV', t0=8.0, t1=9.8, vol=M, z=(1.0, 1.3), c=(0.5, 0.4))
+    add('teaser', src=S + 'IMG_8590.MOV', t0=5.0, t1=6.6, vol=M, z=(1.15, 1.3), c=(0.45, 0.4))
+    add('face', src=S + 'IMG_8592.MOV', t0=2.0, t1=3.4, vol=M, z=(1.8, 2.0), c=(0.53, 0.36))
+    e = [0]
+    for c in C: e.append(e[-1] + (c['t1'] - c['t0']) / c.get('rev', c.get('spd', 1)))
+    tot = e[-1]
+    E = lambda k, end=False: e[I[k] + (1 if end else 0)]
+    NV = '/tmp/claude-0/s/967157151719/scratchpad/gw/nar3d/'
+    NE = '/tmp/claude-0/s/967157151719/scratchpad/gw/nar3e/'
+    NL = [(NV + 'L0.wav', 'vio2', 0.05, '새벽 4시에 잠든 트리오.'),
+          (NV + 'L2.wav', 'cello', 0.05, '결국 12시에 허겁지겁 시작.'),
+          (NV + 'L3.wav', 'nyc1', 0.05, '오후, 첼리스트 은애는 맨해튼에서.'),
+          (NV + 'L5.wav', 'lobby', 0.05, '끝나자마자 기차로 공연장까지.'),
+          (NE + 'M.wav', 'meal', 0.1, '도착하자마자, 일단 밥부터.'),
+          (NV + 'L8.wav', 'suit', 0.03, '그리고, 정장을 입는다.'),
+          (NE + 'E.wav', 'teaser', 0.05, '그리고 드디어, 공연이 시작된다.')]
+    narpos = [(f, E(k) + d) for f, k, d, _ in NL] + [('/tmp/claude-0/s/967157151719/scratchpad/gw/nar3f/H.wav', 0.02)]
+    T = [dict(png=text_png('e3w_hook', ['공연 3시간 전,', ('이 사람은 다른 무대에 있었다.', YEL)], 380, size=72), a=0.0, b=E('rw'), fi=0.01, fo=0.05),
+         dict(png=text_png('e3w_rw', ['◀◀  그날 아침'], 760, size=84, font=FM, stroke=6), a=E('rw'), b=E('vio2'), fi=0.01, fo=0.01),
+         dict(png=label('e3v', 3), a=E('vio2'), b=E('face'), fi=0.1, fo=0.05)]
+    for k, (f, ck, d, t) in enumerate(NL):
+        nxt = E(NL[k + 1][1]) if k + 1 < len(NL) else tot
+        T.append(dict(png=nar(f'e3w_n{k}', [t], y=1250), a=E(ck) + d, b=min(E(ck) + d + 3.2, nxt if ck != 'nyc1' else E('prog')) if ck != 'teaser' else E('face')))
+    LIVE = [('nuna', 0.0, 1.3, '"누나 먼저 하라고"', YEL), ('joy', 0.1, 1.8, '"지혜에게 성탄이란?"', None), ('joy', 1.8, 3.15, '"기쁨"', YEL)]
+    for k, (ck, a0, b0, t, col) in enumerate(LIVE):
+        sz = 120 if t == '"기쁨"' else 84
+        T.append(dict(png=text_png(f'e3w_l{k}', [t], 1250, size=sz, **({'color': col} if col else {})), a=E(ck) + a0, b=min(E(ck) + b0, E(ck, True)), fi=0.03, fo=0.03))
+    TS = ['낮 12시', '오후 3시', '4시 반', '8시 공연']
+    BAR = [('vio2', 'nyc1', 0.0, 0.15), ('nyc1', 'prog', 0.95, 0.95), ('prog', 'lobby', 1.25, 1.25), ('lobby', 'train', 1.65, 1.65), ('train', 'nuna', 1.95, 1.95),
+           ('nuna', 'joy', 2.05, 2.05), ('joy', 'meal', 2.1, 2.1), ('meal', 'suit', 2.6, 2.6), ('suit', 'teaser', 2.92, 2.92)]
+    for k, (k0, k1, p0, p1) in enumerate(BAR):
+        a, b = E(k0), E(k1)
+        if p0 == p1:
+            T.append(dict(png=route_png(f'e3w_b{k}', p0, stops=TS), a=a, b=b, fi=0.12 if k == 0 else 0.0, fo=0.1 if k == len(BAR) - 1 else 0.0))
+        else:
+            n = 4
+            for q in range(n):
+                T.append(dict(png=route_png(f'e3w_b{k}_{q}', p0 + (p1 - p0) * q / (n - 1), stops=TS), a=a + (b - a) * q / n, b=a + (b - a) * (q + 1) / n, fi=0.12 if q == 0 else 0.0, fo=0.0))
+    T += [dict(png=text_png('e3w_pop', ['12:00'], 700, size=150, color=YEL), a=E('cello') + 0.15, b=E('nyc1'), fi=0.04),
+          dict(png=stamp_png('e3w_night', '그날 밤 · 공연장'), a=E('teaser'), b=E('face')),
+          dict(png=text_png('e3w_end', ['4편: 공연', '팔로우하고 이어보기'], 1200, size=60, font=FM, stroke=5), a=tot - 1.4, b=tot)]
+    render('20261216_메누하_귀갓길 3편_v21_음악', C, T,
+           bgm=dict(src=BGM22, ss=58.0, start=0.0, vol=0.5, voice=1.0, mute=(E('nuna') - 0.2, E('meal'))))
+    mix_narration(OUT + '20261216_메누하_귀갓길 3편_v21_음악.mp4', narpos, OUT + '20261216_메누하_귀갓길 3편_v21_완성.mp4')
+    print('tot', round(tot, 2), {k: round(e[v], 2) for k, v in I.items()})
+
+
 def ep3_v20():
     """3편 v20(12/16): 대표 "만족스럽지 못함, 2편 조회수 덜 나옴" → 데이터(2편 완주 47% vs 1편 85%) 보고 25초로 압축, 줄기를 찬희 하나로.
     훅: 줄리어드 무대 찬희 + '공연 3시간 전, 이 사람은 다른 무대에 있었다' → ◀◀ 그날 아침 → 트리오 12시 → 은애 맨해튼 → 찬희 리사이틀 끝나자마자 기차 → 리허설(누나 먼저) → 기쁨 → 밥 → 정장 → 공연 시작 → 얼굴 + 끝 문구."""
