@@ -3172,8 +3172,8 @@ def ep4_v1():
     S, N_ = G3, G3N
     C = []; I = {}
     def add(key, **kw): I[key] = len(C); C.append(kw)
-    add('m1', src=RAW + 'IMG_5401.MOV', t0=0.4, t1=1.4, vol=M, z=(1.1, 1.25), c=(0.5, 0.4))
-    add('m2', src=RAW + 'IMG_5409.MOV', t0=1.2, t1=2.2, vol=M, z=(1.05, 1.2), c=(0.5, 0.35))
+    add('m1', src=RAW + 'IMG_5400.MOV', t0=1.2, t1=2.2, vol=M, z=(1.0, 1.25), c=(0.45, 0.3))
+    add('m2', src=RAW + 'IMG_5401.MOV', t0=0.4, t1=1.4, vol=M, z=(1.05, 1.2), c=(0.5, 0.45))
     add('m3', src=N_ + 'chanhee2.MOV', t0=60.0, t1=61.0, vol=M, z=(1.6, 1.9), c=(0.4, 0.78))
     add('aud1', src=S + 'IMG_8597.MOV', t0=1.0, t1=3.0, vol=M, z=(1.0, 1.1), c=(0.5, 0.6))
     add('aud2', src=S + 'IMG_8602.MOV', t0=1.0, t1=2.2, vol=M, z=(1.1, 1.15), c=(0.4, 0.75), c2=(0.6, 0.75))
