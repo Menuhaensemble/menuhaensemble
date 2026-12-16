@@ -2472,7 +2472,7 @@ def ep3_v22():
          dict(png=label('e3v', 3), a=E('vio2'), b=E('face'), fi=0.1, fo=0.05)]
     for k, (f, ck, d, t) in enumerate(NL):
         nxt = E(NL[k + 1][1]) if k + 1 < len(NL) else tot
-        T.append(dict(png=nar(f'e3x_n{k}', [t], y=1250), a=E(ck) + d, b=min(E(ck) + d + DUR[k] + 0.15, nxt)))
+        T.append(dict(png=nar(f'e3x_n{k}', [t], y=1250), a=E(ck) + d, b=min(E(ck) + d + DUR[k] + 0.15, nxt, E('face'))))
     LIVE = [('nuna', 0.0, 1.3, '"누나 먼저 하라고"', YEL), ('joy', 0.1, 1.8, '"지혜에게 성탄이란?"', None), ('joy', 1.8, 3.15, '"기쁨"', YEL)]
     for k, (ck, a0, b0, t, col) in enumerate(LIVE):
         sz = 120 if t == '"기쁨"' else 84
