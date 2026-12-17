@@ -248,6 +248,7 @@ const SCHEDULE = [
   ["2026-12-13","Sun","Healing Concert, Seoul Seongil Church","kr","","","메누하 초청 힐링음악회 (서울성일교회)"],
   ["2026-12-17","Thu","2026 Jubilee Unification Concert, SaRang Church Art Chapel","kr","","","2026 쥬빌리 통일 콘서트 (사랑의교회 사랑아트채플)"],
   ["2026-12-20","Sun","Roslyn Church of New York — 5th Roslyn Christmas Concert","us","","christmas2026/"],
+  ["2026-12-25","Fri","Christmas Concert, Ttareuneun Church, Yongin","kr","","","메누하 초청 크리스마스 콘서트 (용인 따르는교회)"],
 ];
 
 /* 영상 (YouTube 영상 ID) */
