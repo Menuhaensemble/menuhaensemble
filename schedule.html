@@ -27,7 +27,7 @@
 <body>
 <header class="phead"><div class="wrap">
   <p class="kicker">Ministry Schedule</p>
-  <h1 data-ko>2026 <em>사역</em> 일정</h1><h1 data-en>2026 Ministry <em>schedule</em></h1>
+  <h1 data-ko>2026–2027 <em>사역</em> 일정</h1><h1 data-en>2026–2027 Ministry <em>schedule</em></h1>
   <p class="lead" data-ko>거의 매주 한국과 미국의 교회와 사역 현장에서 찬양합니다. 아래 카드를 누르면 한 나라의 일정만 볼 수 있습니다.</p><p class="lead" data-en>Almost every week, we lead praise at churches and ministries in Korea and the United States. Tap a card to see one country only.</p>
 </div></header>
 
@@ -59,7 +59,7 @@ document.getElementById("months").innerHTML = Object.entries(by).map(([k, rows])
   return `<section class="month"><h3 class="mh">${bi(MK[m], ME[m])}</h3><ul class="events">${rows.map(eventRow).join("")}</ul></section>`; }).join("");
 const nk = SCHEDULE.filter(r => r[3] === "kr").length, nu = SCHEDULE.filter(r => r[3] === "us").length, up = SCHEDULE.filter(r => !isPast(r)).length;
 document.getElementById("nKR").textContent = nk; document.getElementById("nUS").textContent = nu;
-document.getElementById("count").innerHTML = bi(`올해 ${SCHEDULE.length}개의 사역 · 남은 일정 ${up}개`, `${SCHEDULE.length} ministries this year · ${up} upcoming`);
+document.getElementById("count").innerHTML = bi(`전체 ${SCHEDULE.length}개의 사역 · 남은 일정 ${up}개`, `${SCHEDULE.length} ministries · ${up} upcoming`);
 let cur = "all";
 const apply = f => { cur = f;
   document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === f));
